@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
-import { ENFORCEMENT_SECTIONS, KEY_PATTERN, loadAll, parseEnforcementIndex, principlesDir, readText, walk } from './model.mjs';
+import { ENFORCEMENT_SECTIONS, KEY_PATTERN, loadAll, parseEnforcementIndex, parseRules, principlesDir, readText, walk } from './model.mjs';
 import { LEVELS, isVersion, maxLevel } from './semver.mjs';
 
 export const CHANGE_SECTIONS = ['What changed', 'Why', 'How to migrate', 'How to enforce'];
@@ -120,6 +120,19 @@ export function checkStructure(packageRoot, { changed = null } = {}) {
         if (fs.existsSync(path.join(snap, 'changes'))) fail(where, 'a snapshot does not contain changes/');
       }
     }
+    // A key that was in the newest released rules is still there, live or retired; a retired key is never revived.
+    if (p.versions.length > 0 && p.rulesText !== null) {
+      const before = readText(path.join(p.dir, 'changes', p.version, 'snapshot', 'rules.md'));
+      if (before !== null) {
+        const old = parseRules(splitFrontmatter(before).body);
+        const liveNow = new Set(p.rules.map((r) => r.key));
+        const retiredNow = new Set(p.retired.map((r) => r.key));
+        for (const r of [...old.rules, ...old.retired]) {
+          if (!liveNow.has(r.key) && !retiredNow.has(r.key)) fail(`${rel}/rules.md`, `key "${r.key}" was released and is gone: a removed rule moves to "## Retired", its key is never dropped or reused`);
+        }
+        for (const r of old.retired) if (liveNow.has(r.key)) fail(`${rel}/rules.md`, `key "${r.key}" was retired and is live again: a key is never reused`);
+      }
+    }
     if (p.versions.length === 0 && !p.hasNext) fail(rel, 'no version and no changes/next: a new principle carries changes/next/change.md and is released as 1.0.0');
     if (p.versions.length > 0 && !p.hasNext) {
       const snap = path.join(p.dir, 'changes', p.version, 'snapshot');
@@ -137,6 +150,7 @@ export function checkStructure(packageRoot, { changed = null } = {}) {
     for (const f of walk(p.dir, ['changes', 'enforcement']).filter((x) => x.endsWith('.md') && x !== 'rules.md')) {
       const text = fs.readFileSync(path.join(p.dir, f), 'utf8');
       for (const m of text.matchAll(keyInProse)) {
+        if (/\.(md|json|ya?ml|m?js|ts|php|rs|py)$/.test(m[0])) continue;
         fail(`${path.relative(packageRoot, p.dir)}/${f}`, `"${m[0]}" looks like a rule key; the prose never uses keys`);
       }
     }

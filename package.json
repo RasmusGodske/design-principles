@@ -9,14 +9,33 @@
     "type": "git",
     "url": "git+https://github.com/RasmusGodske/design-principles.git"
   },
-  "keywords": ["design-principles", "architecture", "deep-modules", "skills", "claude-code"],
+  "keywords": [
+    "design-principles",
+    "architecture",
+    "deep-modules",
+    "skills",
+    "claude-code"
+  ],
   "type": "module",
   "files": [
+    "cli",
     "skills",
+    "principles.json",
     "README.md",
     "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "bin": {
+    "design-principles": "cli/bin.mjs"
+  },
+  "scripts": {
+    "check": "./check.sh && node scripts/check-structure.mjs",
+    "test": "node --test test/",
+    "release:plan": "node scripts/release.mjs plan"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
