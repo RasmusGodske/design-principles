@@ -54,5 +54,4 @@ Examples:
 
 - **Deep Modules** supplies the placement and the index: an agreement is part of the module it governs and follows its depth, and a module's README lists every agreement under it (see [its `working-agreements/` directory](../deep-modules/directories.md#working-agreements)).
 - **Documentation Placement** and **Discoverable Knowledge** supply the shape: an agreement is documentation at the altitude of the code it governs, reachable from one root, every link saying when to open it.
-- Later, not now: a repository with lower risk may keep fewer, looser agreements, and a shared base of agreements across repositories may follow. Nothing is built for either yet.
 - It is not a design principle. A principle says what good code looks like in any repository; an agreement says who decides, in this one.

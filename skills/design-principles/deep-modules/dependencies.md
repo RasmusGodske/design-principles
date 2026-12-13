@@ -29,7 +29,7 @@ depends_on:
     description: Legacy tenant plumbing.
 
 must_not_depend_on:
-  - paths: [payment-gateways/modules/stripe/**]
+  - paths: [payment-gateways/modules/gateway-a/**]
     reason: Billing must work with any gateway, not just one.
     instead: Resolve the gateway from configuration through the family's registry and call it through the shared contract.
 ---
