@@ -134,14 +134,14 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
         const names = [data[field]].flat().filter(Boolean);
         for (const name of names) {
           const entry = name in table ? sourcePaths(table[name]) : null;
-          if (!entry) fail(where, `${label} "${name}" is not in sources.json`);
+          if (!(name in table)) fail(where, `${label} "${name}" is not in sources.json`);
+          else if (!entry) fail(where, `${label} "${name}" has no path in sources.json (a path, a list of paths, or { "path": ..., "note": ... })`);
           else for (const file of entry) if (!fs.existsSync(path.join(repoRoot, file))) fail(where, `${label} "${name}" points at ${file}, which does not exist`);
         }
         return names.length > 0;
       };
       if (data.status === 'checked') {
-        if (!data.check) fail(where, '`check:` names the check that covers it');
-        else named('check', sources.checks, 'check');
+        if (!named('check', sources.checks, 'check')) fail(where, '`check:` names the check that covers it');
       } else if (data.status === 'review') {
         const hasLens = named('lens', sources.lenses, 'review lens');
         const hasRule = named('claude_rule', sources.claude_rules, 'Claude rule');
