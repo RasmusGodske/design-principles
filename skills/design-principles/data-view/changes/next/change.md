@@ -12,7 +12,7 @@ Having an address of its own and fetching only its own data are two checks.
 
 ## How to migrate
 
-Add a coverage entry for `data-view.section-fetches-only-its-own`.
+Add `design-principle-coverage/<principle>/<key>.md` (see the repository's docs) for `data-view.section-fetches-only-its-own`.
 
 ## How to enforce
 

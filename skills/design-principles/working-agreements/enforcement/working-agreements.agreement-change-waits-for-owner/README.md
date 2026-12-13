@@ -10,7 +10,7 @@ A pull request that adds or changes an agreement waits for the owner's decision.
 
 ## What it checks
 
-A reviewer checks the description states the agreement change; a missing statement is a must-fix.
+A reviewer checks the pull request was merged only after the owner decided on the agreement change; a merge without that decision is a must-fix.
 
 ## Why
 

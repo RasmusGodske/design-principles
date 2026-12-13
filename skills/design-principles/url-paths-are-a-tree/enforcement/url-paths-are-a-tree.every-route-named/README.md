@@ -19,3 +19,4 @@ A name is what lets the interface refer to a route without writing its path.
 ## Per stack
 
 - [Laravel](./laravel.md)
+- [Rust](./rust.md)

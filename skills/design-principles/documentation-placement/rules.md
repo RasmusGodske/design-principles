@@ -23,6 +23,7 @@ description: Every rule of Documentation Placement, each as one statement with i
 - `documentation-placement.index-named-readme`: Index documents are named README.md, except inside the subtree of a tool that forces another name.
 - `documentation-placement.numbering-only-for-sequences`: Files carry numeric prefixes only for a genuinely sequential, dependency-ordered process stated in the directory index.
 - `documentation-placement.templates-single-source`: A reusable template exists in one canonical home and is not copied.
+- `documentation-placement.self-evident-code-undocumented`: Self-evident code gets no doc-comment.
 - `documentation-placement.generated-docs-marked`: A generated document is marked "generated, do not hand-edit".
 - `documentation-placement.generated-docs-kept-apart`: Generated documents are kept apart from hand-written ones.
 - `documentation-placement.no-volatile-state`: A document states no counts, present lists, exact signatures or "for now" facts that the code already holds.

@@ -12,7 +12,7 @@ Reading the same check and checking in a fixed order are two questions.
 
 ## How to migrate
 
-Add a coverage entry for `every-action-through-a-service.on-behalf-returns-first-refusal`.
+Add `design-principle-coverage/<principle>/<key>.md` (see the repository's docs) for `every-action-through-a-service.on-behalf-returns-first-refusal`.
 
 ## How to enforce
 

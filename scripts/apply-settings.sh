@@ -15,8 +15,8 @@ if [ "${1:-}" != "--apply" ]; then
   echo "Would, on $repo:"
   echo "  - allow auto-merge, squash merge only, delete branch on merge"
   echo "  - create or replace the ruleset 'main' from .github/rulesets/main.json"
-  echo "  - ask for CLAUDE_CODE_OAUTH_TOKEN and save it as a repository secret (skip with an empty answer)"
   echo "  - set the variable AUTO_MERGE=on, so the auto-merge workflow runs (it does nothing until then)"
+  echo "  - ask for CLAUDE_CODE_OAUTH_TOKEN and save it as a repository secret (skip with an empty answer)"
   echo "Run again with --apply."
   exit 0
 fi

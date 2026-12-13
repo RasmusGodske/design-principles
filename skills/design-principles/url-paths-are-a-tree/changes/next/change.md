@@ -12,7 +12,7 @@ Whether every route has a name and whether the interface still writes paths out 
 
 ## How to migrate
 
-Add a coverage entry for `url-paths-are-a-tree.every-route-named`.
+Add `design-principle-coverage/<principle>/<key>.md` (see the repository's docs) for `url-paths-are-a-tree.every-route-named`.
 
 ## How to enforce
 

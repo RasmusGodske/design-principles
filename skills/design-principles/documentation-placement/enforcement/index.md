@@ -21,6 +21,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 ## Needs review
 
+- `documentation-placement.self-evident-code-undocumented`: ask of each new doc-comment what a reader would lose without it.
 - `documentation-placement.altitude-by-knowledge`: ask which of the three each new sentence is.
 - `documentation-placement.no-restating-the-code`: ask whether deleting the document would lose any knowledge.
 - `documentation-placement.describes-code-then-beside-it`: ask what the document primarily describes and where that code lives.

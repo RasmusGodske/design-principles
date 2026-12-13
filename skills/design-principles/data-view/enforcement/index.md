@@ -22,7 +22,7 @@ These are suggestions, never implementations: the shape of a check, in the stack
 - `data-view.section-fetches-only-its-own`: a reviewer checks the request for one section reads only that section's view.
 - `data-view.views-named-for-what-they-are`: a reviewer reads the name for place words such as page, screen or tool.
 - `data-view.view-per-view-not-per-entity`: a reviewer looks for one big entity shape shared by several views.
-- `data-view.sections-are-views`: a reviewer checks each section has its own address and its own data view.
+- `data-view.sections-are-views`: a reviewer checks each section has an address of its own.
 - `data-view.shared-frame-built-once`: a reviewer checks the frame has one builder and it decides nothing itself.
 - `data-view.inputs-match-the-view`: a reviewer checks the arguments match what the view is about.
 - `data-view.viewing-and-editing-separate`: a reviewer checks the show view offers Edit as an action and does not turn into a form.

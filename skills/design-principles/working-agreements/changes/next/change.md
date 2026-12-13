@@ -12,7 +12,7 @@ Telling the owner and waiting for the owner are two checks.
 
 ## How to migrate
 
-Add a coverage entry for `working-agreements.agreement-change-says-so`.
+Add `design-principle-coverage/<principle>/<key>.md` (see the repository's docs) for `working-agreements.agreement-change-says-so`.
 
 ## How to enforce
 
