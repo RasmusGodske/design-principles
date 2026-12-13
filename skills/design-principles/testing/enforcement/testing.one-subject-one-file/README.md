@@ -6,7 +6,7 @@ description: The question a reviewer asks about the rule testing.one-subject-one
 
 # testing.one-subject-one-file
 
-A subject's tests live in one test file, split only by behaviour and with the subject as the file-name prefix.
+A subject's tests live in one test file, or in files that share the subject's name as a prefix.
 
 ## What it checks
 

@@ -195,3 +195,13 @@ test('check: the structural checks of the principles themselves', () => {
   assert.equal(r.code, 1);
   assert.match(r.err, /rules\.md is missing/);
 });
+
+test('coverage --review: the rules a reviewer focuses on, with their lens', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure\n'), 'alpha.two': file('checked', 'check: arch-test\n') });
+  const r = run(['coverage', '--review'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /alpha\.one {2}\[structure\] {2}looked at 1\.0\.0\n {2}The statement of alpha\.one/);
+  assert.doesNotMatch(r.out, /alpha\.two/);
+});

@@ -1,0 +1,39 @@
+#!/usr/bin/env sh
+# The repository settings that only the owner can change: run it once, as the owner (it needs admin).
+#   sh scripts/apply-settings.sh            show what it would do
+#   sh scripts/apply-settings.sh --apply    do it
+# 1. Allow auto-merge (squash only) and delete branches after merge.
+# 2. Replace the "main" ruleset with .github/rulesets/main.json: pull requests and the checks `structure` and
+#    `review` are required, force pushes and deletion are blocked, and the owner (admin role) and GitHub Actions
+#    (the release commit) may bypass.
+# 3. Optionally save the review agent's API key as a secret (it is asked for, never stored in a file).
+set -eu
+repo="${REPO:-RasmusGodske/design-principles}"
+here="$(cd "$(dirname "$0")/.." && pwd)"
+if [ "${1:-}" != "--apply" ]; then
+  echo "Would, on $repo:"
+  echo "  - allow auto-merge, squash merge only, delete branch on merge"
+  echo "  - create or replace the ruleset 'main' from .github/rulesets/main.json"
+  echo "  - ask for ANTHROPIC_API_KEY and save it as a repository secret (skip with an empty answer)"
+  echo "Run again with --apply."
+  exit 0
+fi
+gh api -X PATCH "repos/$repo" -F allow_auto_merge=true -F delete_branch_on_merge=true -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false >/dev/null
+echo "auto-merge on"
+existing=$(gh api "repos/$repo/rulesets" --jq '.[] | select(.name=="main") | .id' || true)
+if [ -n "$existing" ]; then
+  gh api -X PUT "repos/$repo/rulesets/$existing" --input "$here/.github/rulesets/main.json" >/dev/null
+  echo "ruleset 'main' replaced"
+else
+  gh api -X POST "repos/$repo/rulesets" --input "$here/.github/rulesets/main.json" >/dev/null
+  echo "ruleset 'main' created"
+fi
+printf 'Anthropic API key for the review agent (empty to skip): '
+stty -echo 2>/dev/null || true
+read -r key
+stty echo 2>/dev/null || true
+echo
+if [ -n "$key" ]; then
+  printf '%s' "$key" | gh secret set ANTHROPIC_API_KEY --repo "$repo"
+  echo "secret ANTHROPIC_API_KEY saved"
+fi

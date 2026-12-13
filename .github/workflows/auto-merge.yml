@@ -1,0 +1,25 @@
+name: auto-merge
+
+# A pull request from a trusted account merges by itself once everything passes; any other waits for Rasmus.
+# Needs "Allow auto-merge" on in the repository settings and a ruleset requiring the checks (scripts/apply-settings.sh).
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable:
+    if: >-
+      !github.event.pull_request.draft &&
+      (github.event.pull_request.user.login == 'RasmusGodske' ||
+       github.event.pull_request.user.login == 'prowi-workspace-agent-personal[bot]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable auto-merge (squash); it merges when the required checks pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR" --auto --squash --repo "${{ github.repository }}"

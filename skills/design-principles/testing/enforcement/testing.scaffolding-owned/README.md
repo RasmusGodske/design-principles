@@ -6,7 +6,7 @@ description: The question a reviewer asks about the rule testing.scaffolding-own
 
 # testing.scaffolding-owned
 
-Scaffolding lives in a reserved directory of the test subtree of the area that uses it, and moves up only to the nearest common ancestor of its users.
+Scaffolding lives in a reserved directory in the test subtree of the area that uses it.
 
 ## What it checks
 

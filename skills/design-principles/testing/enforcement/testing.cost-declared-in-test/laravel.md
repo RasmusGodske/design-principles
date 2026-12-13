@@ -14,4 +14,5 @@ it('cost is not in the path', function () {
     expect($dirs->intersect(['unit', 'integration', 'feature'])->all())->toBe([]);
 });
 ```
+
 Tags are PHPUnit `#[Group('database')]` attributes or Pest `->group('database')`; untagged means the cheapest tier.

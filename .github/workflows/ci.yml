@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # The structural checks: every rule has a unique key; a changed principle carries its change file; the root
+  # matches the newest snapshot; framework code only in examples and enforcement; the release plan is valid.
+  structure:
+    # A draft pull request runs no CI; marking it ready starts it.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The principles name no stack and no project outside examples and enforcement; links resolve
+        run: ./check.sh
+      - name: Structure (keys, enforcement, versions, snapshots)
+        run: node scripts/check-structure.mjs
+      - name: A principle changed in this pull request carries changes/next/change.md
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-structure.mjs --base "origin/${{ github.base_ref }}"
+      - name: The release this would make (versions follow the keys; nothing lower than they require)
+        run: node scripts/release.mjs plan
+      - name: Tests
+        run: npm test

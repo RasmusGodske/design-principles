@@ -16,4 +16,5 @@ if (! collect($groups)->contains(fn ($a) => in_array($a->newInstance()->name(), 
         'This test touches the database: add #[Group(\'database\')] to it.'));
 }
 ```
+
 Back it with one test that expects the exception from an untagged test.

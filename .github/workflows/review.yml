@@ -1,0 +1,44 @@
+name: review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  # An AI reviewer that knows nothing of any project. It asks whether a stranger would understand every example,
+  # whether anything of the project it came from slipped in, whether rules are clear, and whether the proposed
+  # bump is right. It needs the repository secret ANTHROPIC_API_KEY; without it the job says so and passes.
+  review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Review the diff
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::ANTHROPIC_API_KEY is not set as a repository secret, so the review agent did not run."
+            exit 0
+          fi
+          git diff "origin/${{ github.base_ref }}...HEAD" -- skills README.md CLAUDE.md ':!skills/design-principles/*/changes/*/snapshot' > diff.patch
+          if [ ! -s diff.patch ]; then echo "No principle text changed."; exit 0; fi
+          head -c 400000 diff.patch > diff.trimmed
+          npm install -g @anthropic-ai/claude-code
+          { cat .github/review/agnostic-review.md; printf '\n--- THE DIFF ---\n'; cat diff.trimmed; } > prompt.txt
+          claude -p --model claude-sonnet-5-5 --max-turns 1 < prompt.txt > review.txt
+          cat review.txt
+          { echo "**Review agent (knows no project)**"; echo; cat review.txt; } > comment.md
+          gh pr comment "$PR" --body-file comment.md || true
+          grep -q '^VERDICT: PASS' review.txt

@@ -32,6 +32,7 @@ const HELP = `design-principles ${pkg.version}
   whatsnew [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at
                                          (--latest: against the newest published version, fetched with npm)
   coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules; lists what is out of date
+  coverage --review                      the rules marked `review`, with their lens: what a review agent focuses on
   refs                                   where this repository refers to each rule key; fails on a key that no longer exists
   check                                  the structural checks of the principles themselves (for contributors)
 
@@ -123,9 +124,25 @@ function whatsnew() {
   return 0;
 }
 
+function reviewList(dir) {
+  const principles = loadAll(packageRoot);
+  const base = path.join(process.cwd(), dir);
+  for (const p of principles) {
+    for (const r of p.rules) {
+      const file = path.join(base, p.name, `${r.key}.md`);
+      if (!fs.existsSync(file)) continue;
+      const { data } = splitFrontmatter(fs.readFileSync(file, 'utf8'));
+      if (data.status !== 'review') continue;
+      out(`${r.key}  [${data.lens ?? data.claude_rule ?? '?'}]  looked at ${data.version ?? '?'}\n  ${r.statement}`);
+    }
+  }
+  return 0;
+}
+
 function coverage() {
   const dir = flag('--dir') || COVERAGE_DIR;
   const strict = flag('--strict');
+  if (flag('--review')) return reviewList(dir);
   const { errors, outdated, summary } = checkCoverage(packageRoot, process.cwd(), { dir });
   for (const e of errors) console.error(`  - ${e}`);
   if (outdated.length) {
