@@ -45,6 +45,12 @@ Identify the module first. Ask: *"What domain does this class's behaviour belong
 - **Multiple plausible modules?** Pick the strongest by asking who *owns* the behaviour. Usually one is the producer (defines the concept) and the other is a consumer; the producer keeps it.
 - **No clear answer?** Stop — this is a smell. See "When nothing fits" below.
 
+If the module does not exist yet, first decide what kind it is: a domain, part of one, or a support module ([support modules](support-modules.md), the litmus test). Whether the modules themselves are right (what is top-level, what nests where) is decided by [one obvious place](one-obvious-place.md): if this question has no single obvious module, fix the grouping first.
+
+To decide *which module owns it*, apply the [ownership test](../detachable-domain/README.md#the-ownership-test) (whose words, who changes it when the rules change, decides or only arranges), the same test that settles a cross-module dependency. It also decides where a new module, or legacy code being migrated into one, lives.
+
+**Never move a module to make a check pass** (another parent, a higher level, a new name). If a check fails because of where a module sits, stop and ask the person who owns the structure.
+
 ### 2. Is this a value or behaviour?
 
 - **Value** — data class, enum, exception, event. Goes in the matching kind directory; *which* one depends on the next question.

@@ -12,7 +12,7 @@ A half-converted codebase is workable. A half-converted codebase that keeps cree
 
 **The modules root makes the line physical.** New convention modules live under the modules root (`modules/` in the neutral spelling — your [binding](bindings/) names the real path); the legacy, type-organized layout (`services/`, `models/`, `controllers/`, `jobs/`, …) stays where it was. You don't have to remember which directories are "modernized" — the path tells you. Legacy code never moves under the modules root except as a deliberate, scoped migration.
 
-## The four rules
+## The five rules
 
 ### 1. New domains follow the convention
 
@@ -33,6 +33,10 @@ These are zero-cost decisions and don't disrupt existing structure:
 - **Naming.** Drop redundant module prefixes. A new class called `IssueCode` (in whatever directory the legacy area uses) is better than `BillingIssueCode`. The prefix is removable; the structural placement isn't.
 - **Most-cohesive home.** When adding new related code, put it in the location that makes the most sense for the behaviour, not the path of least resistance.
 - **Avoid junk drawers.** Even in legacy code, don't create a new `helpers/` or `util/` directory. Find an existing module that owns the behaviour. If genuinely none does, that is a sign of a missing module — surface it.
+
+### 5. Migrating legacy code into a module: callers move to the public surface in the same change
+
+When legacy code becomes a module, every caller of its model (a controller, a service, a job) moves to the module's `public/services` in the same pull request, so no baseline entry is created for the old callers. Where the module sits is decided by the [ownership test](../detachable-domain/README.md#the-ownership-test) and never changes to make a check pass: if a check fails because of where the module sits, stop and ask.
 
 ## What to decide alone vs. what to surface
 

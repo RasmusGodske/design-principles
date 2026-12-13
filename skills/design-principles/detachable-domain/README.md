@@ -65,6 +65,22 @@ Assess each axis on its own:
 - **Database axis** — *Could a caller of this domain be tested with the service mocked to return data classes, and could the inner logic run on a hand-built graph with zero rows?* If a caller needs real rows, it is reaching past the service to a model.
 - **Domain axis** — *If a neighbour moved to a different database or service tomorrow, would anything but this domain's resolve/dispatch shell change?* If business logic or a stored reference would change, it is reaching across the boundary.
 
+## The ownership test
+
+The rules above say each entity has one owner. They do not say how to tell, for a piece of code, **which domain owns the question it answers**. A path rule is not enough: code can reach a neighbour through nothing but its published surface and still sit in the wrong domain, because it makes the neighbour's decisions from the outside. A check that only asks "is this dependency declared?" passes such code; declaring a dependency does not make the code belong where it is.
+
+When code in one domain needs something from another, ask three questions:
+
+1. **Whose words does the code use?** If it speaks the other domain's vocabulary (its entities, rules, states), it belongs there.
+2. **Who has to change it when the rules change?** If a change to the other domain's rules (a new type, a new state) would force an edit here, the code belongs to the other domain.
+3. **Does it decide, or only arrange?** A domain that only asks other domains questions and lays out the answers is fine. The moment it filters, ranks, picks or computes on the other domain's data, it is making the other domain's decisions.
+
+If any answer points at the other domain, **the code moves there**, and the calling domain gets a question-shaped service on the owner's public surface (for example "this customer's open orders") instead of a dependency on the owner's internals. Declaring the dependency is never the fix.
+
+The same test decides where a new module, or legacy code being migrated into a module, lives: the owner of the words and the rules is the parent, and a module is never placed elsewhere to make a check pass.
+
+For example, an Ordering domain shows a customer's recent orders on a summary page and also needs to know which of the customer's products are discontinued. Ordering loads Catalog's product records, compares their status against a list of values, and drops the matches. It uses Catalog's words (product, status), a new status would force an edit in Ordering, and it filters Catalog's data: all three answers point at Catalog. The filter moves into Catalog, which publishes "is this product still sold?"; Ordering asks and lays out the answer.
+
 ## Relationship to the other principles
 
 - [`pure-core-persistent-shell`](../pure-core-persistent-shell/README.md) is about a **computation's insides** — no writes, no hidden reads, runs twice cleanly. Detachable-domain is about **dependency topology** — where the model lives and who depends on it. They share one tool (the data class) but make different claims; detachable-domain *uses* pure-core for its inner computations.

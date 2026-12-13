@@ -21,6 +21,8 @@ The [Deep Modules](../../README.md) convention names **roles**. This binding say
 | Persistence | `Models/` — Eloquent models |
 | Entry points | `Http/` (controllers, form requests, middleware, resources), `Console/` (Artisan commands), `Jobs/` (`ShouldQueue` classes), `Listeners/` |
 | Wiring | `{Domain}ServiceProvider.php` at the module root (see below) |
+| Working agreements | `WorkingAgreements/`, beside `Services/` — see [Working Agreements](../../../working-agreements/README.md) |
+| Support modules | `app/Modules/Support/Modules/{Runtime,Testing,Development}/Modules/{Tool}/` — see [support modules](../../support-modules.md) |
 | Sub-modules | `Modules/{SubModule}/` — path reads `app/Modules/Billing/Modules/Calculation/` |
 | Family | A family module `Modules/{Family}/` (singular), members under its `Modules/` — path reads `app/Modules/Payment/Modules/PaymentGateway/Modules/Stripe/`; the member's class is `StripePaymentGateway` |
 | Data-class layers | `Data/Payloads/*ActionPayloadData` (an action's input), `Data/Views/*ViewData` (what a data view returns; replaces the older controller-owned `Data/Http/Controllers/{Controller}/*PropsData`), `*Data` at root (domain) — typically Spatie Laravel Data classes |
@@ -49,7 +51,8 @@ app/Modules/{Domain}/
 ├── Http/
 ├── Console/
 ├── Jobs/
-└── Listeners/
+├── Listeners/
+└── WorkingAgreements/                     ← optional — agreements that govern only this module
 ```
 
 ## The module's faces (naming)
@@ -65,6 +68,7 @@ Controllers are *not* faces here: Laravel registers routes by FQCN in `routes/`,
 
 ## Things Laravel makes specific
 
+- **Middleware** a module owns (how a request proves who is calling, say) is *defined* in its `Http/`; it is *applied* only in the route group barrels under `routes/`. Never `withoutMiddleware` on a route: a route that must not have a group's middleware does not belong in that group ([URL paths are a tree](../../../url-paths-are-a-tree/README.md)).
 - **Routes** import controllers by FQCN; that is a route file's job, and route files live outside `app/` (`routes/`). A module does not register routes from its provider.
 - **Framework glue at fixed paths** (`app/Providers/`, `app/Console/Kernel`-style files where they exist, `bootstrap/`) stays put — it is not a module.
 - **Cross-module Eloquent relationships** (`belongsTo`, `hasMany`) require importing the related model. Treat the imported model as a published reference: keep its surface minimal, prefer accessors over raw public properties, route mutations through `Public/Services/`.
@@ -173,6 +177,10 @@ arch('module internals are private')
 Repeat per module (or generate the cases from the `app/Modules/*` listing). Equivalent tooling: PHPArkitect or Deptrac — define each module as a layer, declare its public paths, declare its internal paths, and fail CI on any cross-module import that touches an internal path.
 
 Enforcement is opt-in; the convention works as a guideline without it, but violations accumulate quietly. Add the test when the cost of drift outweighs the cost of setup.
+
+## Dependency declarations and models closed
+
+The declarations of [`dependencies.md`](../../dependencies.md) go in each module README's frontmatter with PHP namespaces (`paths: [App\Modules\Billing\Public\**]`). A small framework-free checker (reading directories and frontmatter, never booting Laravel) enforces default-deny, the `must_not_depend_on` list, `Public/`-only reach between parent, child and sibling, and models closed to every class outside the module; an Eloquent model may import another module's model, because a relation needs it. Each finding class that may be baselined has a baseline file that only shrinks. Pest architecture tests, PHPArkitect and Deptrac express the same checks if you would rather not write a checker.
 
 ## Legacy Laravel layouts
 

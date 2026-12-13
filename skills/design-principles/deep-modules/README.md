@@ -130,7 +130,7 @@ Add directories as the module genuinely needs them. A small module might be a RE
 
 ### Decomposing a module
 
-Modules grow. A module is broken into smaller pieces in one place only: **every child module lives under `modules/`**, and a module's root holds nothing but its `README.md`, its wiring file and the reserved role directories (`public/`, `services/`, `models/`, `data/`, `enums/`, `entrypoints/`, `modules/`, in the binding's spelling). A directory with a free name at a module's root is a mistake. A child is one of two things: a **sub-module**, a slice of the parent, or a **family module**, which holds the kinds of one thing. A module can have neither, either, or several of both.
+Modules grow. A module is broken into smaller pieces in one place only: **every child module lives under `modules/`**, and a module's root holds nothing but its `README.md`, its wiring file and the reserved role directories (`public/`, `services/`, `models/`, `data/`, `enums/`, `entrypoints/`, `modules/`, `working-agreements/`, in the binding's spelling). A directory with a free name at a module's root is a mistake. A child is one of two things: a **sub-module**, a slice of the parent, or a **family module**, which holds the kinds of one thing. A module can have neither, either, or several of both.
 
 #### Sub-modules — for internal complexity
 
@@ -227,7 +227,10 @@ This README is the spine. Load other files only when the task requires depth.
 | [`default-shape.md`](default-shape.md) | Creating a new module or sanity-checking the shape of an existing one |
 | [`directories.md`](directories.md) | "What goes in this role/directory?" / "Is this class in the right place?" — includes the wiring rule |
 | [`public-surface.md`](public-surface.md) | Deciding whether something is public or internal, and how to enforce the boundary |
+| [`dependencies.md`](dependencies.md) | Declaring or checking which modules a module may import from — the `depends_on` / `must_not_depend_on` declarations, models closed to outsiders, `public/` only between neighbours |
 | [`promotion-criteria.md`](promotion-criteria.md) | Considering whether to add an optional structural element |
+| [`support-modules.md`](support-modules.md) | Deciding whether something is a domain or a support module (the litmus test), and what support modules may depend on |
+| [`one-obvious-place.md`](one-obvious-place.md) | Deciding what is a top-level module, what nests inside another, and checking every thing has exactly one obvious place |
 | [`decision-tree.md`](decision-tree.md) | Actively placing a new class and unsure where it belongs |
 | [`naming-and-placement.md`](naming-and-placement.md) | Naming a new class |
 | [`testing.md`](testing.md) | Deciding what to test, at what level, what NOT to test |

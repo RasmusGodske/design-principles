@@ -103,6 +103,7 @@ Outside callers may not import directly. Routing here goes through the module's 
 - **When to add:** When the module exposes an endpoint, command, job, or reacts to an event.
 - **Notes:**
   - Entry points are thin — they delegate every mutation to `public/services/`.
+  - A module may *define* middleware (request guards) here, when it owns what the middleware checks (how a request proves who is calling, for example). It never *applies* it: only the route files' group barrels attach middleware to routes, so every route's protection can be read in the routes tree, and no module can widen or narrow a group on its own. See [URL paths are a tree](../url-paths-are-a-tree/README.md).
   - Outside callers triggering async work go through `public/services/`, which dispatches the job internally.
   - Listeners live in the *consumer* module (the one that reacts), never the producer.
 
@@ -123,6 +124,13 @@ Outside callers may not import directly. Routing here goes through the module's 
 - **When to add:** When the second member exists and the family has a clean name. See [`promotion-criteria.md`](promotion-criteria.md#family--kinds-of-the-same-thing) and [`framework-and-implementation`](../framework-and-implementation/README.md) for what may live in the family module rather than in a member.
 
 > **Changed 11 November 2026.** The `framework/` directory is removed from this reference. Shared code of a family now lives in the family module, a normal module under `modules/`, and the members are modules under it. A module's root therefore holds only reserved directories, and the tree shows what is structure and what is a child.
+
+### `working-agreements/`
+
+- **Purpose:** The module's working agreements: what an agent may decide alone in this module and what it must run by a person (see [Working Agreements](../working-agreements/README.md)). They live inside the module because they are knowledge about this part of the code, and move and are deleted with it.
+- **Contents:** One markdown file per agreement, each opening with its own *Read when* line and, for a module, listing the concrete checks to run before changing the module.
+- **Listed in:** the module's own `README.md`, with a read-when line for each agreement **inside the module and inside every nested sub-module**, so reading one module's README shows every agreement underneath it. The same agreement is also listed in the repository's root `working-agreements/index.md`, and in the README of every module above it.
+- **When to add:** When the agreement governs this module and nothing outside it. One that governs two sibling modules lives in their nearest common parent, never in both; one that governs no particular part lives in the repository's root `working-agreements/`. See [where an agreement lives](../working-agreements/README.md#where-an-agreement-lives).
 
 ## Wiring
 
