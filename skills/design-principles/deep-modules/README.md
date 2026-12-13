@@ -8,7 +8,7 @@ description: 'Depth is leverage — hide a lot of behaviour behind a small inter
 
 > **Depth is leverage at the interface — the amount of behaviour a caller can exercise per unit of interface they have to learn.**
 
-A **deep module** hides a lot of behaviour behind a small interface. A **shallow module's** interface is nearly as complex as its implementation — the caller gains little by going through it. This principle has two halves: the *lens* (how to judge depth) and the *convention* (a module layout that makes depth the default shape). The lens is language-independent; the convention names **roles**, and [framework examples](#stack-bindings) says what each role is called in your stack.
+A **deep module** hides a lot of behaviour behind a small interface. A **shallow module's** interface is nearly as complex as its implementation — the caller gains little by going through it. This principle has two halves: the *lens* (how to judge depth) and the *convention* (a module layout that makes depth the default shape). The lens is language-independent; the convention names **roles**, and [framework examples](#framework-examples) says what each role is called in your stack.
 
 ## The lens
 
@@ -237,12 +237,11 @@ This README is the spine. Load other files only when the task requires depth.
 | [`test-structure.md`](test-structure.md) | Module-specific test placement — factories, module-scoped fixtures, cross-module reach (general suite shape lives in the [Testing principle](../testing/README.md)) |
 | [`legacy-code.md`](legacy-code.md) | Working in a codebase that pre-dates the convention |
 | [`visualization.md`](visualization.md) | Drawing or explaining a structure (ASCII, Mermaid) |
-| [`examples/`](examples/README.md) | Looking for a matching pattern from a worked example |
-| [`examples/`](examples/) | Framework examples — the real directory names, wiring mechanism, the module's framework-facing classes, and the enforcement tool for a specific stack; today: [`laravel`](examples/laravel/README.md), [`nestjs`](examples/nestjs/README.md) |
+| [`examples/`](examples/) | Framework examples — the real directory names, wiring mechanism, the module's framework-facing classes, and the enforcement tool for a specific stack, one folder per stack under `examples/` |
 
 ## Framework examples
 
-This doc names **roles** (public surface, internal service, persistence, entry point, wiring, decomposition) and uses neutral lowercase directory names as illustrations. A **framework example** maps those roles onto one stack: the modules root, the real directory names, the namespace/package convention, the wiring mechanism (DI container, module registration, plain constructors), the native visibility mechanism if any, and the enforcement tool. Bindings live at `bindings/{stack}/README.md`, with their worked examples beside them.
+This doc names **roles** (public surface, internal service, persistence, entry point, wiring, decomposition) and uses neutral lowercase directory names as illustrations. A **framework example** maps those roles onto one stack: the modules root, the real directory names, the namespace/package convention, the wiring mechanism (DI container, module registration, plain constructors), the native visibility mechanism if any, and the enforcement tool. Framework examples live at `examples/<stack>/README.md`, with their worked examples beside them.
 
 If no framework example exists for your stack, apply the roles directly using the language's native visibility mechanism, and write the framework examples down once the shape has settled.
 

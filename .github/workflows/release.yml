@@ -82,5 +82,6 @@ jobs:
           for attempt in 1 2 3; do
             git push origin HEAD:main --follow-tags && break
             git pull --rebase origin main
+            git tag -f "v${{ steps.plan.outputs.next }}"
           done
           gh release create "v${{ steps.plan.outputs.next }}" --title "Design principles ${{ steps.plan.outputs.next }}" --notes-file release-notes.md

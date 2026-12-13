@@ -1,9 +1,9 @@
 name: auto-merge
 
-# A pull request from a trusted account merges by itself once everything passes; any other waits for Rasmus.
+# A pull request from a trusted account (checked by numeric user id, branch in this repository) merges by itself once everything passes; any other waits for Rasmus.
 # Needs "Allow auto-merge" on in the repository settings and a ruleset requiring the checks (scripts/apply-settings.sh).
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
@@ -14,8 +14,8 @@ jobs:
   enable:
     if: >-
       !github.event.pull_request.draft &&
-      (github.event.pull_request.user.login == 'RasmusGodske' ||
-       github.event.pull_request.user.login == 'prowi-workspace-agent-personal[bot]')
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.pull_request.user.id == 8774823 || github.event.pull_request.user.id == 368645745)
     runs-on: ubuntu-latest
     steps:
       - name: Enable auto-merge (squash); it merges when the required checks pass

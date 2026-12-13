@@ -22,9 +22,9 @@ description: 'Every rule of data view as one checkable statement with its stable
 - `data-view.viewing-and-editing-separate`: An edit form is its own view with its own data view, separate from the view that shows the record.
 - `data-view.other-entities-asked-with-filters`: A slice of another entity is asked of that entity's owner as a filter on its on-behalf service.
 - `data-view.embed-never-edit`: An on-behalf service's answer goes into the view shape as it arrived, with nothing removed or changed.
-- `data-view.actor-facts-come-as-data`: A fact about who is looking is returned by the on-behalf service as data, and a template uses it for wording only, never to hide anything.
+- `data-view.actor-facts-come-as-data`: A fact about who is looking is returned by the on-behalf service as data that a template uses for wording only, never to hide anything.
 - `data-view.actions-come-from-on-behalf`: The actions of a view are the action lists the on-behalf services returned, arranged but never invented by the data view.
-- `data-view.absent-is-not-rendered`: A part or section that did not come back is not rendered, and no second list decides which exist.
+- `data-view.absent-is-not-rendered`: A part or section that did not come back is not rendered, whatever a second list says.
 - `data-view.decide-now-fetch-later`: A section shown before its data loads has its cheap "may this actor see it" answer fetched immediately.
 - `data-view.lists-fetch-in-batches`: A list view asks an on-behalf service once for the whole page of rows, never once per row.
 - `data-view.refusal-look-is-presentation`: The presentation decides only how a refusal looks, never whether to refuse.

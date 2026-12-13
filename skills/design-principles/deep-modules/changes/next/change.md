@@ -5,7 +5,7 @@ bump: major
 
 ## What changed
 
-The principle now has a rules.md that lists each of its rules as one statement with a stable key, and an enforcement folder that sorts every rule into easy to check mechanically, needs review, or not worth enforcing. The principle's text is unchanged.
+The principle now has a rules.md that lists each of its rules as one statement with a stable key, and an enforcement folder that sorts every rule into easy to check mechanically, needs review, or not worth enforcing. The principle's meaning is unchanged; its page now says "framework examples" and `examples/<stack>/` where it said "bindings".
 
 ## Why
 

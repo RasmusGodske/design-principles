@@ -9,7 +9,7 @@ description: 'Every rule of acting on behalf as one checkable statement with its
 ## Rules
 
 - `acting-on-behalf.actor-passed-explicitly`: An on-behalf service takes the actor as an explicit argument and never reads the current user from ambient request state.
-- `acting-on-behalf.actor-resolved-at-junction`: The actor is resolved once, at the junction where a way in starts, and nothing below it reads the session, a header or a token.
+- `acting-on-behalf.actor-resolved-at-junction`: The actor is resolved only at the junction where a way in starts, never below it from the session, a header or a token.
 - `acting-on-behalf.actors-use-on-behalf`: Every entry point that serves an actor calls an on-behalf service and never calls a base service directly.
 - `acting-on-behalf.on-behalf-never-writes`: An on-behalf service only checks and delegates: it never queries, writes or sends anything itself.
 - `acting-on-behalf.shape-is-allowlist`: An on-behalf service returns a typed data shape that lists what may ever be shown, never the stored record itself.
