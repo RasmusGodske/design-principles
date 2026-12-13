@@ -189,7 +189,7 @@ function coverage() {
 function refs() {
   const { found, problems } = findRefs(packageRoot, process.cwd());
   for (const [key, where] of [...found].sort()) out(`${key}\n${where.map((w) => `  ${w.file}:${w.line}`).join('\n')}`);
-  if (found.size === 0) out('No rule keys referred to.');
+  if (found.size === 0) out(`No rule keys referred to outside ${COVERAGE_DIR}/ (the coverage files are checked by \`coverage\`; this lists where Claude rules, checks, docs and code name a key).`);
   for (const p of problems) console.error(`  - ${p}`);
   if (problems.length) console.error(`REFS: ${problems.length} reference(s) to a key that no longer exists`);
   return problems.length ? 1 : 0;

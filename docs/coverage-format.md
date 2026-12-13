@@ -56,6 +56,10 @@ A file may name several sources: `check: [module-boundaries, import-lint]`, or a
 
 Every path must exist; each name in a file must be in `sources.json`.
 
+A check or lens that has no file of its own (a compiler flag, a scanner run by a CI step) still needs one path in `sources.json`: point at the file that configures it (a config file, the workflow step's file) and say what it covers in the `note`.
+
+**Rule keys are file names.** `deep-modules.public-surface-only` becomes `design-principle-coverage/deep-modules/deep-modules.public-surface-only.md`, so a repository's own checks over file names (a banned-word scan, a naming lint) see the key. A key can contain a word that check bans (a rule about legacy code has `legacy` in its key); exclude `design-principle-coverage/` from such a scan rather than rename the file, because the file name must be the key. The folder is named after the principle for the same reason; a lint that treats a folder of that name as something of its own (an agreements folder, say) needs the same exclusion.
+
 ## Starting
 
 `npx @rasmusgodske/design-principles coverage init` writes a `not-yet` file for every rule that has none (version of the installed principle, a placeholder reason) and an empty `sources.json` if there is none. It never overwrites a file, so it is also how a new version's new rules get their files. The check passes at once, with one warning per file whose reason is still the placeholder; replace each with the truth. `coverage --help` prints the commands.
@@ -74,7 +78,7 @@ Every path must exist; each name in a file must be in `sources.json`.
 
 It does not fail on a file last looked at against an *older* version: it lists those, as the to-do list of an upgrade (`--strict` makes them fail). `design-principles whatsnew` shows the change files that explain the difference, and `design-principles show <key>` the rule and how to check it.
 
-`design-principles refs` finds where the repository refers to each key (in Claude rules, checks, docs) and fails on a reference to a key that no longer exists.
+`design-principles refs` finds where the repository refers to each key *outside* `design-principle-coverage/` (in Claude rules, checks, docs, comments in code) and fails on a reference to a key that no longer exists or is retired. The coverage files are checked by `coverage`, so a repository that points at rules only through them gets "no rule keys referred to" from `refs`: that is not a failure. Put a key where a person will read it next to the thing it concerns, such as the comment on a check or the line in a Claude rule that states the rule; that is what `refs` finds, and what makes a key in a failing test or a review comment one search away from its guide.
 
 The review agent of a repository focuses on the rules marked `review`: `design-principles coverage --review` lists them with their lens, the statement and the version.
 
