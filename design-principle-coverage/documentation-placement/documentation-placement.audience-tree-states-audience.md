@@ -1,5 +1,5 @@
 ---
-status: not yet
+status: not-yet
 version: 1.1.0
 ---
 

@@ -1,5 +1,5 @@
 ---
-status: not applicable
+status: not-applicable
 version: 1.0.0
 ---
 

@@ -98,11 +98,25 @@ test('coverage: a complete, honest repository passes', () => {
   const repo = tmp();
   coverage(repo, {
     'alpha.one': file('checked', 'check: arch-test\n'),
-    'alpha.two': file('not yet', '', 'Not enforced yet: three legacy modules still import each other, tracked in the baseline.'),
+    'alpha.two': file('not-yet', '', 'Not enforced yet: three legacy modules still import each other, tracked in the baseline.'),
   });
   const r = run(['coverage'], { root, cwd: repo });
   assert.equal(r.code, 0, r.err);
-  assert.match(r.out, /checked 1, review 0, not yet 1, not applicable 0/);
+  assert.match(r.out, /checked 1, review 0, not-yet 1, not-applicable 0/);
+});
+
+test('coverage: the spaced spelling of a status still passes, with a warning that names the new one', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, {
+    'alpha.one': file('not yet', '', 'Not enforced yet: three legacy modules still import each other, tracked in the baseline.'),
+    'alpha.two': file('not applicable', '', 'This repository has no modules to publish through, so the rule has nothing to hold on.'),
+  });
+  const r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.err, /2 warning\(s\)/);
+  assert.match(r.err, /status "not yet" is spelled "not-yet" now/);
+  assert.match(r.out, /not-yet 1, not-applicable 1/);
 });
 
 test('coverage: no folder, a missing file, an unknown key, a retired key all fail', () => {
@@ -122,15 +136,15 @@ test('coverage: a check or lens that does not exist, no reason, bad status, no v
   const repo = tmp();
   coverage(repo, {
     'alpha.one': file('checked', 'check: no-such-check\n'),
-    'alpha.two': file('not applicable', '', 'No.'),
+    'alpha.two': file('not-applicable', '', 'No.'),
   });
   write(repo, 'design-principle-coverage/alpha/alpha.three.md', '');
   let r = run(['coverage'], { root, cwd: repo });
   assert.match(r.err, /check "no-such-check" is not in sources\.json/);
-  assert.match(r.err, /"not applicable" must say why/);
+  assert.match(r.err, /"not-applicable" must say why/);
   coverage(repo, { 'alpha.one': file('maybe'), 'alpha.two': '---\nstatus: review\nlens: structure\n---\n\nReviewed by the structure lens.\n' });
   r = run(['coverage'], { root, cwd: repo });
-  assert.match(r.err, /status is one of: checked, review, not yet, not applicable \(got "maybe"\)/);
+  assert.match(r.err, /status is one of: checked, review, not-yet, not-applicable \(got "maybe"\)/);
   assert.match(r.err, /`version` is the principle version/);
 });
 

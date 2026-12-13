@@ -143,13 +143,17 @@ function coverage() {
   const dir = flag('--dir') || COVERAGE_DIR;
   const strict = flag('--strict');
   if (flag('--review')) return reviewList(dir);
-  const { errors, outdated, summary } = checkCoverage(packageRoot, process.cwd(), { dir });
+  const { errors, warnings, outdated, summary } = checkCoverage(packageRoot, process.cwd(), { dir });
   for (const e of errors) console.error(`  - ${e}`);
+  if (warnings.length) {
+    console.error(`${warnings.length} warning(s):`);
+    for (const w of warnings) console.error(`  - ${w}`);
+  }
   if (outdated.length) {
     out(`${outdated.length} rule(s) last looked at against an older version (an upgrade to-do list):`);
     for (const o of outdated) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);
   }
-  out(`checked ${summary.checked ?? 0}, review ${summary.review ?? 0}, not yet ${summary['not yet'] ?? 0}, not applicable ${summary['not applicable'] ?? 0}`);
+  out(`checked ${summary.checked ?? 0}, review ${summary.review ?? 0}, not-yet ${summary['not-yet'] ?? 0}, not-applicable ${summary['not-applicable'] ?? 0}`);
   if (errors.length) {
     console.error(`COVERAGE: ${errors.length} problem(s)`);
     return 1;
