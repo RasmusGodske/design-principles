@@ -13,7 +13,7 @@ A project can only adopt a principle mechanically when each rule has a name that
 
 ## How to migrate
 
-Nothing changes in the text. A project adds `design-principle-coverage/<principle>/<key>.md` per rule, with `status` and `version` in the frontmatter and its sources listed in `sources.json` (see `docs/coverage-format.md`), saying how it follows, checks or deliberately departs from each rule.
+Nothing changes in the text. A project adds `design-principle-coverage/<principle>/<key>.md` per rule, with `status` and `version` in the frontmatter and its sources listed in `sources.json` (the format is described in the repository's docs), saying how it follows, checks or deliberately departs from each rule.
 
 ## How to enforce
 
