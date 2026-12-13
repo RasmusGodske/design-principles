@@ -1,11 +1,11 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "principles": {
     "acting-on-behalf": "1.0.1",
     "component-packages": "1.0.0",
     "concept-families": "1.0.0",
     "config-and-record": "1.0.0",
-    "data-minimization": "1.0.0",
+    "data-minimization": "1.0.1",
     "data-view": "1.1.0",
     "deep-modules": "1.0.0",
     "detachable-domain": "1.0.0",
