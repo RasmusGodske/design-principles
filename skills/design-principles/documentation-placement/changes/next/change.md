@@ -1,5 +1,5 @@
 ---
-description: One rule that said two things is split; a new rule key.
+description: Two rules that said two things are split; two new rule keys.
 ---
 
 ## What changed
@@ -8,7 +8,7 @@ description: One rule that said two things is split; a new rule key.
 
 ## Why
 
-Marking a document and keeping it in its own area are two checks.
+Marking a document and keeping it in its own area are two checks, and so are placing knowledge at its altitude and leaving self-evident code undocumented.
 
 ## How to migrate
 
@@ -16,4 +16,4 @@ Add `design-principle-coverage/<principle>/<key>.md` (see the repository's docs)
 
 ## How to enforce
 
-A script finds hand-written files in the generated area and marked documents outside it.
+`documentation-placement.generated-docs-kept-apart`: a script finds hand-written files in the generated area and marked documents outside it. `documentation-placement.self-evident-code-undocumented`: a reviewer asks of each new doc-comment what a reader would lose without it.

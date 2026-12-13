@@ -10,7 +10,7 @@ Each piece of knowledge is written at the altitude it belongs to: behavior, inte
 
 ## What it checks
 
-A reviewer takes each documented fact and asks: behavior you would dig through code to learn, a local why, or self-evident.
+A reviewer takes each documented fact and asks: behavior you would dig through code to learn (a README) or a local why (a doc-comment).
 
 ## Why
 
