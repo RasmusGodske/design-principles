@@ -19,3 +19,5 @@ description: Every rule of retire, don't erase as one statement with its stable 
 - `retire-dont-erase.backup-holds-only-whats-needed`: A backup table holds only what the rollback needs.
 
 ## Retired
+
+None yet.

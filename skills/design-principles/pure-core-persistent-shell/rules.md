@@ -20,3 +20,5 @@ description: "Every rule of Pure Core, Persistent Shell, one statement each, wit
 - `pure-core-persistent-shell.temporal-workflows-not-forced`: A workflow that is state advancing over time is not forced into a pure core.
 
 ## Retired
+
+None yet.

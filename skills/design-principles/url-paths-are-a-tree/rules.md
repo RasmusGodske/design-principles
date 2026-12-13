@@ -25,3 +25,5 @@ description: 'Every rule of url paths are a tree as one checkable statement with
 - `url-paths-are-a-tree.scoped-id-justified`: A child is addressed through its parent only when its id means something only inside the parent.
 
 ## Retired
+
+None yet.

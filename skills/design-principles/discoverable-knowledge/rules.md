@@ -23,3 +23,5 @@ description: Every rule of Discoverable Knowledge, each as one statement with it
 - `discoverable-knowledge.sibling-depth-even`: Sibling content documents at one level answer the same shape of question at comparable depth.
 
 ## Retired
+
+None yet.

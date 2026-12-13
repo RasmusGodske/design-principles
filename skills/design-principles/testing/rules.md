@@ -24,3 +24,5 @@ description: Every rule of Testing, each as one statement with its stable key.
 - `testing.legacy-only-shrinks`: Tests not yet migrated sit in one legacy branch whose file count never rises.
 
 ## Retired
+
+None yet.

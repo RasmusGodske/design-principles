@@ -34,3 +34,5 @@ description: 'Every rule of acting on behalf as one checkable statement with its
 - `acting-on-behalf.cheap-may-view-beside-answers`: An on-behalf service offers a cheap "may this actor view it" check beside the methods that return data.
 
 ## Retired
+
+None yet.

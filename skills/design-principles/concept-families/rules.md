@@ -20,3 +20,5 @@ description: Every rule of concept families as one statement with its stable key
 - `concept-families.user-choices-documented`: A family that users choose between appears in the product documentation under the same names.
 
 ## Retired
+
+None yet.

@@ -22,3 +22,5 @@ description: 'Every rule of single chokepoint per fact as one checkable statemen
 - `single-chokepoint-per-fact.bypass-is-explicit`: Using the escape hatch of a guarded record is a visible, named decision.
 
 ## Retired
+
+None yet.

@@ -19,3 +19,5 @@ description: Every rule of data minimization as one statement with its stable ke
 - `data-minimization.scrub-by-allowlist`: A scrubbing or filtering mechanism keeps fields on an allowlist and scrambles or drops every other field.
 
 ## Retired
+
+None yet.

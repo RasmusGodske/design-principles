@@ -20,3 +20,5 @@ description: Every rule of config and record as one statement with its stable ke
 - `config-and-record.external-pointer-not-identity`: An external-origin pointer is kept as a separate attribute and never serves as an entity's identity.
 
 ## Retired
+
+None yet.
