@@ -33,7 +33,8 @@
   "scripts": {
     "check": "./check.sh && node scripts/check-structure.mjs",
     "test": "node --test test/*.test.mjs",
-    "release:plan": "node scripts/release.mjs plan"
+    "release:plan": "node scripts/release.mjs plan",
+    "release:apply": "node scripts/release.mjs apply"
   },
   "engines": {
     "node": ">=20"

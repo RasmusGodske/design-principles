@@ -57,7 +57,7 @@ skills/design-principles/<principle>/
 
 ## Changing a principle: the change file
 
-A change to a principle carries `changes/next/change.md`; nothing else about versions is yours to touch. CI turns `next` into the version folder, writes the snapshot, bumps the package and the plugin, tags and publishes when the pull request merges. **Never pick a version number, never edit a released `changes/<version>/` or a snapshot, never edit `package.json`'s or the plugin's version.**
+A change to a principle carries `changes/next/change.md`. When it is written, run `npm run release:apply` and commit the result: the script turns `next` into the version folder, writes the snapshot, and bumps the package and the plugin, so the release is part of the pull request (compared with `origin/main`; run it once, and undo it before running it again). CI (`structure`) refuses versions that are not the ones the keys require; after the merge, `release.yml` only tags, publishes and releases the version that is on `main`. **Never pick a version number, never edit a released `changes/<version>/` or a snapshot, never edit `package.json`'s or the plugin's version by hand.**
 
 ```
 ---
@@ -72,9 +72,9 @@ bump: patch        # only for a change to the text alone: patch or major (see be
 ```
 
 - **What changed** and **Why** are for a reader deciding whether it matters to them. **How to migrate** is what a project that follows the older version does, in order. **How to enforce** says which rules (by key) are new or changed in how they are checked.
-- **The version is decided from the keys, mechanically:** a new rule key is a minor bump; a key removed or renamed (moved to Retired) is a major bump; a new principle starts at 1.0.0. CI computes this and refuses a lower `bump` than the keys require.
+- **The version is decided from the keys, mechanically:** a new rule key is a minor bump; a key removed or renamed (moved to Retired) is a major bump; a new principle starts at 1.0.0. `npm run release:apply` computes this, and CI refuses a lower `bump` than the keys require.
 - **A change to the text alone cannot be judged from the keys.** You propose `patch` (wording, a clearer example, a fix that changes nothing a project must do) or `major` (the text now asks something different of the code, though no key changed). The review agent confirms it. When in doubt, it is major: a project must hear about it.
-- **Minor** is for added keys only; you do not need to write it, CI knows.
+- **Minor** is for added keys only; you do not need to write it, the script knows.
 
 ## The final pass (do it before you open the pull request)
 

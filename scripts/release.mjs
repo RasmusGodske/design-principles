@@ -3,6 +3,11 @@
 //
 //   node scripts/release.mjs plan      print what the next release would be (JSON); exit 0 even when nothing changes
 //   node scripts/release.mjs apply     write it: version folders, snapshots, principles.json, package and plugin versions
+//   node scripts/release.mjs notes     print the notes of the version in package.json (from principles.json)
+//
+// The release is part of the pull request: whoever changes a principle writes changes/next/change.md and runs
+// `npm run release:apply`, and commits the result. `--base <ref>` (default origin/main) says what "changed" means.
+// CI (scripts/verify-release.mjs) refuses a pull request whose versions are not what the keys require.
 //
 // Versions follow the keys: a new principle starts at 1.0.0; a new rule key is a minor bump; a removed or
 // renamed key is a major bump; a change to the text alone proposes patch or major in its change file and CI
@@ -20,7 +25,7 @@ import { readChange, requiredLevel } from '../cli/lib/structure.mjs';
 const rank = (level) => LEVELS.indexOf(level);
 
 /** Decide the release from the files on disk. `cliChanged` says whether anything shipped changed since the last release. */
-export function plan(root, { cliChanged = false } = {}) {
+export function plan(root, { cliChanged = false, baseVersion = null } = {}) {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const principles = [];
   const errors = [];
@@ -45,8 +50,8 @@ export function plan(root, { cliChanged = false } = {}) {
   for (const x of principles) level = maxLevel(level, x.level === 'new' ? 'minor' : x.level);
   if (!level && cliChanged) level = 'patch';
   return {
-    current: pkg.version,
-    next: level ? bump(pkg.version.split('-')[0], level) : null,
+    current: baseVersion ?? pkg.version,
+    next: level ? bump((baseVersion ?? pkg.version).split('-')[0], level) : null,
     level,
     principles,
     errors,
@@ -74,7 +79,8 @@ export function apply(root, options = {}) {
     copyTree(dir, path.join(target, 'snapshot'), ['changes']);
   }
   const versions = Object.fromEntries(loadAll(root).map((p) => [p.name, p.version]));
-  fs.writeFileSync(path.join(root, 'principles.json'), `${JSON.stringify({ version: result.next, principles: versions }, null, 2)}\n`);
+  const changed = result.principles.map(({ name, from, to, description }) => ({ name, from, to, description }));
+  fs.writeFileSync(path.join(root, 'principles.json'), `${JSON.stringify({ version: result.next, principles: versions, changed }, null, 2)}\n`);
   for (const file of ['package.json', path.join('.claude-plugin', 'plugin.json')]) {
     const full = path.join(root, file);
     const json = JSON.parse(fs.readFileSync(full, 'utf8'));
@@ -85,27 +91,35 @@ export function apply(root, options = {}) {
 }
 
 export function notes(result) {
-  const lines = [`Design principles ${result.next}`, ''];
-  for (const x of result.principles) lines.push(`- **${x.name}** ${x.from ?? 'new'} → ${x.to}: ${x.description}`);
-  if (result.principles.length === 0) lines.push('- The command line tool and packaging changed; no principle changed.');
+  const lines = [`Design principles ${result.next ?? result.version}`, ''];
+  const list = result.principles ?? [];
+  for (const x of list) lines.push(`- **${x.name}** ${x.from ?? 'new'} → ${x.to}: ${x.description}`);
+  if (list.length === 0) lines.push('- The command line tool and packaging changed; no principle changed.');
   return lines.join('\n');
 }
 
-/** Has anything the package ships changed since the tag of the current version? */
-export function shippedChangedSince(root, tag) {
+/** Has anything the package ships changed against the base ref (the pull request's base)? */
+export function shippedChangedSince(root, base) {
   try {
-    const out = execFileSync('git', ['diff', '--name-only', tag, 'HEAD', '--', 'cli', 'skills', '.claude-plugin', 'README.md', 'LICENSE'], { cwd: root, encoding: 'utf8' });
-    return out.split('\n').some((f) => f && f !== '.claude-plugin/plugin.json');
+    const out = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`, '--', 'cli', 'skills', '.claude-plugin', 'README.md', 'LICENSE'], { cwd: root, encoding: 'utf8' });
+    return out.split('\n').some((f) => f && f !== '.claude-plugin/plugin.json' && !/^skills\/design-principles\/[^/]+\/changes\//.test(f));
   } catch {
-    return true; // no tag yet: treat as changed
+    return false; // no base to compare with: the keys alone decide
   }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const command = process.argv[2];
-  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-  const options = { cliChanged: shippedChangedSince(root, `v${pkg.version}`) };
+  const baseIndex = process.argv.indexOf('--base');
+  const base = baseIndex > -1 ? process.argv[baseIndex + 1] : 'origin/main';
+  let baseVersion = null;
+  try {
+    baseVersion = JSON.parse(execFileSync('git', ['show', `${base}:package.json`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).version;
+  } catch {
+    // no base ref: the version on disk is the base
+  }
+  const options = { cliChanged: shippedChangedSince(root, base), baseVersion };
   try {
     if (command === 'plan') {
       const result = plan(root, options);
@@ -113,10 +127,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       process.exit(result.errors.length ? 1 : 0);
     } else if (command === 'apply') {
       const result = apply(root, options);
-      if (result.next) fs.writeFileSync(path.join(root, 'release-notes.md'), `${notes(result)}\n`);
       console.log(JSON.stringify(result, null, 2));
+    } else if (command === 'notes') {
+      const file = JSON.parse(fs.readFileSync(path.join(root, 'principles.json'), 'utf8'));
+      console.log(notes({ version: file.version, principles: file.changed }));
     } else {
-      console.error('usage: release.mjs plan|apply');
+      console.error('usage: release.mjs plan|apply|notes [--base <ref>]');
       process.exit(2);
     }
   } catch (error) {

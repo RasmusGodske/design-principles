@@ -4,11 +4,19 @@
 #   sh scripts/apply-settings.sh --apply    do it
 # 1. Allow auto-merge (squash only) and delete branches after merge.
 # 2. Replace the "main" ruleset with .github/rulesets/main.json: pull requests and the checks `structure` and
-#    `review` are required, force pushes and deletion are blocked, and the owner (admin role) and GitHub Actions
-#    (the release commit) may bypass.
+#    `review` are required, force pushes and deletion are blocked, and only the admin role may bypass. (A
+#    repository owned by a person cannot name GitHub Actions as a bypass actor; the release never pushes a commit.)
 # 3. Set the variable AUTO_MERGE=on, which switches the auto-merge workflow on.
 # 4. Optionally save the review agent's token (CLAUDE_CODE_OAUTH_TOKEN) as a secret (it is asked for, never stored in a file).
 set -eu
+# Run a gh call; on failure print what GitHub said, never hide it.
+call() {
+  if ! out=$("$@" 2>&1); then
+    echo "FAILED: $*" >&2
+    echo "$out" >&2
+    exit 1
+  fi
+}
 repo="${REPO:-RasmusGodske/design-principles}"
 here="$(cd "$(dirname "$0")/.." && pwd)"
 if [ "${1:-}" != "--apply" ]; then
@@ -20,17 +28,17 @@ if [ "${1:-}" != "--apply" ]; then
   echo "Run again with --apply."
   exit 0
 fi
-gh api -X PATCH "repos/$repo" -F allow_auto_merge=true -F delete_branch_on_merge=true -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false >/dev/null
+call gh api -X PATCH "repos/$repo" -F allow_auto_merge=true -F delete_branch_on_merge=true -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false
 echo "auto-merge on"
 existing=$(gh api "repos/$repo/rulesets" --jq '.[] | select(.name=="main") | .id' || true)
 if [ -n "$existing" ]; then
-  gh api -X PUT "repos/$repo/rulesets/$existing" --input "$here/.github/rulesets/main.json" >/dev/null
+  call gh api -X PUT "repos/$repo/rulesets/$existing" --input "$here/.github/rulesets/main.json"
   echo "ruleset 'main' replaced"
 else
-  gh api -X POST "repos/$repo/rulesets" --input "$here/.github/rulesets/main.json" >/dev/null
+  call gh api -X POST "repos/$repo/rulesets" --input "$here/.github/rulesets/main.json"
   echo "ruleset 'main' created"
 fi
-gh variable set AUTO_MERGE --body on --repo "$repo"
+call gh variable set AUTO_MERGE --body on --repo "$repo"
 echo "auto-merge workflow switched on (variable AUTO_MERGE)"
 printf 'Claude Code OAuth token for the review agent (empty to skip, e.g. when already saved): '
 stty -echo 2>/dev/null || true
