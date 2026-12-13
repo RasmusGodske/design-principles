@@ -1,14 +1,14 @@
 ---
 type: lookup-reference
 title: 'data-view.sections-are-views: what it checks'
-description: 'Each section of a page is its own view with its own address, so looking at one section never fetches another''s data.'
+description: 'Each section of a page is its own view with its own address.'
 ---
 
 # data-view.sections-are-views
 
 ## What it checks
 
-Does opening one section load data belonging to another section, or share one address between sections?
+Does each section have an address of its own, rather than sharing one with another section?
 
 ## Why
 

@@ -1,20 +1,20 @@
 ---
-description: Rules reworded to one claim each; no key added or removed.
+description: The enforcement page of one rule restates its current statement.
 bump: patch
 ---
 
 ## What changed
 
-The statements of `acting-on-behalf.actor-resolved-at-junction` are reworded to say one thing each. The keys are unchanged and the principle's text is unchanged.
+The enforcement page of `acting-on-behalf.actor-resolved-at-junction` now restates the rule as it stands in `rules.md`. No rule and no key changes.
 
 ## Why
 
-One rule, one yes-or-no question: it keeps coverage entries honest.
+An enforcement page that quotes an old wording disagrees with its rule.
 
 ## How to migrate
 
-Nothing: a project's coverage entries keep their keys.
+Nothing.
 
 ## How to enforce
 
-The enforcement pages restate the new wording; the checks are the same.
+The checks are the same.

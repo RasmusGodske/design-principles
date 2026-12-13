@@ -16,4 +16,4 @@ Add a coverage entry for `documentation-placement.generated-docs-kept-apart`.
 
 ## How to enforce
 
-A script checks that every file in the generated area carries the marker.
+A script finds hand-written files in the generated area and marked documents outside it.

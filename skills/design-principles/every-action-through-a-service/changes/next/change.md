@@ -1,20 +1,19 @@
 ---
-description: Rules reworded to one claim each; no key added or removed.
-bump: patch
+description: A rule that said two things is split; a new rule key.
 ---
 
 ## What changed
 
-The statements of `every-action-through-a-service.on-behalf-combines-both-checks` are reworded to say one thing each. The keys are unchanged and the principle's text is unchanged.
+`every-action-through-a-service.on-behalf-combines-both-checks` now only says the interface reads the same combined check the on-behalf service makes; the order the service checks in is the new rule `every-action-through-a-service.on-behalf-returns-first-refusal`.
 
 ## Why
 
-One rule, one yes-or-no question: it keeps coverage entries honest.
+Reading the same check and checking in a fixed order are two questions.
 
 ## How to migrate
 
-Nothing: a project's coverage entries keep their keys.
+Add a coverage entry for `every-action-through-a-service.on-behalf-returns-first-refusal`.
 
 ## How to enforce
 
-The enforcement pages restate the new wording; the checks are the same.
+A reviewer checks the on-behalf service asks authorization first and the action's own check second.

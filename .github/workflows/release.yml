@@ -4,9 +4,9 @@
 #
 # On every push to main, and every 20 minutes (a merge made by auto-merge does not start a push workflow):
 #   plan the release from the keys (scripts/release.mjs), write the version folders and snapshots, bump the
-#   package and the plugin to the same version, tag, push the release commit to main, publish to npm, release on
+#   package and the plugin to the same version, tag (annotated), push the commit and the tag to main, publish, release on
 #   GitHub (the commit reaches main before anything is published).
-# Nothing changed since the last release: nothing happens.
+# Nothing changed since the last release: nothing is released, and only a missing tag or GitHub release of the current version is finished.
 name: release
 
 on:
@@ -61,18 +61,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Release ${{ steps.plan.outputs.next }}"
-          git tag "v${{ steps.plan.outputs.next }}"
+          git tag -a "v${{ steps.plan.outputs.next }}" -m "Design principles ${{ steps.plan.outputs.next }}"
 
+      # The commit and the tag reach main before anything is published. If main moved meanwhile, the push is
+      # refused and the job stops: the next run plans again from the new main and checks it, and publishes only
+      # a tree that passed.
       - name: Push the release commit and the tag
         if: steps.plan.outputs.next != ''
-        run: |
-          pushed=no
-          for attempt in 1 2 3; do
-            if git push origin HEAD:main --follow-tags; then pushed=yes; break; fi
-            git pull --rebase origin main
-            git tag -f "v${{ steps.plan.outputs.next }}"
-          done
-          [ "$pushed" = yes ] || { echo "::error::The release commit did not reach main, so nothing was published."; exit 1; }
+        run: git push origin HEAD:main "v${{ steps.plan.outputs.next }}"
 
       - name: Publish to npm when the registry does not have this version yet
         run: |
@@ -86,9 +82,23 @@ jobs:
           case "$version" in *-*) tag=next;; esac
           npm publish --access public --tag "$tag"
 
-      - name: Release on GitHub
-        if: steps.plan.outputs.next != ''
+      # Runs every time, so a run that died after publishing is finished by the next one: the tag and the GitHub
+      # release of the version in package.json are created when they are missing.
+      - name: Finish the tag and the GitHub release of the current version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v${{ steps.plan.outputs.next }}" --title "Design principles ${{ steps.plan.outputs.next }}" --notes-file release-notes.md
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            sha=$(git log -1 --format=%H --grep="^Release $version\$")
+            [ -n "$sha" ] || { echo "::error::No release commit for $version, cannot tag it."; exit 1; }
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$tag" "$sha" -m "Design principles $version"
+            git push origin "$tag"
+          fi
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            if [ -f release-notes.md ]; then notes="--notes-file release-notes.md"; else notes="--generate-notes"; fi
+            gh release create "$tag" --title "Design principles $version" $notes
+          fi

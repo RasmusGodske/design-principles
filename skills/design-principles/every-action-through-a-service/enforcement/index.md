@@ -27,6 +27,7 @@ These are suggestions, never implementations: the shape of a check, in the stack
 
 ## Needs review
 
+- `every-action-through-a-service.on-behalf-returns-first-refusal`: a reviewer checks the on-behalf service asks authorization first and the action's own check second.
 - `every-action-through-a-service.and-test`: a reviewer says what the service provides out loud.
 - `every-action-through-a-service.siblings-say-when`: a reviewer reads the descriptions of sibling services.
 - `every-action-through-a-service.one-action-one-place`: a reviewer follows each purpose-specific service to the one that acts.

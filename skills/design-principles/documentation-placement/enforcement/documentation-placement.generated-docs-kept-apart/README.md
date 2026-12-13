@@ -10,7 +10,7 @@ Generated documents are kept apart from hand-written ones.
 
 ## What it checks
 
-No hand-written file is in the generated area, and no generated document is outside it.
+No hand-written file is in the generated area, and no document outside it carries the generated marker.
 
 ## Why
 

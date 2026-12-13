@@ -26,7 +26,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 - `working-agreements.is-an-agreement`: ask whether the sentences name a person, a role or a check that ends in asking someone.
 - `working-agreements.not-duplicated-across-siblings`: ask whether the same agreement text exists in two sibling modules.
 - `working-agreements.traces-to-person-decision`: ask whose decision this agreement records.
-- `working-agreements.agreement-change-waits-for-owner`: ask whether the description says it changes an agreement and whether the owner has approved.
+- `working-agreements.agreement-change-waits-for-owner`: ask whether the owner has approved.
 - `working-agreements.pull-request-states-task-and-checks`: ask whether the description lets a reviewer tell a wanted change from an unrequested one.
 
 ## Not worth enforcing

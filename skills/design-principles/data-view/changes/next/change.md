@@ -1,20 +1,19 @@
 ---
-description: Rules reworded to one claim each; no key added or removed.
-bump: patch
+description: A rule that said two things is split; a new rule key.
 ---
 
 ## What changed
 
-The statements of `data-view.sections-are-views`, `data-view.actor-facts-come-as-data` and `data-view.absent-is-not-rendered` are reworded to say one thing each. The keys are unchanged and the principle's text is unchanged.
+`data-view.sections-are-views` now only says each section is its own view with its own address; that looking at one section never fetches another section's data is the new rule `data-view.section-fetches-only-its-own`. The enforcement pages of `data-view.actor-facts-come-as-data` and `data-view.absent-is-not-rendered` restate the rules as they stand.
 
 ## Why
 
-One rule, one yes-or-no question: it keeps coverage entries honest.
+Having an address of its own and fetching only its own data are two checks.
 
 ## How to migrate
 
-Nothing: a project's coverage entries keep their keys.
+Add a coverage entry for `data-view.section-fetches-only-its-own`.
 
 ## How to enforce
 
-The enforcement pages restate the new wording; the checks are the same.
+A reviewer checks the request for one section reads only that section's view.

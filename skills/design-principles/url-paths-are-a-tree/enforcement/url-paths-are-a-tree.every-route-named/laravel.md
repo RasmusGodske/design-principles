@@ -1,10 +1,10 @@
 ---
 type: how-to-guide
-title: url-paths-are-a-tree.every-route-named — Script sketch
-description: How a check for url-paths-are-a-tree.every-route-named can be shaped with Script tooling.
+title: url-paths-are-a-tree.every-route-named — Laravel sketch
+description: How a check for url-paths-are-a-tree.every-route-named can be shaped with Laravel tooling.
 ---
 
-# url-paths-are-a-tree.every-route-named — Script sketch
+# url-paths-are-a-tree.every-route-named — Laravel sketch
 
 A suggestion for the shape of the check, not an implementation.
 
