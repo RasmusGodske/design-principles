@@ -19,6 +19,36 @@ export const STATUSES = ['checked', 'review', 'not-yet', 'not-applicable'];
 // The spelling with a space was the tool's first; it is still read, with a warning, so repositories that wrote it keep passing.
 const SPACED = { 'not yet': 'not-yet', 'not applicable': 'not-applicable' };
 export const COVERAGE_DIR = 'design-principle-coverage';
+export const PLACEHOLDER = 'Not looked at yet. Replace this with why it is not yet, and what would close it.';
+
+/**
+ * Write a coverage file for every rule of the installed version that has none, as `not-yet` with the placeholder
+ * reason, and an empty sources.json if there is none. Never overwrites a file. Returns { created, kept }.
+ */
+export function initCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}) {
+  const base = path.join(repoRoot, dir);
+  const created = [];
+  let kept = 0;
+  fs.mkdirSync(base, { recursive: true });
+  const sources = path.join(base, 'sources.json');
+  if (!fs.existsSync(sources)) {
+    fs.writeFileSync(sources, `${JSON.stringify({ checks: {}, lenses: {}, claude_rules: {} }, null, 2)}\n`);
+    created.push(path.join(dir, 'sources.json'));
+  }
+  for (const p of loadAll(packageRoot)) {
+    for (const r of p.rules) {
+      const file = path.join(base, p.name, `${r.key}.md`);
+      if (fs.existsSync(file)) {
+        kept += 1;
+        continue;
+      }
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, `---\nstatus: not-yet\nversion: ${p.version ?? '1.0.0'}\n---\n\n${PLACEHOLDER}\n`, { flag: 'wx' });
+      created.push(path.join(dir, p.name, `${r.key}.md`));
+    }
+  }
+  return { created, kept };
+}
 
 /**
  * Check a repository's coverage against the installed principles.
@@ -105,6 +135,7 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
       } else if (data.status === 'not-yet' || data.status === 'not-applicable') {
         if (body.trim().length < 20) fail(where, `"${data.status}" must say why in the body`);
       }
+      if (body.trim() === PLACEHOLDER) warnings.push(`${path.join(dir, where)}: the reason is still the placeholder from \`coverage init\``);
       if (data.status && body.trim() === '') fail(where, 'the body says how the repository complies, or why it does not yet');
     }
   }

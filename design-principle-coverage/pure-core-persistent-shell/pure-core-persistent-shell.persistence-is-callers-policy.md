@@ -3,4 +3,4 @@ status: not-applicable
 version: 1.0.0
 ---
 
-The repository has no persistence shell: the command line tool reads files and never writes, and its libraries are small functions over parsed text.
+The repository has no persistence shell: the command line tool reads files and writes only for `coverage init`, which adds missing coverage files and never overwrites one, and its libraries are small functions over parsed text.

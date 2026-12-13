@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // design-principles: read the principles in the installed version, and check how a repository follows them.
-// It never writes code or changes files.
+// It never writes code or changes a file that exists; `coverage init` only adds missing coverage files.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COVERAGE_DIR, checkCoverage } from './lib/coverage.mjs';
+import { COVERAGE_DIR, checkCoverage, initCoverage } from './lib/coverage.mjs';
 import { loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
 import { splitFrontmatter } from './lib/frontmatter.mjs';
 import { findRefs } from './lib/refs.mjs';
@@ -32,11 +32,23 @@ const HELP = `design-principles ${pkg.version}
   whatsnew [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at
                                          (--latest: against the newest published version, fetched with npm)
   coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules; lists what is out of date
+  coverage init [--dir <dir>]            write a not-yet file (placeholder reason) for every rule that has none, and an empty
+                                         sources.json if there is none; never overwrites a file
   coverage --review                      the rules marked "review", with their lens: what a review agent focuses on
   refs                                   where this repository refers to each rule key; fails on a key that no longer exists
   check                                  the structural checks of the principles themselves (for contributors)
 
 Run it from the root of the repository you are checking.`;
+
+const COVERAGE_HELP = `design-principles coverage: how this repository follows the principles, one file per rule in ${COVERAGE_DIR}/
+
+  coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists what is out of date (--strict: fails on it)
+  coverage init [--dir <dir>]         write a not-yet file with a placeholder reason for every rule that has none, and an empty
+                                      sources.json if there is none; never overwrites a file
+  coverage --review                   the rules marked "review", with their lens
+
+Statuses: checked, review, not-yet, not-applicable. The format is in docs/coverage-format.md of the package
+(${path.relative(process.cwd(), path.join(packageRoot, 'docs', 'coverage-format.md'))}).`;
 
 const out = (s = '') => console.log(s);
 const exit = (code) => process.exit(code);
@@ -140,9 +152,22 @@ function reviewList(dir) {
 }
 
 function coverage() {
+  if (flag('--help') || flag('-h')) {
+    out(COVERAGE_HELP);
+    return 0;
+  }
   const dir = flag('--dir') || COVERAGE_DIR;
   const strict = flag('--strict');
+  if (args[0] === 'init') {
+    const { created, kept } = initCoverage(packageRoot, process.cwd(), { dir });
+    out(`${created.length} file(s) written, ${kept} already there and left alone. Each new rule file is not-yet with a placeholder reason: replace it.`);
+    return 0;
+  }
   if (flag('--review')) return reviewList(dir);
+  if (args.length) {
+    console.error(`Unknown coverage argument "${args[0]}". Try: design-principles coverage --help`);
+    return 2;
+  }
   const { errors, warnings, outdated, summary } = checkCoverage(packageRoot, process.cwd(), { dir });
   for (const e of errors) console.error(`  - ${e}`);
   if (warnings.length) {

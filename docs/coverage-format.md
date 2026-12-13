@@ -42,6 +42,10 @@ import of anything else. Two legacy modules are on the test's baseline, which on
 }
 ```
 
+## Starting
+
+`npx @rasmusgodske/design-principles coverage init` writes a `not-yet` file for every rule that has none (version of the installed principle, a placeholder reason) and an empty `sources.json` if there is none. It never overwrites a file, so it is also how a new version's new rules get their files. The check passes at once, with one warning per file whose reason is still the placeholder; replace each with the truth. `coverage --help` prints the commands.
+
 ## What the CLI checks
 
 `npx @rasmusgodske/design-principles coverage` fails when:

@@ -119,6 +119,48 @@ test('coverage: the spaced spelling of a status still passes, with a warning tha
   assert.match(r.out, /not-yet 1, not-applicable 1/);
 });
 
+test('coverage init: writes a not-yet file per missing rule, never overwrites, and the result passes with a warning per placeholder', () => {
+  const { root } = released();
+  const repo = tmp();
+  write(repo, 'design-principle-coverage/alpha/alpha.one.md', file('review', 'lens: structure\n'));
+  write(repo, 'design-principle-coverage/sources.json', JSON.stringify({ lenses: { structure: 'lenses/structure.md' } }));
+  write(repo, 'lenses/structure.md', '# lens');
+  const kept = fs.readFileSync(path.join(repo, 'design-principle-coverage/alpha/alpha.one.md'), 'utf8');
+  const r = run(['coverage', 'init'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /1 file\(s\) written, 1 already there/);
+  assert.equal(fs.readFileSync(path.join(repo, 'design-principle-coverage/alpha/alpha.one.md'), 'utf8'), kept);
+  assert.match(fs.readFileSync(path.join(repo, 'design-principle-coverage/alpha/alpha.two.md'), 'utf8'), /^---\nstatus: not-yet\nversion: 1\.0\.0\n---\n\nNot looked at yet\./);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(repo, 'design-principle-coverage/sources.json'), 'utf8')).lenses.structure, 'lenses/structure.md');
+  const check = run(['coverage'], { root, cwd: repo });
+  assert.equal(check.code, 0, check.err);
+  assert.match(check.err, /alpha\.two\.md: the reason is still the placeholder/);
+  assert.match(run(['coverage', 'init'], { root, cwd: repo }).out, /0 file\(s\) written, 2 already there/);
+});
+
+test('coverage init in an empty repository creates sources.json and every file', () => {
+  const { root } = released();
+  const repo = tmp();
+  assert.match(run(['coverage', 'init'], { root, cwd: repo }).out, /3 file\(s\) written/);
+  assert.ok(fs.existsSync(path.join(repo, 'design-principle-coverage/sources.json')));
+  assert.equal(run(['coverage'], { root, cwd: repo }).code, 0);
+});
+
+test('coverage: an unknown argument fails; init beats --review', () => {
+  const { root } = released();
+  const repo = tmp();
+  assert.equal(run(['coverage', 'foo'], { root, cwd: repo }).code, 2);
+  assert.match(run(['coverage', 'init', '--review'], { root, cwd: repo }).out, /file\(s\) written/);
+});
+
+test('coverage --help prints help and does not check anything', () => {
+  const { root } = released();
+  const r = run(['coverage', '--help'], { root, cwd: tmp() });
+  assert.equal(r.code, 0);
+  assert.match(r.out, /coverage init/);
+  assert.match(r.out, /not-yet/);
+});
+
 test('coverage: no folder, a missing file, an unknown key, a retired key all fail', () => {
   const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
   assert.match(run(['coverage'], { root }).err, /does not exist/);
