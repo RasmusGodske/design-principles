@@ -33,3 +33,5 @@ description: Every rule of Component Packages, each as one statement with its st
 - `component-packages.deprecation-names-replacement`: A deprecated component names its replacement on its page.
 
 ## Retired
+
+None yet.

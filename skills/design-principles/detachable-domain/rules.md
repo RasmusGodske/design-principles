@@ -22,3 +22,5 @@ description: "Every rule of Detachable Domain, one statement each, with its stab
 - `detachable-domain.no-passthrough-ceremony`: A row-to-row passthrough gets no data-class twin and no pure function.
 
 ## Retired
+
+None yet.

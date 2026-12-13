@@ -20,3 +20,5 @@ description: Every rule of Deterministic Tests, each as one statement with its s
 - `deterministic-tests.code-under-test-not-faked`: Controlling a test input never replaces the code under test with a stand-in that agrees with itself.
 
 ## Retired
+
+None yet.

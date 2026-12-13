@@ -25,3 +25,5 @@ description: "Every rule of Framework and Implementation, one statement each, wi
 - `framework-and-implementation.capability-kept-liftable`: A capability built inside one implementation is kept separated and documented so that lifting it later is mechanical.
 
 ## Retired
+
+None yet.

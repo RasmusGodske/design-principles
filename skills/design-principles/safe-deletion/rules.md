@@ -23,3 +23,5 @@ description: Every rule of safe deletion as one statement with its stable key, f
 - `safe-deletion.hard-delete-outside-product`: Hard deletion runs as a deliberate operation outside the product.
 
 ## Retired
+
+None yet.

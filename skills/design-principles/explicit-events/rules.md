@@ -21,3 +21,5 @@ description: Every rule of Explicit Events, each as one statement with its stabl
 - `explicit-events.caller-invokes-service`: A controller or on-behalf service calls the one service method that does the work, visibly at the call site.
 
 ## Retired
+
+None yet.

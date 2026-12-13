@@ -1,6 +1,6 @@
 ---
 status: not-applicable
-version: 1.1.0
+version: 1.1.1
 ---
 
 The repository keeps no working documents (`.review/` is ignored build output).

@@ -47,3 +47,5 @@ description: "Every rule of Deep Modules, one statement each, with its stable ke
 - `deep-modules.name-alternative-homes`: A new class is placed only after at least one alternative home was named.
 
 ## Retired
+
+None yet.

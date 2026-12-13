@@ -31,3 +31,5 @@ description: 'Every rule of data view as one checkable statement with its stable
 - `data-view.refusal-look-is-presentation`: The presentation decides only how a refusal looks, never whether to refuse.
 
 ## Retired
+
+None yet.

@@ -19,3 +19,5 @@ description: Every rule of explicit names as one statement with its stable key, 
 - `explicit-names.consistent-verbs`: The same verb means the same kind of action throughout the codebase.
 
 ## Retired
+
+None yet.

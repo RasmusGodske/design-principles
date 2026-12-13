@@ -25,3 +25,5 @@ description: Every rule of Working Agreements, each as one statement with its st
 - `working-agreements.deleted-with-its-code`: When the code an agreement governs is deleted, the agreement and every index link to it are deleted too.
 
 ## Retired
+
+None yet.

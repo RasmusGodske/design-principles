@@ -37,3 +37,5 @@ description: 'Every rule of every action through a service as one checkable stat
 - `every-action-through-a-service.calculations-stay-pure`: A calculation service returns data and leaves it to the caller to decide what to store.
 
 ## Retired
+
+None yet.
