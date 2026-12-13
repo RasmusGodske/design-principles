@@ -145,7 +145,7 @@ function reviewList(dir) {
       if (!fs.existsSync(file)) continue;
       const { data } = splitFrontmatter(fs.readFileSync(file, 'utf8'));
       if (data.status !== 'review') continue;
-      out(`${r.key}  [${data.lens ?? data.claude_rule ?? '?'}]  looked at ${data.version ?? '?'}\n  ${r.statement}`);
+      out(`${r.key}  [${[data.lens ?? data.claude_rule ?? '?'].flat().join(', ')}]  looked at ${data.version ?? '?'}\n  ${r.statement}`);
     }
   }
   return 0;

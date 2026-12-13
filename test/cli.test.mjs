@@ -161,6 +161,45 @@ test('coverage --help prints help and does not check anything', () => {
   assert.match(r.out, /not-yet/);
 });
 
+test('coverage: a check or lens may name several sources, and an entry may be a list of paths or carry a note', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, {
+    'alpha.one': file('checked', 'check: [arch-test, scanner]\n'),
+    'alpha.two': file('review', 'lens:\n  - structure\n  - tooling\n'),
+  }, {
+    checks: { 'arch-test': 'tests/arch.php', scanner: { path: ['tests/arch.php', 'tests/scan.php'], note: 'one step of the pipeline, over two files' } },
+    lenses: { structure: 'lenses/structure.md', tooling: { path: 'lenses/structure.md', note: 'point 3 only' } },
+    claude_rules: {},
+  });
+  write(repo, 'tests/scan.php', '<?php');
+  let r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(run(['coverage', '--review'], { root, cwd: repo }).out, /alpha\.two {2}\[structure, tooling\]/);
+  fs.rmSync(path.join(repo, 'tests/scan.php'));
+  r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /check "scanner" points at tests\/scan\.php, which does not exist/);
+  coverage(repo, { 'alpha.one': file('checked', 'check: [arch-test, nope]\n'), 'alpha.two': file('review', 'lens: structure\n') });
+  assert.match(run(['coverage'], { root, cwd: repo }).err, /check "nope" is not in sources\.json/);
+});
+
+test('coverage: an empty list names nothing, and an entry with no path is said to have none', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('checked', 'check: []\n'), 'alpha.two': file('review', 'lens: []\n') });
+  let r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /alpha\.one\.md: `check:` names the check/);
+  assert.match(r.err, /alpha\.two\.md: `lens:` or `claude_rule:` names what reviews it/);
+  coverage(repo, { 'alpha.one': file('checked', 'check:\n'), 'alpha.two': file('checked', 'check: [bad, empty]\n') }, { checks: { bad: { note: 'x' }, empty: { path: [] } }, lenses: {}, claude_rules: {} });
+  r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /alpha\.one\.md: `check:` names the check/);
+  assert.match(r.err, /check "bad" has no path in sources\.json/);
+  assert.match(r.err, /check "empty" has no path in sources\.json/);
+});
+
 test('coverage: no folder, a missing file, an unknown key, a retired key all fail', () => {
   const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
   assert.match(run(['coverage'], { root }).err, /does not exist/);

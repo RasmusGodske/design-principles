@@ -51,6 +51,17 @@ export function initCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {})
 }
 
 /**
+ * The files a `sources.json` entry points at. An entry is a path, a list of paths, or `{ "path": <path or list>, "note": "..." }`
+ * (the note says what the source covers when it is one case in a mixed file or one step over several; it is for people).
+ * Returns null for an entry of another shape.
+ */
+export function sourcePaths(entry) {
+  const value = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry.path : entry;
+  const list = [value].flat();
+  return list.length > 0 && list.every((p) => typeof p === 'string' && p !== '') ? list : null;
+}
+
+/**
  * Check a repository's coverage against the installed principles.
  * Returns { errors, warnings, outdated, summary } where `outdated` is the upgrade to-do list.
  */
@@ -118,16 +129,19 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
       if (!data.version || !isVersion(data.version)) fail(where, '`version` is the principle version this was last looked at against, like 1.0.0');
       else if (compare(data.version, principle.version ?? '0.0.0') > 0) fail(where, `version ${data.version} is newer than the installed ${principle.name} ${principle.version}`);
       else if (principle.version && compare(data.version, principle.version) < 0) outdated.push({ key, looked: data.version, installed: principle.version });
+      // A field names one source or several (`check: a` or `check: [a, b]`); each must be in sources.json with files that exist.
       const named = (field, table, label) => {
-        const name = data[field];
-        if (!name) return false;
-        if (!(name in table)) fail(where, `${label} "${name}" is not in sources.json`);
-        else if (!fs.existsSync(path.join(repoRoot, table[name]))) fail(where, `${label} "${name}" points at ${table[name]}, which does not exist`);
-        return true;
+        const names = [data[field]].flat().filter(Boolean);
+        for (const name of names) {
+          const entry = name in table ? sourcePaths(table[name]) : null;
+          if (!(name in table)) fail(where, `${label} "${name}" is not in sources.json`);
+          else if (!entry) fail(where, `${label} "${name}" has no path in sources.json (a path, a list of paths, or { "path": ..., "note": ... })`);
+          else for (const file of entry) if (!fs.existsSync(path.join(repoRoot, file))) fail(where, `${label} "${name}" points at ${file}, which does not exist`);
+        }
+        return names.length > 0;
       };
       if (data.status === 'checked') {
-        if (!data.check) fail(where, '`check:` names the check that covers it');
-        else named('check', sources.checks, 'check');
+        if (!named('check', sources.checks, 'check')) fail(where, '`check:` names the check that covers it');
       } else if (data.status === 'review') {
         const hasLens = named('lens', sources.lenses, 'review lens');
         const hasRule = named('claude_rule', sources.claude_rules, 'Claude rule');

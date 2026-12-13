@@ -42,6 +42,20 @@ import of anything else. Two legacy modules are on the test's baseline, which on
 }
 ```
 
+A file may name several sources: `check: [module-boundaries, import-lint]`, or a block list under `lens:`. A `sources.json` entry is a path, a list of paths (a check that is one step over several files), or an object with a `note` for people, when the source is one case in a mixed file:
+
+```json
+{
+  "checks": {
+    "module-boundaries": "tests/Architecture/ModuleBoundariesTest.php",
+    "import-lint": ["lint/imports.json", "ci/lint.yml"],
+    "no-secrets": { "path": ".gitleaks.toml", "note": "one rule of the scanner; the rest is unrelated" }
+  }
+}
+```
+
+Every path must exist; each name in a file must be in `sources.json`.
+
 ## Starting
 
 `npx @rasmusgodske/design-principles coverage init` writes a `not-yet` file for every rule that has none (version of the installed principle, a placeholder reason) and an empty `sources.json` if there is none. It never overwrites a file, so it is also how a new version's new rules get their files. The check passes at once, with one warning per file whose reason is still the placeholder; replace each with the truth. `coverage --help` prints the commands.
