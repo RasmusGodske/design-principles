@@ -109,7 +109,7 @@ export function shippedChangedSince(root, base) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const root = process.env.DESIGN_PRINCIPLES_ROOT ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const command = process.argv[2];
   const baseIndex = process.argv.indexOf('--base');
   const base = baseIndex > -1 ? process.argv[baseIndex + 1] : 'origin/main';

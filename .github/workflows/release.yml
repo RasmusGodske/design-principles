@@ -46,6 +46,7 @@ jobs:
           node scripts/check-structure.mjs
           npm test
 
+      # The commit that introduced the version is the squash commit on main (pull requests are squash-merged).
       - name: Tag the version in package.json, on the commit that introduced it
         run: |
           version=$(node -p "require('./package.json').version")
