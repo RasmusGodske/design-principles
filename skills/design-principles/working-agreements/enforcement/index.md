@@ -20,6 +20,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 ## Needs review
 
+- `working-agreements.agreement-change-says-so`: ask whether the description says it changes an agreement.
 - `working-agreements.deepest-folder-placement`: ask which code the agreement governs and whether any deeper folder contains all of it.
 - `working-agreements.root-says-how-to-ask`: ask whether there is one place saying how to ask and whether it states that unblocked work carries on.
 - `working-agreements.is-an-agreement`: ask whether the sentences name a person, a role or a check that ends in asking someone.

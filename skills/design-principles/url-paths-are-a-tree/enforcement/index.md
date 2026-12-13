@@ -10,6 +10,7 @@ These are suggestions, never implementations: the shape of a check, in the stack
 
 ## Easy to check mechanically
 
+- `url-paths-are-a-tree.every-route-named`: a script lists the registered routes and fails on one without a name.
 - `url-paths-are-a-tree.paths-start-with-area`: the route list is compared with the declared area prefixes.
 - `url-paths-are-a-tree.only-access-segments-under-area`: the second path segment of each route must be an allowed access segment.
 - `url-paths-are-a-tree.uniform-middleware-per-prefix`: a route-list test compares each route's middleware with its prefix's.

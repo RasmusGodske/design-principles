@@ -4,7 +4,8 @@
 #
 # On every push to main, and every 20 minutes (a merge made by auto-merge does not start a push workflow):
 #   plan the release from the keys (scripts/release.mjs), write the version folders and snapshots, bump the
-#   package and the plugin to the same version, tag, publish to npm, push the release commit, release on GitHub.
+#   package and the plugin to the same version, tag, push the release commit to main, publish to npm, release on
+#   GitHub (the commit reaches main before anything is published).
 # Nothing changed since the last release: nothing happens.
 name: release
 
@@ -62,10 +63,8 @@ jobs:
           git commit -m "Release ${{ steps.plan.outputs.next }}"
           git tag "v${{ steps.plan.outputs.next }}"
 
-      - name: Push the release commit and the tag, and release on GitHub
+      - name: Push the release commit and the tag
         if: steps.plan.outputs.next != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           pushed=no
           for attempt in 1 2 3; do

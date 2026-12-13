@@ -6,7 +6,7 @@ description: The question a reviewer asks about the rule working-agreements.agre
 
 # working-agreements.agreement-change-waits-for-owner
 
-A pull request that adds or changes an agreement says so and waits for the owner's decision.
+A pull request that adds or changes an agreement waits for the owner's decision.
 
 ## What it checks
 

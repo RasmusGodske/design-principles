@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.sections-are-views: what it checks'
-description: 'Each section of a page is its own view with its own address, and looking at one section never fetches another section''s data.'
+description: 'Each section of a page is its own view with its own address, so looking at one section never fetches another''s data.'
 ---
 
 # data-view.sections-are-views

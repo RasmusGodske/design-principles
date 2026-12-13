@@ -6,7 +6,8 @@
 # 2. Replace the "main" ruleset with .github/rulesets/main.json: pull requests and the checks `structure` and
 #    `review` are required, force pushes and deletion are blocked, and the owner (admin role) and GitHub Actions
 #    (the release commit) may bypass.
-# 3. Optionally save the review agent's API key as a secret (it is asked for, never stored in a file).
+# 3. Set the variable AUTO_MERGE=on, which switches the auto-merge workflow on.
+# 4. Optionally save the review agent's token (CLAUDE_CODE_OAUTH_TOKEN) as a secret (it is asked for, never stored in a file).
 set -eu
 repo="${REPO:-RasmusGodske/design-principles}"
 here="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,7 +32,7 @@ else
 fi
 gh variable set AUTO_MERGE --body on --repo "$repo"
 echo "auto-merge workflow switched on (variable AUTO_MERGE)"
-printf 'Claude Code OAuth token for the review agent (already saved? leave empty) (empty to skip): '
+printf 'Claude Code OAuth token for the review agent (empty to skip, e.g. when already saved): '
 stty -echo 2>/dev/null || true
 read -r key
 stty echo 2>/dev/null || true

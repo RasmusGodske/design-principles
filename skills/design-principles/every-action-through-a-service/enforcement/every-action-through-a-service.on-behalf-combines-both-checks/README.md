@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.on-behalf-combines-both-checks: what it checks'
-description: 'The on-behalf service returns the first refusal of the authorization check, then the action''s own check, and the interface reads that same combined check.'
+description: 'The interface reads the same combined check the on-behalf service makes: the authorization check first, then the action''s own.'
 ---
 
 # every-action-through-a-service.on-behalf-combines-both-checks

@@ -1,14 +1,14 @@
 ---
 type: lookup-reference
 title: 'url-paths-are-a-tree.named-routes-no-written-paths: what it checks'
-description: 'Every route has a name, and the interface never writes a path out.'
+description: 'The interface refers to every route by its name, never by a written path.'
 ---
 
 # url-paths-are-a-tree.named-routes-no-written-paths
 
 ## What it checks
 
-Each registered route has a name, and no page, component or link in the interface contains a path written as a string.
+No page, component or link in the interface contains a path written as a string.
 
 ## Why
 

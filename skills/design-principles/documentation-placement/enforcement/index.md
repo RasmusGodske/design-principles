@@ -10,6 +10,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 ## Easy to check mechanically
 
+- `documentation-placement.generated-docs-kept-apart`: a script checks that every file in the generated area carries the marker.
 - `documentation-placement.elevated-doc-marked`: a script checks the marker on documents in the elevation area.
 - `documentation-placement.docs-folder-has-several-files`: a script counts files in each docs directory.
 - `documentation-placement.docs-folder-has-index`: a script checks for an index in each docs directory and that it links every file.
