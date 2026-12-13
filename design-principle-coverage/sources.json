@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "gate": "check.sh",
+    "verify-release": "scripts/verify-release.mjs"
+  },
+  "lenses": {
+    "correctness-and-scope": "review/lenses/correctness-and-scope.md",
+    "tooling": "review/lenses/tooling.md",
+    "versions": "review/lenses/versions.md",
+    "writing-guide": "review/lenses/writing-guide.md"
+  }
+}
