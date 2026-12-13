@@ -15,19 +15,22 @@ import { splitFrontmatter } from './frontmatter.mjs';
 import { loadAll, readText } from './model.mjs';
 import { compare, isVersion } from './semver.mjs';
 
-export const STATUSES = ['checked', 'review', 'not yet', 'not applicable'];
+export const STATUSES = ['checked', 'review', 'not-yet', 'not-applicable'];
+// The spelling with a space was the tool's first; it is still read, with a warning, so repositories that wrote it keep passing.
+const SPACED = { 'not yet': 'not-yet', 'not applicable': 'not-applicable' };
 export const COVERAGE_DIR = 'design-principle-coverage';
 
 /**
  * Check a repository's coverage against the installed principles.
- * Returns { errors, outdated, summary } where `outdated` is the upgrade to-do list.
+ * Returns { errors, warnings, outdated, summary } where `outdated` is the upgrade to-do list.
  */
 export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}) {
   const errors = [];
+  const warnings = [];
   const outdated = [];
   const base = path.join(repoRoot, dir);
   const fail = (where, message) => errors.push(`${path.join(dir, where)}: ${message}`);
-  if (!fs.existsSync(base)) return { errors: [`${dir}/ does not exist: a repository keeps one folder per principle with one file per rule`], outdated, summary: {} };
+  if (!fs.existsSync(base)) return { errors: [`${dir}/ does not exist: a repository keeps one folder per principle with one file per rule`], warnings, outdated, summary: {} };
 
   let sources = { checks: {}, lenses: {}, claude_rules: {} };
   const sourcesText = readText(path.join(base, 'sources.json'));
@@ -47,7 +50,7 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
     for (const r of p.rules) liveKeys.set(r.key, p);
     for (const r of p.retired) retiredKeys.add(r.key);
   }
-  const summary = { checked: 0, review: 0, 'not yet': 0, 'not applicable': 0 };
+  const summary = { checked: 0, review: 0, 'not-yet': 0, 'not-applicable': 0 };
   const seen = new Set();
 
   const folders = fs.readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory());
@@ -76,6 +79,10 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
         fail(where, 'frontmatter is missing (status, what covers it, version)');
         continue;
       }
+      if (data.status in SPACED) {
+        warnings.push(`${path.join(dir, where)}: status "${data.status}" is spelled "${SPACED[data.status]}" now; the spaced spelling will stop being read`);
+        data.status = SPACED[data.status];
+      }
       if (!STATUSES.includes(data.status)) fail(where, `status is one of: ${STATUSES.join(', ')} (got "${data.status ?? ''}")`);
       else summary[data.status] += 1;
       if (!data.version || !isVersion(data.version)) fail(where, '`version` is the principle version this was last looked at against, like 1.0.0');
@@ -95,7 +102,7 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
         const hasLens = named('lens', sources.lenses, 'review lens');
         const hasRule = named('claude_rule', sources.claude_rules, 'Claude rule');
         if (!hasLens && !hasRule) fail(where, '`lens:` or `claude_rule:` names what reviews it');
-      } else if (data.status === 'not yet' || data.status === 'not applicable') {
+      } else if (data.status === 'not-yet' || data.status === 'not-applicable') {
         if (body.trim().length < 20) fail(where, `"${data.status}" must say why in the body`);
       }
       if (data.status && body.trim() === '') fail(where, 'the body says how the repository complies, or why it does not yet');
@@ -104,5 +111,5 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
   for (const [key, principle] of liveKeys) {
     if (!seen.has(key)) fail(`${principle.name}/${key}.md`, 'missing: every rule of the installed version has a file');
   }
-  return { errors, outdated, summary };
+  return { errors, warnings, outdated, summary };
 }
