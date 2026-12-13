@@ -111,7 +111,7 @@ Every component folder holds a page: short text and example screens ("artboards"
 
 ## What can be checked
 
-A rule whose check is not there yet is a gap to close, never a rule to ignore. Suggestions for each; a [binding](bindings/) for your stack names tools.
+A rule whose check is not there yet is a gap to close, never a rule to ignore. Suggestions for each; [framework examples](examples/) for your stack names tools.
 
 | Rule | Check |
 |---|---|

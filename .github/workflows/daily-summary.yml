@@ -1,0 +1,32 @@
+name: daily-summary
+
+# A short summary of what merged and what was released in the last day, as an issue (watch the repository to
+# get it). Nothing merged: nothing posted.
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarise the last 24 hours
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          merged=$(gh pr list --repo "$REPO" --state merged --search "merged:>=$since" --json number,title,author --jq '.[] | "- #\(.number) \(.title) (\(.author.login))"')
+          released=$(gh release list --repo "$REPO" --limit 10 --json tagName,publishedAt --jq ".[] | select(.publishedAt >= \"$since\") | \"- \(.tagName)\"")
+          if [ -z "$merged" ] && [ -z "$released" ]; then echo "Nothing merged or released."; exit 0; fi
+          {
+            echo "What merged in the last day:"; echo; echo "${merged:-- nothing}"
+            echo; echo "Released:"; echo; echo "${released:-- nothing}"
+          } > body.md
+          gh issue create --repo "$REPO" --title "Daily summary $(date -u +%F)" --body-file body.md

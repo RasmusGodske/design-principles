@@ -42,7 +42,7 @@ A component that edits a value can report its own change ("Status changed to Shi
 
 A handler reached from a native event (a form's submit, a key press) or a plain emit has nobody to hand its promise to: it settles a failed request itself (the page shows the failure) and never leaves a rejected promise behind.
 
-For a framework's spelling see the bindings: [Vue](bindings/vue/README.md), [Laravel](bindings/laravel/README.md).
+For a framework's spelling see the framework exampless: [Vue](examples/vue/README.md), [Laravel](examples/laravel/README.md).
 
 ## Allowed exceptions
 

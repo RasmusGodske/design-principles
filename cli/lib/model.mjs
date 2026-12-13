@@ -1,0 +1,120 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { splitFrontmatter } from './frontmatter.mjs';
+import { compare, isVersion } from './semver.mjs';
+
+export const KEY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const ENFORCEMENT_SECTIONS = {
+  mechanical: 'Easy to check mechanically',
+  review: 'Needs review',
+  skip: 'Not worth enforcing',
+};
+
+/** Directory holding the principles, given the root of a checkout or of the installed package. */
+export function principlesDir(packageRoot) {
+  return path.join(packageRoot, 'skills', 'design-principles');
+}
+
+export function listPrinciples(packageRoot) {
+  const dir = principlesDir(packageRoot);
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'README.md')))
+    .map((e) => e.name)
+    .sort();
+}
+
+export function readText(file) {
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
+/** The rules of a principle: `- \`key\`: statement` lines under "## Rules" and "## Retired". */
+export function parseRules(text) {
+  const rules = [];
+  const retired = [];
+  const problems = [];
+  let section = null;
+  for (const line of text.split(/\r?\n/)) {
+    const heading = /^##\s+(.*?)\s*$/.exec(line);
+    if (heading) {
+      section = heading[1].toLowerCase() === 'rules' ? rules : heading[1].toLowerCase() === 'retired' ? retired : null;
+      continue;
+    }
+    if (!section || !/^\s*-\s/.test(line)) continue;
+    const item = /^-\s+`([^`]+)`:\s+(\S.*)$/.exec(line);
+    if (!item) {
+      problems.push(`not a rule line (expected "- \`key\`: statement"): ${line.trim()}`);
+      continue;
+    }
+    section.push({ key: item[1], statement: item[2].trim() });
+  }
+  return { rules, retired, problems };
+}
+
+/** The numbered version folders under changes/, oldest first; `next` is reported apart. */
+export function listVersions(principleDir) {
+  const dir = path.join(principleDir, 'changes');
+  if (!fs.existsSync(dir)) return { versions: [], hasNext: false, other: [] };
+  const names = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  return {
+    versions: names.filter(isVersion).sort(compare),
+    hasNext: names.includes('next'),
+    other: names.filter((n) => n !== 'next' && !isVersion(n)),
+  };
+}
+
+export function loadPrinciple(packageRoot, name) {
+  const dir = path.join(principlesDir(packageRoot), name);
+  const { versions, hasNext, other } = listVersions(dir);
+  const rulesText = readText(path.join(dir, 'rules.md'));
+  const parsed = rulesText === null ? null : parseRules(splitFrontmatter(rulesText).body);
+  return {
+    name,
+    dir,
+    version: versions.at(-1) ?? null,
+    versions,
+    hasNext,
+    otherChangeDirs: other,
+    rulesText,
+    rules: parsed?.rules ?? [],
+    retired: parsed?.retired ?? [],
+    ruleProblems: parsed?.problems ?? [],
+  };
+}
+
+export function loadAll(packageRoot) {
+  return listPrinciples(packageRoot).map((name) => loadPrinciple(packageRoot, name));
+}
+
+/** The enforcement index: which of the three sections each key is listed under. */
+export function parseEnforcementIndex(text) {
+  const bySection = { mechanical: [], review: [], skip: [] };
+  const problems = [];
+  let current = null;
+  for (const line of text.split(/\r?\n/)) {
+    const heading = /^##\s+(.*?)\s*$/.exec(line);
+    if (heading) {
+      current = Object.entries(ENFORCEMENT_SECTIONS).find(([, title]) => title.toLowerCase() === heading[1].toLowerCase())?.[0] ?? null;
+      continue;
+    }
+    const item = /^\s*-\s+`([^`]+)`/.exec(line);
+    if (item && current) bySection[current].push(item[1]);
+    else if (/^\s*-\s/.test(line) && current) problems.push(`not an index line (expected "- \`key\` ..."): ${line.trim()}`);
+  }
+  return { bySection, problems };
+}
+
+/** All files under a directory, relative, sorted; `skip` names top-level entries to leave out. */
+export function walk(dir, skip = []) {
+  const out = [];
+  const visit = (current, rel) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      if (rel === '' && skip.includes(entry.name)) continue;
+      const relative = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) visit(path.join(current, entry.name), relative);
+      else out.push(relative);
+    }
+  };
+  if (fs.existsSync(dir)) visit(dir, '');
+  return out.sort();
+}

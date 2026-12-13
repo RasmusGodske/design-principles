@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Agnosticity gate: principle docs (everything outside bindings/) must not name a stack, tool, or project.
+# Agnosticity gate: principle docs (everything outside a principle's examples/<stack>/ and enforcement/ folders) must not name a stack, tool, or project.
 # Extra project-specific terms (names of the codebase these docs were extracted from) go in the
 # gitignored file check.local next to this script, one extended-regex alternation per line.
 set -u
@@ -14,8 +14,8 @@ if [ -f "$here/check.local" ]; then
   done < "$here/check.local"
 fi
 fail=0
-hits=$(grep -rniE "$stack" "$root" --include='*.md' | grep -v '/bindings/' | grep -viE 'bindings/laravel|the laravel one|Bindings exist today|Detect the stack')
-[ -n "$hits" ] && { echo "STACK-COUPLED lines outside bindings/:"; echo "$hits"; fail=1; }
+hits=$(grep -rniE "$stack" "$root" --include='*.md' | grep -vE '/examples/[^/]+/|/enforcement/|/changes/' | grep -viE 'examples/(laravel|nestjs|vue)|the laravel one|Framework examples exist today|Detect the stack')
+[ -n "$hits" ] && { echo "STACK-COUPLED lines outside examples/<stack>/ and enforcement/:"; echo "$hits"; fail=1; }
 hits=$(grep -rniE "$project" "$root" --include='*.md')
 [ -n "$hits" ] && { echo "PROJECT-SPECIFIC lines:"; echo "$hits"; fail=1; }
 # Broken relative markdown links

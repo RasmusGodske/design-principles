@@ -10,7 +10,7 @@ How to apply this convention in a codebase that pre-dates it. The principle is g
 
 A half-converted codebase is workable. A half-converted codebase that keeps creeping is not. The point of these rules is to draw a clean line between what's expected of new code and what gets left alone.
 
-**The modules root makes the line physical.** New convention modules live under the modules root (`modules/` in the neutral spelling — your [binding](bindings/) names the real path); the legacy, type-organized layout (`services/`, `models/`, `controllers/`, `jobs/`, …) stays where it was. You don't have to remember which directories are "modernized" — the path tells you. Legacy code never moves under the modules root except as a deliberate, scoped migration.
+**The modules root makes the line physical.** New convention modules live under the modules root (`modules/` in the neutral spelling — your [framework examples](examples/) names the real path); the legacy, type-organized layout (`services/`, `models/`, `controllers/`, `jobs/`, …) stays where it was. You don't have to remember which directories are "modernized" — the path tells you. Legacy code never moves under the modules root except as a deliberate, scoped migration.
 
 ## The five rules
 

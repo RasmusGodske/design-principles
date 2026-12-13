@@ -1,0 +1,61 @@
+# Coverage: how a repository says how it follows the principles
+
+Like an audit form. A repository that follows these principles keeps a folder at its root, `design-principle-coverage/`: one folder per principle, one markdown file per rule, named by the rule's key.
+
+```
+design-principle-coverage/
+  sources.json                                   the checks, review lenses and Claude rules the files may name
+  deep-modules/
+    deep-modules.public-surface-only.md
+    deep-modules.one-obvious-place.md
+  acting-on-behalf/
+    ...
+```
+
+A file:
+
+```markdown
+---
+status: checked            # checked | review | not yet | not applicable
+check: module-boundaries   # the check that covers it (status checked)
+version: 1.2.0             # the principle version this was last looked at against
+---
+
+Every module publishes through `public/`; the `module-boundaries` architecture test fails the build on an
+import of anything else. Two legacy modules are on the test's baseline, which only shrinks.
+```
+
+| `status` | Names | The body says |
+|---|---|---|
+| `checked` | `check:` the name of the check that fails when the rule is broken | how the check covers it, and what it does not |
+| `review` | `lens:` the review lens, or `claude_rule:` the Claude rule, that makes a reviewer look | what the reviewer asks |
+| `not yet` | nothing | **why not yet**, and what would close it |
+| `not applicable` | nothing | **why** the rule does not apply here |
+
+`sources.json` is the list of names a coverage file may use, each with the path of the file that defines it:
+
+```json
+{
+  "checks": { "module-boundaries": "tests/Architecture/ModuleBoundariesTest.php" },
+  "lenses": { "structure": ".claude/review/structure.md" },
+  "claude_rules": { "services": ".claude/rules/services.md" }
+}
+```
+
+## What the CLI checks
+
+`npx @rasmusgodske/design-principles coverage` fails when:
+
+- an installed rule has no file;
+- a file names a key that is not a rule of the installed version (or is retired);
+- a file is in the wrong principle's folder, has no valid `status`, or has no `version`;
+- a `checked` file has no `check`, or a `review` file has neither `lens` nor `claude_rule`;
+- a named check, lens or Claude rule is not in `sources.json`, or its file does not exist;
+- a `not yet` or `not applicable` file gives no reason;
+- a file claims a version newer than the installed principle.
+
+It does not fail on a file last looked at against an *older* version: it lists those, as the to-do list of an upgrade (`--strict` makes them fail). `design-principles whatsnew` shows the change files that explain the difference, and `design-principles show <key>` the rule and how to check it.
+
+`design-principles refs` finds where the repository refers to each key (in Claude rules, checks, docs) and fails on a reference to a key that no longer exists.
+
+The review agent of a repository focuses on the rules marked `review`: `design-principles coverage --review` lists them with their lens, the statement and the version.

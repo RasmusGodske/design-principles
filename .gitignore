@@ -2,3 +2,6 @@
 check.local
 node_modules
 *.tgz
+release-notes.md
+plan.json
+.review/

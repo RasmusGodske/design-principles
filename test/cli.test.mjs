@@ -1,0 +1,207 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { CHANGE, fixture, tmp, write } from './helpers.mjs';
+
+const bin = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../cli/bin.mjs');
+
+/** Run the CLI as a user would: a real process in a repository directory, against a package root. */
+function run(args, { cwd, root, env = {} } = {}) {
+  const r = spawnSync(process.execPath, [bin, ...args], { cwd: cwd ?? tmp(), encoding: 'utf8', env: { ...process.env, DESIGN_PRINCIPLES_ROOT: root, ...env } });
+  return { code: r.status, out: r.stdout, err: r.stderr };
+}
+
+const released = () => fixture({ version: '1.0.0', next: false });
+
+function coverage(repo, files, sources = { checks: { 'arch-test': 'tests/arch.php' }, lenses: { structure: 'lenses/structure.md' }, claude_rules: {} }) {
+  write(repo, 'design-principle-coverage/sources.json', JSON.stringify(sources));
+  write(repo, 'tests/arch.php', '<?php');
+  write(repo, 'lenses/structure.md', '# lens');
+  for (const [key, text] of Object.entries(files)) write(repo, `design-principle-coverage/alpha/${key}.md`, text);
+}
+const file = (status, extra = '', body = 'Every module publishes through its public folder; the architecture test proves it.', version = '1.0.0') => `---\nstatus: ${status}\n${extra}version: ${version}\n---\n\n${body}\n`;
+
+test('--help and --version', () => {
+  const { root } = released();
+  assert.match(run(['--help'], { root }).out, /show <key\|principle>/);
+  assert.equal(run(['--version'], { root }).out.trim(), '1.0.0');
+  assert.equal(run(['nope'], { root }).code, 2);
+});
+
+test('show: a rule by key, with the principle and its enforcement section', () => {
+  const { root } = released();
+  const r = run(['show', 'alpha.one'], { root });
+  assert.equal(r.code, 0);
+  assert.match(r.out, /alpha\.one\n  The statement of alpha\.one/);
+  assert.match(r.out, /principle: alpha 1\.0\.0/);
+  assert.match(r.out, /enforcement: not worth enforcing/);
+});
+
+test('show: an unknown key fails with a hint; a retired key says so; a principle lists its rules', () => {
+  const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
+  const unknown = run(['show', 'alpha.nope'], { root });
+  assert.equal(unknown.code, 1);
+  assert.match(unknown.err, /No rule or principle "alpha.nope"/);
+  assert.match(run(['show', 'alpha.old'], { root }).out, /\(retired\)/);
+  const whole = run(['show', 'alpha'], { root });
+  assert.match(whole.out, /^alpha 1\.0\.0/);
+  assert.match(whole.out, /alpha\.two: The statement/);
+});
+
+test('list: principles with versions and keys, retired on request', () => {
+  const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
+  assert.match(run(['list'], { root }).out, /alpha 1\.0\.0\n  alpha\.one\n  alpha\.two\n$/);
+  assert.match(run(['list', '--retired'], { root }).out, /alpha\.old {2}\(retired\)/);
+});
+
+test('whatsnew: change files newer than what the repository last looked at', () => {
+  const { root, dir } = released();
+  write(dir, 'changes/1.1.0/change.md', CHANGE().replace('Initial keyed version.', 'A new rule about modules.'));
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure\n') });
+  const r = run(['whatsnew'], { root, cwd: repo });
+  assert.equal(r.code, 0);
+  assert.match(r.out, /alpha 1\.1\.0: A new rule about modules\./);
+  assert.doesNotMatch(r.out, /alpha 1\.0\.0/);
+});
+
+test('whatsnew: with no coverage everything is listed; with nothing newer, nothing is', () => {
+  const { root } = released();
+  const r = run(['whatsnew'], { root });
+  assert.match(r.out, /No design-principle-coverage\/ here/);
+  assert.match(r.out, /alpha 1\.0\.0: Initial keyed version\./);
+  assert.match(run(['whatsnew', '--since', 'alpha=1.0.0'], { root }).out, /Nothing new\./);
+});
+
+test('whatsnew: a principle with no changes yet adds nothing and does not fail', () => {
+  const { root } = fixture(); // only changes/next, no released version
+  const r = run(['whatsnew'], { root });
+  assert.equal(r.code, 0);
+  assert.match(r.out, /Nothing new\./);
+});
+
+test('whatsnew --latest: compares with the newest published version', () => {
+  const installed = released();
+  const latest = released();
+  write(latest.dir, 'changes/1.1.0/change.md', CHANGE().replace('Initial keyed version.', 'Newer rule.'));
+  write(latest.root, 'package.json', JSON.stringify({ name: '@x/design-principles', version: '1.2.0' }));
+  const r = run(['whatsnew', '--latest'], { root: installed.root, env: { DESIGN_PRINCIPLES_LATEST_ROOT: latest.root } });
+  assert.match(r.out, /installed 1\.0\.0, latest 1\.2\.0 {2}\(update the dependency/);
+  assert.match(r.out, /alpha 1\.1\.0: Newer rule\./);
+});
+
+test('coverage: a complete, honest repository passes', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, {
+    'alpha.one': file('checked', 'check: arch-test\n'),
+    'alpha.two': file('not yet', '', 'Not enforced yet: three legacy modules still import each other, tracked in the baseline.'),
+  });
+  const r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /checked 1, review 0, not yet 1, not applicable 0/);
+});
+
+test('coverage: no folder, a missing file, an unknown key, a retired key all fail', () => {
+  const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
+  assert.match(run(['coverage'], { root }).err, /does not exist/);
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('checked', 'check: arch-test\n'), 'alpha.zzz': file('checked', 'check: arch-test\n'), 'alpha.old': file('checked', 'check: arch-test\n') });
+  const r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /alpha\/alpha\.two\.md: missing/);
+  assert.match(r.err, /"alpha\.zzz" is not a rule of the installed version/);
+  assert.match(r.err, /"alpha\.old" is a retired rule/);
+});
+
+test('coverage: a check or lens that does not exist, no reason, bad status, no version', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, {
+    'alpha.one': file('checked', 'check: no-such-check\n'),
+    'alpha.two': file('not applicable', '', 'No.'),
+  });
+  write(repo, 'design-principle-coverage/alpha/alpha.three.md', '');
+  let r = run(['coverage'], { root, cwd: repo });
+  assert.match(r.err, /check "no-such-check" is not in sources\.json/);
+  assert.match(r.err, /"not applicable" must say why/);
+  coverage(repo, { 'alpha.one': file('maybe'), 'alpha.two': '---\nstatus: review\nlens: structure\n---\n\nReviewed by the structure lens.\n' });
+  r = run(['coverage'], { root, cwd: repo });
+  assert.match(r.err, /status is one of: checked, review, not yet, not applicable \(got "maybe"\)/);
+  assert.match(r.err, /`version` is the principle version/);
+});
+
+test('coverage: a lens whose file is missing fails; a file naming a stale or future version', () => {
+  const { root, dir } = released();
+  write(dir, 'changes/1.1.0/change.md', CHANGE());
+  write(dir, 'changes/1.1.0/snapshot/README.md', '# Alpha\n');
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure\n', undefined, '1.0.0'), 'alpha.two': file('review', 'lens: structure\n', undefined, '1.0.0') }, { checks: {}, lenses: { structure: 'lenses/missing.md' }, claude_rules: {} });
+  let r = run(['coverage'], { root, cwd: repo });
+  assert.match(r.err, /review lens "structure" points at lenses\/missing\.md, which does not exist/);
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure\n', undefined, '1.0.0'), 'alpha.two': file('review', 'lens: structure\n', undefined, '3.0.0') });
+  r = run(['coverage'], { root, cwd: repo });
+  assert.match(r.out, /alpha\.one {2}looked at 1\.0\.0, installed 1\.1\.0/);
+  assert.match(r.err, /version 3\.0\.0 is newer than the installed alpha 1\.1\.0/);
+});
+
+test('coverage: a stale reviewed version is an upgrade to-do, and fails only with --strict', () => {
+  const { root, dir } = released();
+  write(dir, 'changes/1.1.0/change.md', CHANGE());
+  write(dir, 'changes/1.1.0/snapshot/README.md', '# Alpha\n');
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure\n'), 'alpha.two': file('review', 'lens: structure\n') });
+  const lenient = run(['coverage'], { root, cwd: repo });
+  assert.equal(lenient.code, 0, lenient.err);
+  assert.match(lenient.out, /2 rule\(s\) last looked at against an older version/);
+  assert.equal(run(['coverage', '--strict'], { root, cwd: repo }).code, 1);
+});
+
+test('refs: lists where each key is used and fails on a key that no longer exists', () => {
+  const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
+  const repo = tmp();
+  write(repo, 'docs/rules.md', 'We follow alpha.one here.\nAlso read the alpha.md file.\n');
+  write(repo, 'src/check.php', '// enforces alpha.two\n');
+  let r = run(['refs'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /alpha\.one\n {2}docs\/rules\.md:1/);
+  assert.match(r.out, /alpha\.two\n {2}src\/check\.php:1/);
+  assert.doesNotMatch(r.out, /alpha\.md/);
+  write(repo, 'docs/more.md', 'alpha.gone and alpha.old are referred to.\n');
+  r = run(['refs'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /docs\/more\.md:1: "alpha\.gone" is not a rule of the installed version/);
+  assert.match(r.err, /"alpha\.old" is a retired rule/);
+});
+
+test('refs: skips node_modules and the coverage folder; no references is fine', () => {
+  const { root } = released();
+  const repo = tmp();
+  write(repo, 'node_modules/x/readme.md', 'alpha.gone\n');
+  write(repo, 'design-principle-coverage/alpha/alpha.one.md', 'alpha.gone\n');
+  const r = run(['refs'], { root, cwd: repo });
+  assert.equal(r.code, 0);
+  assert.match(r.out, /No rule keys referred to\./);
+});
+
+test('check: the structural checks of the principles themselves', () => {
+  assert.equal(run(['check'], { root: released().root }).code, 0);
+  const { root, dir } = released();
+  fs.rmSync(path.join(dir, 'rules.md'));
+  const r = run(['check'], { root });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /rules\.md is missing/);
+});
+
+test('coverage --review: the rules a reviewer focuses on, with their lens', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure\n'), 'alpha.two': file('checked', 'check: arch-test\n') });
+  const r = run(['coverage', '--review'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /alpha\.one {2}\[structure\] {2}looked at 1\.0\.0\n {2}The statement of alpha\.one/);
+  assert.doesNotMatch(r.out, /alpha\.two/);
+});

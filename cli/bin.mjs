@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+// design-principles: read the principles in the installed version, and check how a repository follows them.
+// It never writes code or changes files.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { COVERAGE_DIR, checkCoverage } from './lib/coverage.mjs';
+import { loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
+import { splitFrontmatter } from './lib/frontmatter.mjs';
+import { findRefs } from './lib/refs.mjs';
+import { checkStructure } from './lib/structure.mjs';
+import { changesSince, recordedVersions } from './lib/whatsnew.mjs';
+import { compare } from './lib/semver.mjs';
+
+const packageRoot = process.env.DESIGN_PRINCIPLES_ROOT ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pkg = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
+const args = process.argv.slice(2);
+const flag = (name) => {
+  const i = args.indexOf(name);
+  if (i === -1) return null;
+  const value = args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true;
+  args.splice(i, value === true ? 1 : 2);
+  return value;
+};
+
+const HELP = `design-principles ${pkg.version}
+
+  show <key|principle> [--enforcement]   a rule by key (statement, how it is checked) or a principle (its page and rules)
+  list [--retired]                       every principle with its version and rule keys
+  whatsnew [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at
+                                         (--latest: against the newest published version, fetched with npm)
+  coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules; lists what is out of date
+  coverage --review                      the rules marked "review", with their lens: what a review agent focuses on
+  refs                                   where this repository refers to each rule key; fails on a key that no longer exists
+  check                                  the structural checks of the principles themselves (for contributors)
+
+Run it from the root of the repository you are checking.`;
+
+const out = (s = '') => console.log(s);
+const exit = (code) => process.exit(code);
+
+function findRule(key) {
+  for (const p of loadAll(packageRoot)) {
+    const live = p.rules.find((r) => r.key === key);
+    if (live) return { principle: p, rule: live, retired: false };
+    const gone = p.retired.find((r) => r.key === key);
+    if (gone) return { principle: p, rule: gone, retired: true };
+  }
+  return null;
+}
+
+function show(target) {
+  const withEnforcement = flag('--enforcement');
+  const hit = findRule(target);
+  if (hit) {
+    const { principle: p, rule, retired } = hit;
+    out(`${rule.key}${retired ? '  (retired)' : ''}`);
+    out(`  ${rule.statement}`);
+    out(`  principle: ${p.name} ${p.version}`);
+    const index = readText(path.join(p.dir, 'enforcement', 'index.md'));
+    if (index && !retired) {
+      const { bySection } = parseEnforcementIndex(splitFrontmatter(index).body);
+      const section = Object.entries(bySection).find(([, keys]) => keys.includes(rule.key))?.[0];
+      const words = { mechanical: 'easy to check mechanically', review: 'needs review', skip: 'not worth enforcing' };
+      if (section) out(`  enforcement: ${words[section]}`);
+      const folder = path.join(p.dir, 'enforcement', rule.key);
+      if (fs.existsSync(folder)) {
+        const files = fs.readdirSync(folder).sort();
+        out(`  guides: ${files.map((f) => path.relative(process.cwd(), path.join(folder, f))).join(', ')}`);
+        if (withEnforcement) for (const f of files) out(`\n--- ${f} ---\n${fs.readFileSync(path.join(folder, f), 'utf8')}`);
+      }
+    }
+    return 0;
+  }
+  const p = loadAll(packageRoot).find((x) => x.name === target);
+  if (!p) {
+    console.error(`No rule or principle "${target}" in design-principles ${pkg.version}. Try: design-principles list`);
+    return 1;
+  }
+  out(`${p.name} ${p.version ?? 'unreleased'}   ${path.relative(process.cwd(), path.join(p.dir, 'README.md'))}`);
+  for (const r of p.rules) out(`  ${r.key}: ${r.statement}`);
+  return 0;
+}
+
+function list() {
+  const retired = flag('--retired');
+  for (const p of loadAll(packageRoot)) {
+    out(`${p.name} ${p.version ?? '-'}`);
+    for (const r of p.rules) out(`  ${r.key}`);
+    if (retired) for (const r of p.retired) out(`  ${r.key}  (retired)`);
+  }
+  return 0;
+}
+
+function latestRoot() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'design-principles-'));
+  const tarball = execFileSync('npm', ['pack', `${pkg.name}@latest`, '--pack-destination', dir, '--silent'], { cwd: dir, encoding: 'utf8' }).trim().split('\n').at(-1);
+  execFileSync('tar', ['-xzf', path.join(dir, tarball), '-C', dir]);
+  return path.join(dir, 'package');
+}
+
+function whatsnew() {
+  const latest = flag('--latest');
+  const sinceArgs = [];
+  for (let s = flag('--since'); s; s = flag('--since')) sinceArgs.push(s);
+  const since = {};
+  for (const s of sinceArgs.filter((x) => typeof x === 'string')) {
+    const [p, v] = s.split('=');
+    since[p] = v;
+  }
+  const root = latest ? (process.env.DESIGN_PRINCIPLES_LATEST_ROOT ?? latestRoot()) : packageRoot;
+  const baseline = Object.keys(since).length ? since : latest ? Object.fromEntries(loadAll(packageRoot).map((p) => [p.name, p.version])) : recordedVersions(process.cwd());
+  const changes = changesSince(root, baseline);
+  if (latest) {
+    const latestPkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+    out(`installed ${pkg.version}, latest ${latestPkg.version}${compare(latestPkg.version.split('-')[0], pkg.version.split('-')[0]) > 0 ? '  (update the dependency to get it)' : ''}`);
+  } else if (!Object.keys(baseline).length) {
+    out(`No ${COVERAGE_DIR}/ here, so everything in the installed version is listed. Pass --since <principle>=<version> to narrow it.`);
+  }
+  if (changes.length === 0) out('Nothing new.');
+  for (const c of changes) out(`${c.principle} ${c.version}${c.bump ? ` (${c.bump})` : ''}: ${c.description}\n    ${path.relative(process.cwd(), c.file)}`);
+  return 0;
+}
+
+function reviewList(dir) {
+  const principles = loadAll(packageRoot);
+  const base = path.join(process.cwd(), dir);
+  for (const p of principles) {
+    for (const r of p.rules) {
+      const file = path.join(base, p.name, `${r.key}.md`);
+      if (!fs.existsSync(file)) continue;
+      const { data } = splitFrontmatter(fs.readFileSync(file, 'utf8'));
+      if (data.status !== 'review') continue;
+      out(`${r.key}  [${data.lens ?? data.claude_rule ?? '?'}]  looked at ${data.version ?? '?'}\n  ${r.statement}`);
+    }
+  }
+  return 0;
+}
+
+function coverage() {
+  const dir = flag('--dir') || COVERAGE_DIR;
+  const strict = flag('--strict');
+  if (flag('--review')) return reviewList(dir);
+  const { errors, outdated, summary } = checkCoverage(packageRoot, process.cwd(), { dir });
+  for (const e of errors) console.error(`  - ${e}`);
+  if (outdated.length) {
+    out(`${outdated.length} rule(s) last looked at against an older version (an upgrade to-do list):`);
+    for (const o of outdated) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);
+  }
+  out(`checked ${summary.checked ?? 0}, review ${summary.review ?? 0}, not yet ${summary['not yet'] ?? 0}, not applicable ${summary['not applicable'] ?? 0}`);
+  if (errors.length) {
+    console.error(`COVERAGE: ${errors.length} problem(s)`);
+    return 1;
+  }
+  return strict && outdated.length ? 1 : 0;
+}
+
+function refs() {
+  const { found, problems } = findRefs(packageRoot, process.cwd());
+  for (const [key, where] of [...found].sort()) out(`${key}\n${where.map((w) => `  ${w.file}:${w.line}`).join('\n')}`);
+  if (found.size === 0) out('No rule keys referred to.');
+  for (const p of problems) console.error(`  - ${p}`);
+  if (problems.length) console.error(`REFS: ${problems.length} reference(s) to a key that no longer exists`);
+  return problems.length ? 1 : 0;
+}
+
+function check() {
+  const errors = checkStructure(packageRoot);
+  for (const e of errors) console.error(`  - ${e}`);
+  if (errors.length) console.error(`STRUCTURE: ${errors.length} problem(s)`);
+  else out('OK: structure');
+  return errors.length ? 1 : 0;
+}
+
+const command = args.shift();
+const commands = { show: () => show(args[0] ?? ''), list, whatsnew, coverage, refs, check };
+if (!command || command === '--help' || command === '-h') {
+  out(HELP);
+  exit(0);
+} else if (command === '--version' || command === '-v') {
+  out(pkg.version);
+  exit(0);
+} else if (!commands[command]) {
+  console.error(`Unknown command "${command}".\n\n${HELP}`);
+  exit(2);
+} else {
+  exit(commands[command]());
+}

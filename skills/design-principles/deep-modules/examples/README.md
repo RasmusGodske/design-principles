@@ -8,7 +8,7 @@ description: Worked examples of the module convention applied to realistic modul
 
 Worked examples of the convention applied to realistic modules. Each example shows the file tree, the parent module's README, why the shape was chosen, and where alternative shapes would be wrong.
 
-The trees use a neutral spelling — lowercase directories named by *role* (`public/services/`, `services/`, `models/`, `entrypoints/`), no file extensions, pseudocode for snippets. Your stack spells these roles its own way; see [`bindings/`](../bindings/) for the mapping (e.g. the [Laravel examples](../bindings/laravel/examples/README.md) are these same scenarios in that stack's spelling).
+The trees use a neutral spelling — lowercase directories named by *role* (`public/services/`, `services/`, `models/`, `entrypoints/`), no file extensions, pseudocode for snippets. Your stack spells these roles its own way; see [`examples/`](laravel/README.md) for the mapping (e.g. the [Laravel examples](laravel/worked/README.md) are these same scenarios in that stack's spelling).
 
 | File | Pattern | When to read |
 |---|---|---|

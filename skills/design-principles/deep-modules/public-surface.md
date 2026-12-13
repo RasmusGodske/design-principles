@@ -76,7 +76,7 @@ One hard-to-avoid exception in ORM-heavy stacks: **cross-module relationships** 
 A visible public surface is *enforceable* in a way that a "discipline" rule is not.
 
 - **Language with native visibility:** use it. Package-private / `internal/` / `pub(crate)` / index re-exports make the compiler or module loader the enforcer; nothing extra to install.
-- **Language without it:** the directory is the boundary, and an **architecture test** guards it. The single rule above maps cleanly to a dependency-rule linter or arch-test suite: define each module as a layer, declare its public paths, declare its internal paths, and fail CI on any cross-module import that touches an internal path. Your [binding](bindings/) names the tool and shows the rule.
+- **Language without it:** the directory is the boundary, and an **architecture test** guards it. The single rule above maps cleanly to a dependency-rule linter or arch-test suite: define each module as a layer, declare its public paths, declare its internal paths, and fail CI on any cross-module import that touches an internal path. Your [framework examples](examples/) names the tool and shows the rule.
 
 Without enforcement, the convention works as a guideline — but quiet violations accumulate over time. Adding enforcement promotes the convention from "we try to" to "CI fails if you don't."
 
@@ -100,4 +100,4 @@ If a codebase already publishes by kind (root-level value directories treated as
 
 - [`directories.md`](directories.md) — full directory reference
 - [`promotion-criteria.md`](promotion-criteria.md) — when optional structural elements earn their place
-- [`bindings/`](bindings/) — the enforcement tool and native visibility mechanism per stack
+- [`examples/`](examples/) — the enforcement tool and native visibility mechanism per stack

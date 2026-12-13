@@ -46,14 +46,14 @@ Long paths buy sharp filtering, which is the module-specific reason the verbosit
 | `modules/calculation` | every sub-module of that name |
 
 Cost tiers themselves are declared inside the test with the test runner's tagging mechanism — see the
-[Testing principle](../testing/README.md) and its stack binding for the concrete spelling.
+[Testing principle](../testing/README.md) and its framework examples for the concrete spelling.
 
 ## Factories
 
 Model factories (test-data builders for a module's entities) live either where the persistence layer
 expects them by default or under the module itself (e.g. `modules/billing/database/factories/`),
 whichever the stack resolves cleanly. Either is fine; pick one and apply it consistently — a codebase
-with both takes a lookup to answer "where is this model's factory?". The [stack binding](bindings/)
+with both takes a lookup to answer "where is this model's factory?". The [framework examples](examples/)
 says which one applies.
 
 ## Fixtures and helpers belong to a module

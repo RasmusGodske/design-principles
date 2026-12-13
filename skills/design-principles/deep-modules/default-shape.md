@@ -8,7 +8,7 @@ description: The full module template — every role/directory it can contain an
 
 The full template for a module under this convention. Every role is described in [`directories.md`](directories.md); this file shows how they fit together and what is required vs. optional.
 
-Directory names below are the convention's neutral defaults. Your stack's [binding](bindings/) may spell them differently (casing, an `entrypoints/` split into `http/`, `cli/`, `jobs/`, …) — the *roles* and the *rules* are what transfer.
+Directory names below are the convention's neutral defaults. Your stack's [framework examples](examples/) may spell them differently (casing, an `entrypoints/` split into `http/`, `cli/`, `jobs/`, …) — the *roles* and the *rules* are what transfer.
 
 ## The minimum viable module
 
@@ -225,4 +225,4 @@ Depth is not a cost to limit: a long path that shows the hierarchy is a summary 
 - [`directories.md`](directories.md) — what each role/directory is for, who may import from it
 - [`promotion-criteria.md`](promotion-criteria.md) — when each optional element earns its place
 - [`examples/`](examples/README.md) — full worked examples for each shape
-- [`bindings/`](bindings/) — what these directories are called in your stack
+- [`examples/`](examples/) — what these directories are called in your stack
