@@ -279,7 +279,7 @@ test('refs: skips node_modules and the coverage folder; no references is fine', 
   write(repo, 'design-principle-coverage/alpha/alpha.one.md', 'alpha.gone\n');
   const r = run(['refs'], { root, cwd: repo });
   assert.equal(r.code, 0);
-  assert.match(r.out, /No rule keys referred to\./);
+  assert.match(r.out, /No rule keys referred to outside design-principle-coverage\//);
 });
 
 test('check: the structural checks of the principles themselves', () => {
