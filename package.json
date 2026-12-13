@@ -32,7 +32,7 @@
   },
   "scripts": {
     "check": "./check.sh && node scripts/check-structure.mjs",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.mjs",
     "release:plan": "node scripts/release.mjs plan"
   },
   "engines": {
