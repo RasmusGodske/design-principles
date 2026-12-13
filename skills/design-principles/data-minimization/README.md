@@ -16,7 +16,7 @@ The principle has four disciplines. They look unrelated (schema design, ingestio
 
 A durable record (audit trail, activity log, immutable history row) stores the **identifier** of a person or entity, never a copy of their name, email, or other personal fields. Display data is resolved live at read time, from the one place that owns it.
 
-The test for the exception is precise: **snapshot a value only when the computed result actually depends on it.** A commission calculation that used an exchange rate must snapshot the rate — the result is meaningless without it. An approval record that notes *who* approved needs the approver's id — the result does not change if the approver later renames themselves, so their name has no business being copied into the row.
+The test for the exception is precise: **snapshot a value only when the computed result actually depends on it.** An invoice total that used an exchange rate must snapshot the rate — the result is meaningless without it. An approval record that notes *who* approved needs the approver's id — the result does not change if the approver later renames themselves, so their name has no business being copied into the row.
 
 Why this is worth being strict about:
 
