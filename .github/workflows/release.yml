@@ -1,0 +1,41 @@
+# Publishes the package to npm by trusted publishing (OIDC): there is no npm token anywhere.
+# The trusted publisher on npmjs.com names this repository and this exact file name, so do not rename it.
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # the tag and the release commit
+  id-token: write   # npm trusted publishing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: npm 11.5.1 or newer is needed for trusted publishing
+        run: npm install -g npm@^11.5.1 && npm --version
+      - name: Publish the version in package.json when the registry does not have it yet
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published; nothing to do."
+            exit 0
+          fi
+          tag=latest
+          case "$version" in *-*) tag=next;; esac
+          npm publish --access public --tag "$tag"

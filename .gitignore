@@ -1,2 +1,4 @@
 .DS_Store
 check.local
+node_modules
+*.tgz
