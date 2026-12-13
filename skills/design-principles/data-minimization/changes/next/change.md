@@ -13,7 +13,7 @@ A stable key lets a project say, rule by rule, how it covers or checks the princ
 
 ## How to migrate
 
-Nothing changes in the text. A project adds a design-principle-coverage file with one entry per rule key.
+Nothing changes in the text. A project adds `design-principle-coverage/<principle>/<key>.md` per rule, with `status` and `version` in the frontmatter, and lists what they point at in `sources.json` (see `docs/coverage-format.md`).
 
 ## How to enforce
 

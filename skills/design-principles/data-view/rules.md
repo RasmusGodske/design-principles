@@ -16,7 +16,7 @@ description: 'Every rule of data view as one checkable statement with its stable
 - `data-view.one-data-view-per-view`: Each view has exactly one data view, returning one view shape, named as a pair.
 - `data-view.views-named-for-what-they-are`: A view is named for what it is (list, overview, expenses) and not for where it is shown.
 - `data-view.view-per-view-not-per-entity`: A data view serves one view, not one entity, so each view has its own shape.
-- `data-view.sections-are-views`: Each section of a page is its own view with its own address, and looking at one section never fetches another section's data.
+- `data-view.sections-are-views`: Each section of a page is its own view with its own address, so looking at one section never fetches another's data.
 - `data-view.shared-frame-built-once`: A frame shared by sections (header, tab bar) is built once by one small builder that only asks on-behalf services.
 - `data-view.inputs-match-the-view`: A data view takes the actor and what its view is about: a subject for one record, a payload for a query.
 - `data-view.viewing-and-editing-separate`: An edit form is its own view with its own data view, separate from the view that shows the record.
