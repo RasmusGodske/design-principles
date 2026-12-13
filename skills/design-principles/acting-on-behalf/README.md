@@ -1,12 +1,12 @@
 ---
 type: concept-explainer
 title: Acting on Behalf
-description: 'Why every read and write an actor asks for — done on behalf of a principal (whose permissions apply) and performed by a performer (a user, an impersonating administrator, an API token, an assistant, a job) — should pass through one thin layer that acts on their behalf, deciding what this actor may see and do, over services that do not know who is asking. Open when deciding where a "who may see / who may do" rule goes, when adding a second way into the same data (an API, an assistant), when a page hides a field or a button by role, when deciding what gets audited, or when reviewing a controller that decides visibility.'
+description: 'Why every read and write an actor asks for — done on behalf of a principal (whose permissions apply) and performed by a performer (a user, an impersonating administrator, an API token, an assistant, a job) — should pass through one thin layer that acts on their behalf, deciding what this actor may see and do, over services that do not decide what the actor may do. Open when deciding where a "who may see / who may do" rule goes, when adding a second way into the same data (an API, an assistant), when a page hides a field or a button by role, when deciding what gets audited, or when reviewing a controller that decides visibility.'
 ---
 
 # Acting on Behalf
 
-> **Every read and write an actor asks for goes through one thin layer that acts on their behalf. It decides what this actor may see and do, then calls services that do not know who is asking. Nothing else decides it: not the request handler, not the page, not the API endpoint.**
+> **Every read and write an actor asks for goes through one thin layer that acts on their behalf. It decides what this actor may see and do, then calls services that do not decide what the actor may do (they may still need to know who is acting, for example to record it, when their own domain requires it). Nothing else decides it: not the request handler, not the page, not the API endpoint.**
 
 That layer is the **on-behalf service**. The services behind it are **base services**.
 
@@ -138,11 +138,19 @@ A request sent directly, skipping the page, gets exactly the answer the page wou
 
 **The input goes to the on-behalf service as it arrived.** The request handler doesn't build, reshape or trim what the actor sent; it passes it to the on-behalf service as the action's typed payload. That is what lets the same action be a page form, an API call or an assistant tool without any changes.
 
+## Where the actor comes from
+
+Each way into the application has one source of identity: a session for signed-in pages, a token for the API, a connected app for an assistant. The actor is **resolved once, at the junction** where that way in starts: the middleware of the route group runs the one resolver for its source, and refuses the request there if the group requires an actor and none can be found ([URL paths are a tree](../url-paths-are-a-tree/README.md)).
+
+The entry point then **receives the actor as a parameter**: a request handler declares it, and it is handed over already resolved. Nothing below the junction reads the session, a header or a token to work out who is asking. When two ways in set "who is asking" differently and services read it from the request, every service inherits every difference, and nobody can tell which way a given call came in.
+
+The actor is **never invented**. A scheduled job or a system task that nobody triggered has no actor, and says so; it does not borrow a made-up system user to fill the gap. A job that someone did trigger carries that person's actor and acts through the on-behalf services like any other entry point.
+
 ## The actor is passed, never looked up
 
 The on-behalf service takes the actor as an explicit argument. It never reads "the current user" from ambient request state.
 
-Jobs, assistants and command-line tools have no request, so an ambient lookup either finds nobody and lets everything through, or finds the wrong actor. A tool that shows an admin what a sales rep would see is performed by the admin *on behalf of* the sales rep. It must say so explicitly, not borrow whoever happens to be signed in. A scheduled job that is an actor passes itself as the performer.
+Jobs, assistants and command-line tools have no request, so an ambient lookup either finds nobody and lets everything through, or finds the wrong actor. A tool that shows an admin what a sales rep would see is performed by the admin *on behalf of* the sales rep. It must say so explicitly, not borrow whoever happens to be signed in. A job that someone triggered passes that person as the actor; a job nobody triggered has none (see above).
 
 ## Build it with the first page, even when everyone sees everything
 
@@ -174,7 +182,7 @@ This is the same economics as [single chokepoint per fact](../single-chokepoint-
 
 - **Skipping the on-behalf service is a decision, not an accident.** Code you deliberately don't control or audit, such as a migration or test setup, may call the base service directly. Make that choice visible. A path that skips the on-behalf service because nobody thought about it is a back door.
 - **The on-behalf service is thin.** Business rules in the on-behalf service are skipped by everything that calls the base service directly.
-- **One on-behalf service per entity, not one for the whole system.** Each domain owns the on-behalf services for its own entities. Split an on-behalf service by concern (reading, approving, sharing) when it grows.
+- **On-behalf services per entity and per action, not one for the whole system.** Each domain owns the on-behalf services for its own entities, mirroring its base services (query, creation, update, deletion) wherever an actor performs that action; see [every action through a service](../every-action-through-a-service/README.md).
 - **Ambient filters are a safety net, not the on-behalf service.** A global "only show this user's rows" filter can stay as a second line of defence, but it reads the user from ambient state, so the on-behalf service must not depend on it.
 
 ## What this lens does not decide
