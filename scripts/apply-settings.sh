@@ -14,7 +14,8 @@ if [ "${1:-}" != "--apply" ]; then
   echo "Would, on $repo:"
   echo "  - allow auto-merge, squash merge only, delete branch on merge"
   echo "  - create or replace the ruleset 'main' from .github/rulesets/main.json"
-  echo "  - ask for ANTHROPIC_API_KEY and save it as a repository secret (skip with an empty answer)"
+  echo "  - ask for CLAUDE_CODE_OAUTH_TOKEN and save it as a repository secret (skip with an empty answer)"
+  echo "  - set the variable AUTO_MERGE=on, so the auto-merge workflow runs (it does nothing until then)"
   echo "Run again with --apply."
   exit 0
 fi
@@ -28,12 +29,14 @@ else
   gh api -X POST "repos/$repo/rulesets" --input "$here/.github/rulesets/main.json" >/dev/null
   echo "ruleset 'main' created"
 fi
-printf 'Anthropic API key for the review agent (empty to skip): '
+gh variable set AUTO_MERGE --body on --repo "$repo"
+echo "auto-merge workflow switched on (variable AUTO_MERGE)"
+printf 'Claude Code OAuth token for the review agent (already saved? leave empty) (empty to skip): '
 stty -echo 2>/dev/null || true
 read -r key
 stty echo 2>/dev/null || true
 echo
 if [ -n "$key" ]; then
-  printf '%s' "$key" | gh secret set ANTHROPIC_API_KEY --repo "$repo"
-  echo "secret ANTHROPIC_API_KEY saved"
+  printf '%s' "$key" | gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo "$repo"
+  echo "secret CLAUDE_CODE_OAUTH_TOKEN saved"
 fi

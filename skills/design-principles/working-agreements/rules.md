@@ -19,7 +19,7 @@ description: Every rule of Working Agreements, each as one statement with its st
 - `working-agreements.is-an-agreement`: An agreement says who decides, not how code should be written.
 - `working-agreements.not-duplicated-across-siblings`: An agreement that governs two sibling modules lives once, in their nearest common parent.
 - `working-agreements.traces-to-person-decision`: An agreement traces to a person's decision that the pull request names.
-- `working-agreements.agreement-change-waits-for-owner`: A pull request that adds or changes an agreement says so and waits for the owner's decision.
+- `working-agreements.agreement-change-waits-for-owner`: A pull request that adds or changes an agreement waits for the owner's decision.
 - `working-agreements.pull-request-states-task-and-checks`: A pull request says what it was asked to do and which agreements applied, with what was checked and asked.
 - `working-agreements.deleted-with-its-code`: When the code an agreement governs is deleted, the agreement and every index link to it are deleted too.
 

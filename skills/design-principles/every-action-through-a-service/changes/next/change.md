@@ -13,7 +13,7 @@ A project can now say which rules it follows, check the mechanical ones in its o
 
 ## How to migrate
 
-Nothing changes in the text. Add one design-principle-coverage file per rule key, saying how the project follows the rule or why it does not.
+Nothing changes in the text. Add `design-principle-coverage/<principle>/<key>.md` per rule, with `status` and `version` in the frontmatter, and lists what they point at in `sources.json` (the format is described in the repository's docs).
 
 ## How to enforce
 

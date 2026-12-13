@@ -30,7 +30,7 @@ description: 'Every rule of every action through a service as one checkable stat
 - `every-action-through-a-service.authorization-asks-only-about-the-person`: An authorization service answers only about the person acting.
 - `every-action-through-a-service.authorization-never-checks-sign-in`: An authorization service never tests whether anyone is signed in.
 - `every-action-through-a-service.business-rules-in-the-action-service`: A rule that holds whoever acts is a can-function in the action's own service, run first by the action.
-- `every-action-through-a-service.on-behalf-combines-both-checks`: The on-behalf service returns the first refusal of the authorization check, then the action's own check, and the interface reads that same combined check.
+- `every-action-through-a-service.on-behalf-combines-both-checks`: The interface reads the same combined check the on-behalf service makes: the authorization check first, then the action's own.
 - `every-action-through-a-service.action-check-defined-once`: The action check type is defined once, in a shared support module that every module uses.
 - `every-action-through-a-service.action-services-use-entity-services`: An action service that changes an entity calls that entity's own service and never writes it itself.
 - `every-action-through-a-service.calculations-stay-pure`: A calculation service returns data and leaves it to the caller to decide what to store.

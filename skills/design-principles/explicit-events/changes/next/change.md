@@ -13,7 +13,7 @@ So a project can adopt the principle rule by rule: state for each key how it is 
 
 ## How to migrate
 
-Nothing changes in the text of the principle. A project adds a design-principle-coverage file with one entry per rule key.
+Nothing changes in the text of the principle. A project adds `design-principle-coverage/<principle>/<key>.md` per rule, with `status` and `version` in the frontmatter, and lists what they point at in `sources.json` (the format is described in the repository's docs).
 
 ## How to enforce
 

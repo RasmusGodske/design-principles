@@ -114,7 +114,7 @@ skills/design-principles/
   <principle>/examples/<stack>/    the real names / wiring / enforcement for one stack
 ```
 
-Framework examples today: `laravel` (for `deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree` and `explicit-events`), `nestjs` (for `deep-modules` and `testing`) and `vue` (for `explicit-events` and `component-packages`). To add a stack, copy the shape of an existing `examples/<stack>/` folder; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.
+Framework examples today: `laravel` (for `deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree` and `explicit-events`), `nestjs` (for `deep-modules` and `testing`), `rust` and `fastapi` (for `deep-modules`) and `vue` (for `explicit-events` and `component-packages`). To add a stack, copy the shape of an existing `examples/<stack>/` folder; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.
 
 ## Credits
 

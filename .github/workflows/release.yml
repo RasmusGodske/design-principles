@@ -62,6 +62,19 @@ jobs:
           git commit -m "Release ${{ steps.plan.outputs.next }}"
           git tag "v${{ steps.plan.outputs.next }}"
 
+      - name: Push the release commit and the tag, and release on GitHub
+        if: steps.plan.outputs.next != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pushed=no
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main --follow-tags; then pushed=yes; break; fi
+            git pull --rebase origin main
+            git tag -f "v${{ steps.plan.outputs.next }}"
+          done
+          [ "$pushed" = yes ] || { echo "::error::The release commit did not reach main, so nothing was published."; exit 1; }
+
       - name: Publish to npm when the registry does not have this version yet
         run: |
           name=$(node -p "require('./package.json').name")
@@ -74,14 +87,9 @@ jobs:
           case "$version" in *-*) tag=next;; esac
           npm publish --access public --tag "$tag"
 
-      - name: Push the release commit and the tag, and release on GitHub
+      - name: Release on GitHub
         if: steps.plan.outputs.next != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for attempt in 1 2 3; do
-            git push origin HEAD:main --follow-tags && break
-            git pull --rebase origin main
-            git tag -f "v${{ steps.plan.outputs.next }}"
-          done
           gh release create "v${{ steps.plan.outputs.next }}" --title "Design principles ${{ steps.plan.outputs.next }}" --notes-file release-notes.md
