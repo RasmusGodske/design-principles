@@ -15,12 +15,17 @@ The principles are **lenses**, not procedures: each one is a way of looking at a
 | Single Chokepoint per Fact | One place in the code creates, changes, or deletes each piece of data. |
 | Acting on Behalf | Every request an actor makes passes one thin on-behalf service that decides what they may see and do. |
 | Data View | Every view of the data is built by one data view from on-behalf services' answers; pages, APIs and tools only present it. |
+| Every Action Through a Service | A module's services are the actions it exposes; each is named after what it provides — entity services, on-behalf services and action services. |
+| URL Paths Are a Tree | Areas and access segments first, each prefix one access level and one set of middleware; then plain REST resources. |
 | Explicit Names | A variable is named after its declared type and a method starts with its action, so one line read on its own says what happens. |
+| Explicit Events | A side effect follows an explicit event a person or an agent triggers, never a watcher. |
 | Concept Families | Every new way of doing something starts a family or joins one; name the family and its members, and write them down together. |
 | Safe Deletion | Delete only when nothing depends on it; refuse while something live uses it, archive when only history refers to it. |
 | Retire, Don't Erase | Don't drop columns or tables in a migration — retire them; back up data before changing it. Always keep a way back. |
 | Testing | A test's location says what it covers; its cost is declared inside it. |
 | Deterministic Tests | A test gives the same answer every run; clock, randomness and network are controlled by default. |
+| Component Packages | Visual components live in pure packages, each a folder with an explicit public surface; what talks to the server stays in a thin connected layer. |
+| Working Agreements | What an agent decides alone and what it runs by a person, written next to the code it governs. |
 | Documentation Placement | Docs live at the altitude that matches them. |
 | Discoverable Knowledge | Every document reachable from a known root; every reference self-describing. |
 
@@ -75,7 +80,7 @@ skills/design-principles/
   <principle>/bindings/<stack>/    the real names / wiring / enforcement for one stack
 ```
 
-Bindings today: `laravel` (for `deep-modules`, `testing` and `retire-dont-erase`) and `nestjs` (for `deep-modules` and `testing`). To add a stack, copy the shape of an existing binding; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.
+Bindings today: `laravel` (for `deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree` and `explicit-events`), `nestjs` (for `deep-modules` and `testing`) and `vue` (for `explicit-events` and `component-packages`). To add a stack, copy the shape of an existing binding; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.
 
 ## Credits
 

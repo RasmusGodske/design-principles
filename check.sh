@@ -20,7 +20,7 @@ hits=$(grep -rniE "$project" "$root" --include='*.md')
 [ -n "$hits" ] && { echo "PROJECT-SPECIFIC lines:"; echo "$hits"; fail=1; }
 # Broken relative markdown links
 broken=$(find "$root" -name '*.md' | while read -r f; do
-  grep -oE '\]\(([^)#]+)(#[^)]*)?\)' "$f" | sed -E 's/^\]\(//;s/\)$//;s/#.*//' | grep -vE '^(https?:|mailto:|$)' | while read -r l; do
+  awk '/^```/{c=!c; next} !c' "$f" | grep -oE '\]\(([^)#]+)(#[^)]*)?\)' | sed -E 's/^\]\(//;s/\)$//;s/#.*//' | grep -vE '^(https?:|mailto:|$)' | while read -r l; do
     [ -e "$(dirname "$f")/$l" ] || echo "$f -> $l"
   done
 done)
@@ -28,6 +28,7 @@ done)
 # Backticked `some-doc-name.md` (hyphenated, i.e. a real doc name rather than an illustrative `index.md`) that exists nowhere in the skill — a dangling cross-reference
 dangling=$(grep -rnoE '`[A-Za-z0-9_./]*[a-z]+-[A-Za-z0-9_./-]+\.md`' "$root" --include='*.md' | while IFS=: read -r f n ref; do
   name=$(basename "$(echo "$ref" | tr -d '`')")
+  [ "$name" = index.md ] && continue
   [ -n "$(find "$root" -name "$name" -print -quit)" ] || echo "$f:$n $ref"
 done)
 [ -n "$dangling" ] && { echo "DANGLING DOC REFERENCES:"; echo "$dangling"; fail=1; }
