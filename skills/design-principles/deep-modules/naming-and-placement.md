@@ -26,7 +26,7 @@ This is a common failure mode: validation primitives end up locked into the wron
 2. **Services are named by what they DO.** Multiple services in the same module each describe a distinct action: `InvoiceCalculationService`, `RefundService`, `PaymentChargeService` — not `BillingInvoiceService`, `BillingRefundService`.
 3. **A class carries the module's name only when it is the module's face toward an outsider.** A module presents itself to two kinds of outsider, and the classes that do the presenting are legitimately named after it:
    - **toward other modules** — the primary public service, the front door other modules call: `BillingService`;
-   - **toward the framework** — the pieces the framework itself registers per module and nothing else calls: a module descriptor, a wiring file. Which pieces exist is a property of the stack, so each [binding](bindings/) lists them.
+   - **toward the framework** — the pieces the framework itself registers per module and nothing else calls: a module descriptor, a wiring file. Which pieces exist is a property of the stack, so each [framework examples](examples/) lists them.
 
    These classes cannot move to another module, because the module cannot exist toward that outsider without them. Naming them after the module is accurate, not gravity.
 4. **Everything else is named for what it is — published or not.** Being on the public surface is *not* the test. A published `InvoiceData` is still `InvoiceData`, and a public `RefundService` is still `RefundService`: they are things Billing contains, and either could in principle live elsewhere. Their names keep that question open.
@@ -94,7 +94,7 @@ Within a module's `data/`, a data class belongs to one of three layers, and the 
 - an **action's payload**, the input an action accepts, under `data/payloads/`;
 - a **view**, what a data view returns, under `data/views/`.
 
-The principle asks for one recognisable suffix per layer so the name alone tells you what it is. The *spelling* of those suffixes is a stack habit and lives in the binding (one stack may write `*Data` / `*ActionPayloadData` / `*ViewData`, another `*Dto` / `*RequestDto` / `*ViewDto`). This is the layer axis, orthogonal to the module-prefix rule above: `InvoiceData`, not `BillingInvoiceData`, in either case. See [`directories.md`](directories.md#publicdata) for the placement rule.
+The principle asks for one recognisable suffix per layer so the name alone tells you what it is. The *spelling* of those suffixes is a stack habit and lives in the framework examples (one stack may write `*Data` / `*ActionPayloadData` / `*ViewData`, another `*Dto` / `*RequestDto` / `*ViewDto`). This is the layer axis, orthogonal to the module-prefix rule above: `InvoiceData`, not `BillingInvoiceData`, in either case. See [`directories.md`](directories.md#publicdata) for the placement rule.
 
 > **Changed 11 November 2026.** Rule 5 (naming a family's member) was added and the old rule 5 became rule 6. Reason: a family's members are now always modules under the family module, and their directory and class names follow one pattern, so a new member is named without a decision.
 
@@ -103,5 +103,5 @@ The principle asks for one recognisable suffix per layer so the name alone tells
 - [`decision-tree.md`](decision-tree.md) — placement steps that include this check
 - [`directories.md`](directories.md) — what goes where
 - [`promotion-criteria.md`](promotion-criteria.md) — how speculative naming leads to speculative directories
-- [`bindings/`](bindings/) — which classes are a module's faces in each stack, and how suffixes are spelled
+- [`examples/`](examples/) — which classes are a module's faces in each stack, and how suffixes are spelled
 - [`explicit-names`](../explicit-names/README.md) — the names of the variables, properties and methods that use a class: a variable holding a class carries its full name

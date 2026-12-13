@@ -6,7 +6,7 @@ description: How a module declares which imports are allowed (depends_on) and fo
 
 # Module Dependency Boundaries
 
-Module boundaries (see the [main convention](README.md)) are only as real as something that checks them. This page is the declaration format and the semantics a checker enforces. Which tool does the checking is the [binding](bindings/)'s business; the rules below are what any checker must implement.
+Module boundaries (see the [main convention](README.md)) are only as real as something that checks them. This page is the declaration format and the semantics a checker enforces. Which tool does the checking is the [framework examples](examples/)'s business; the rules below are what any checker must implement.
 
 ## Why this exists
 

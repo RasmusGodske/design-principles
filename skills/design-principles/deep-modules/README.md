@@ -8,7 +8,7 @@ description: 'Depth is leverage — hide a lot of behaviour behind a small inter
 
 > **Depth is leverage at the interface — the amount of behaviour a caller can exercise per unit of interface they have to learn.**
 
-A **deep module** hides a lot of behaviour behind a small interface. A **shallow module's** interface is nearly as complex as its implementation — the caller gains little by going through it. This principle has two halves: the *lens* (how to judge depth) and the *convention* (a module layout that makes depth the default shape). The lens is language-independent; the convention names **roles**, and a [stack binding](#stack-bindings) says what each role is called in your stack.
+A **deep module** hides a lot of behaviour behind a small interface. A **shallow module's** interface is nearly as complex as its implementation — the caller gains little by going through it. This principle has two halves: the *lens* (how to judge depth) and the *convention* (a module layout that makes depth the default shape). The lens is language-independent; the convention names **roles**, and [framework examples](#stack-bindings) says what each role is called in your stack.
 
 ## The lens
 
@@ -51,7 +51,7 @@ This convention organizes the same code by **domain**. A module owns its own ser
 
 ### Where modules live
 
-Every module lives under one **modules root** (the binding names it — e.g. `modules/` or `src/modules/`), never loose beside it. A new domain is `{modules-root}/{Domain}/`.
+Every module lives under one **modules root** (the framework examples names it — e.g. `modules/` or `src/modules/`), never loose beside it. A new domain is `{modules-root}/{Domain}/`.
 
 This is a deliberate boundary. Whatever type-organized layout pre-dates the convention stays where it is; the modules root means a glance at the tree tells you which code is a clearly-bounded module and which is grandfathered legacy — the two never interleave at the top level.
 
@@ -65,7 +65,7 @@ This is a deliberate boundary. Whatever type-organized layout pre-dates the conv
 - **Domain** — a top-level module directly under the modules root. A domain is just a module that happens to be at the top level.
 - **Sub-module** — a module nested inside another module's `modules/` directory. Same template, recursively.
 - **Public surface** — the parts of a module that outside callers may import. Defined by an explicit act of publication, not by directory kind.
-- **Role** — a kind of thing a module contains (public surface, internal service, persistence, entry point, wiring, decomposition). This doc names roles; the binding names directories.
+- **Role** — a kind of thing a module contains (public surface, internal service, persistence, entry point, wiring, decomposition). This doc names roles; the framework examples names directories.
 
 ### Module shapes
 
@@ -93,7 +93,7 @@ Sections below cover the leaf shape (the default) in detail, with sub-modules an
 2. **Public surface is explicit.** Outside callers may only import a module's public surface — publication is an explicit act, never a side effect of directory kind. Where the language has a visibility mechanism, use it; where it doesn't, a directory plays that role. See [`public-surface.md`](public-surface.md).
 3. **Earned, not speculative.** Every optional structural element — internal services, sub-modules, families, contracts, wiring files — is added only when it earns its place. See [`promotion-criteria.md`](promotion-criteria.md).
 4. **Mutations go through public services.** Entry points (HTTP handlers, CLI commands, listeners, jobs) are thin and delegate. State changes never originate in an entry point. An entry point that serves an actor (a person, an API client, an audited job) delegates to the module's on-behalf services; see [acting on behalf](../acting-on-behalf/README.md).
-5. **Names describe what a thing is, not where it lives.** The module name belongs in the namespace / package path. A class carries the module's name only when it is the module's face toward an outsider — its primary public service, or the pieces the framework registers per module (the binding lists them). See [`naming-and-placement.md`](naming-and-placement.md).
+5. **Names describe what a thing is, not where it lives.** The module name belongs in the namespace / package path. A class carries the module's name only when it is the module's face toward an outsider — its primary public service, or the pieces the framework registers per module (the framework examples lists them). See [`naming-and-placement.md`](naming-and-placement.md).
 
 ### The default shape
 
@@ -107,7 +107,7 @@ modules/{Domain}/               ← required: README + one public service
         └── {Service}
 ```
 
-A typical module fills out more of the template (directory names are the neutral defaults — your binding may spell them differently):
+A typical module fills out more of the template (directory names are the neutral defaults — your stack's framework examples may spell them differently):
 
 ```
 modules/{Domain}/
@@ -130,7 +130,7 @@ Add directories as the module genuinely needs them. A small module might be a RE
 
 ### Decomposing a module
 
-Modules grow. A module is broken into smaller pieces in one place only: **every child module lives under `modules/`**, and a module's root holds nothing but its `README.md`, its wiring file and the reserved role directories (`public/`, `services/`, `models/`, `data/`, `enums/`, `entrypoints/`, `modules/`, `working-agreements/`, in the binding's spelling). A directory with a free name at a module's root is a mistake. A child is one of two things: a **sub-module**, a slice of the parent, or a **family module**, which holds the kinds of one thing. A module can have neither, either, or several of both.
+Modules grow. A module is broken into smaller pieces in one place only: **every child module lives under `modules/`**, and a module's root holds nothing but its `README.md`, its wiring file and the reserved role directories (`public/`, `services/`, `models/`, `data/`, `enums/`, `entrypoints/`, `modules/`, `working-agreements/`, in the framework examples's spelling). A directory with a free name at a module's root is a mistake. A child is one of two things: a **sub-module**, a slice of the parent, or a **family module**, which holds the kinds of one thing. A module can have neither, either, or several of both.
 
 #### Sub-modules — for internal complexity
 
@@ -238,13 +238,13 @@ This README is the spine. Load other files only when the task requires depth.
 | [`legacy-code.md`](legacy-code.md) | Working in a codebase that pre-dates the convention |
 | [`visualization.md`](visualization.md) | Drawing or explaining a structure (ASCII, Mermaid) |
 | [`examples/`](examples/README.md) | Looking for a matching pattern from a worked example |
-| [`bindings/`](bindings/) | Stack bindings — the real directory names, wiring mechanism, the module's framework-facing classes, and the enforcement tool for a specific stack; today: [`laravel`](bindings/laravel/README.md), [`nestjs`](bindings/nestjs/README.md) |
+| [`examples/`](examples/) | Framework examples — the real directory names, wiring mechanism, the module's framework-facing classes, and the enforcement tool for a specific stack; today: [`laravel`](examples/laravel/README.md), [`nestjs`](examples/nestjs/README.md) |
 
-## Stack bindings
+## Framework examples
 
-This doc names **roles** (public surface, internal service, persistence, entry point, wiring, decomposition) and uses neutral lowercase directory names as illustrations. A **binding** maps those roles onto one stack: the modules root, the real directory names, the namespace/package convention, the wiring mechanism (DI container, module registration, plain constructors), the native visibility mechanism if any, and the enforcement tool. Bindings live at `bindings/{stack}/README.md`, with their worked examples beside them.
+This doc names **roles** (public surface, internal service, persistence, entry point, wiring, decomposition) and uses neutral lowercase directory names as illustrations. A **framework example** maps those roles onto one stack: the modules root, the real directory names, the namespace/package convention, the wiring mechanism (DI container, module registration, plain constructors), the native visibility mechanism if any, and the enforcement tool. Bindings live at `bindings/{stack}/README.md`, with their worked examples beside them.
 
-If no binding exists for your stack, apply the roles directly using the language's native visibility mechanism, and write the binding down once the shape has settled.
+If no framework example exists for your stack, apply the roles directly using the language's native visibility mechanism, and write the framework examples down once the shape has settled.
 
 ## What this convention is not
 
@@ -256,4 +256,4 @@ If no binding exists for your stack, apply the roles directly using the language
 
 - **New project:** Apply from day one — every module under the modules root. Start each one flat and let it earn complexity.
 - **Existing project:** New modules go under the modules root. Don't retrofit existing code; grandfather it until there's a specific reason to migrate. The modules root is precisely what keeps the two worlds from interleaving — a half-converted codebase is fine *because* the boundary is visible. See [`legacy-code.md`](legacy-code.md).
-- **Enforcement is opt-in.** The convention works as a guideline without tooling. Architectural enforcement (a dependency-rule linter or architecture test — your binding names one) can be added later when the cost of drift outweighs the cost of setup; the convention is designed to map cleanly onto a layered-architecture tool when that time comes.
+- **Enforcement is opt-in.** The convention works as a guideline without tooling. Architectural enforcement (a dependency-rule linter or architecture test — your stack's framework examples names one) can be added later when the cost of drift outweighs the cost of setup; the convention is designed to map cleanly onto a layered-architecture tool when that time comes.

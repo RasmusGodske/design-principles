@@ -45,7 +45,7 @@ interface PricingEngine:
 
 ```text
 // contracts table — the framework's entire opinion about pricing
-engine_key  string   // 'pricing.flat.v1' — the binding
+engine_key  string   // 'pricing.flat.v1' — the framework examples
 terms       json     // authored input, shaped by (and only readable by) that engine
 ```
 

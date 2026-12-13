@@ -6,7 +6,7 @@ description: One way to give every may_ and can_ function the same answer shape 
 
 # Example: An Action Check Support Module
 
-*A suggestion, not a rule. [Authorization services](../authorization-services.md) only requires that a check returns allowed or a refusal with a reason; this is one way to build that, once, for every module. The same example in Laravel spelling is in [the binding](../bindings/laravel/README.md).*
+*A suggestion, not a rule. [Authorization services](../authorization-services.md) only requires that a check returns allowed or a refusal with a reason; this is one way to build that, once, for every module. The same example in Laravel spelling is in [the framework examples](../examples/laravel/README.md).*
 
 ## The module
 

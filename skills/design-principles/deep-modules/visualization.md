@@ -8,7 +8,7 @@ description: How to render a module's structure for people — ASCII trees, Merm
 
 How to render a module's structure for human consumption — ASCII trees for terminals and code blocks, Mermaid diagrams for chat and rich markdown, tables for quick reference.
 
-This file is for moments when you need to *show* a structure to a teammate (during planning, architecture review, or explanation), not just place files. Directory names are the neutral defaults — draw with your [binding](bindings/)'s real names.
+This file is for moments when you need to *show* a structure to a teammate (during planning, architecture review, or explanation), not just place files. Directory names are the neutral defaults — draw with your [framework examples](examples/)'s real names.
 
 ## ASCII trees — the canonical format
 

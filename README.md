@@ -2,7 +2,7 @@
 
 A set of design principles for writing maintainable, testable, decoupled code — packaged as a skill for coding agents (Claude Code and anything else that reads `SKILL.md`-style skill directories).
 
-The principles are **lenses**, not procedures: each one is a way of looking at a design or a diff. They are language- and framework-agnostic; stack-specific mechanics (directory names, wiring, enforcement tools) live in **bindings** beside the principle they bind.
+The principles are **lenses**, not procedures: each one is a way of looking at a design or a diff. They are language- and framework-agnostic; stack-specific mechanics (directory names, wiring, enforcement tools) live in **framework examples** (`examples/<stack>/`) beside the principle they show.
 
 | Principle | One-line |
 |---|---|
@@ -73,14 +73,14 @@ Update with `git -C ~/.local/share/design-principles pull`. Use one method or th
 
 ```
 skills/design-principles/
-  SKILL.md                         index — which lens, when; how bindings work
+  SKILL.md                         index — which lens, when; how framework examples work
   <principle>/README.md            the principle (stack-agnostic)
   <principle>/*.md                 deeper sub-docs, read on demand
   <principle>/examples/            worked examples in neutral pseudocode
-  <principle>/bindings/<stack>/    the real names / wiring / enforcement for one stack
+  <principle>/examples/<stack>/    the real names / wiring / enforcement for one stack
 ```
 
-Bindings today: `laravel` (for `deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree` and `explicit-events`), `nestjs` (for `deep-modules` and `testing`) and `vue` (for `explicit-events` and `component-packages`). To add a stack, copy the shape of an existing binding; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.
+Framework examples today: `laravel` (for `deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree` and `explicit-events`), `nestjs` (for `deep-modules` and `testing`) and `vue` (for `explicit-events` and `component-packages`). To add a stack, copy the shape of an existing `examples/<stack>/` folder; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.
 
 ## Credits
 

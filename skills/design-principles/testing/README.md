@@ -62,7 +62,7 @@ src/billing/refunder   →   tests/src/billing/refunder_test
 ```
 
 (Paths here are written without extensions and in one casing; the exact suffix, extension and casing
-follow your stack — see `bindings/`.)
+follow your stack — see `examples/`.)
 
 The payoff: **coverage becomes visible.** Put the two directories side by side and the gaps are
 missing files.
@@ -252,8 +252,8 @@ leaving the remainder running untouched.
 - [Deep Modules](../deep-modules/README.md) — for *what* to test under a module convention, see its [testing note](../deep-modules/testing.md)
 - [Deterministic Tests](../deterministic-tests/README.md) — a test's inputs (clock, randomness, network) controlled by default, so the answer of any slice you run can be trusted
 
-## Stack bindings
+## Framework examples
 
 The rules above name roles (source roots, kinds, tiers, the tagging mechanism), not files. How each
-role is spelled in a concrete stack lives in `bindings/<stack>/README.md`. Today: [`bindings/laravel/`](bindings/laravel/README.md), [`bindings/nestjs/`](bindings/nestjs/README.md).
+role is spelled in a concrete stack lives in `examples/<stack>/README.md`. Today: [`examples/laravel/`](examples/laravel/README.md), [`examples/nestjs/`](examples/nestjs/README.md).
 

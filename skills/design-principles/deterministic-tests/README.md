@@ -91,6 +91,6 @@ The second test fails when the logic breaks. The first may loop zero times and p
 - [`single-chokepoint-per-fact`](../single-chokepoint-per-fact/README.md): the same move, applied to tests. Put each control in one place every test passes through, instead of trusting every test to remember it.
 - [`testing`](../testing/README.md): that lens gives the suite its shape — where a test lives, what it costs — and makes the cheapest, safest tier the one a test gets by declaring nothing. This lens makes the same move for a test's inputs: the controlled clock, seeded data and blocked network are what a test gets by doing nothing. Shape says which tests to run; determinism is what lets you believe their answer, including an answer replayed from cache.
 
-## Stack bindings
+## Framework examples
 
-The rules above name roles (the clock, the random generator, the network, the base test case), not tools. How each is spelled in a concrete stack lives in `bindings/<stack>/README.md`. Today: [`bindings/laravel/`](bindings/laravel/README.md).
+The rules above name roles (the clock, the random generator, the network, the base test case), not tools. How each is spelled in a concrete stack lives in `examples/<stack>/README.md`. Today: [`examples/laravel/`](examples/laravel/README.md).

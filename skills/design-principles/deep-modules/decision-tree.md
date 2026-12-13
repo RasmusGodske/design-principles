@@ -8,7 +8,7 @@ description: Where does this class go — a sequence of questions to answer when
 
 "Where does this class go?" — answered as a sequence of questions. Use this when actively placing a new class and unsure where it belongs.
 
-For broader principles see the [README](README.md). For directory descriptions see [`directories.md`](directories.md). For how naming influences placement see [`naming-and-placement.md`](naming-and-placement.md). Directory names below are the neutral defaults — substitute your [binding](bindings/)'s names.
+For broader principles see the [README](README.md). For directory descriptions see [`directories.md`](directories.md). For how naming influences placement see [`naming-and-placement.md`](naming-and-placement.md). Directory names below are the neutral defaults — substitute your [framework examples](examples/)'s names.
 
 ## Quick lookup
 

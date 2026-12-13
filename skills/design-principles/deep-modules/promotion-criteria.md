@@ -102,7 +102,7 @@ A member lives where what it knows lives: under the family module when it knows 
 
 **Do not promote when:** the module is just services, models, and entry points using constructor injection.
 
-See the [Wiring section of `directories.md`](directories.md#wiring) for the full rule and anti-patterns, and your [binding](bindings/) for the stack's mechanism.
+See the [Wiring section of `directories.md`](directories.md#wiring) for the full rule and anti-patterns, and your [framework examples](examples/) for the stack's mechanism.
 
 ## Parent-level `public/services/` when sub-modules exist
 

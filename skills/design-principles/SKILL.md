@@ -1,6 +1,6 @@
 ---
 name: design-principles
-description: Design principles for maintainable, testable, decoupled code — deep modules, pure core / persistent shell, detachable domain, config vs record, single chokepoint per fact, acting on behalf, every action through a service, data view, URL paths as a tree, explicit names, explicit events, concept families, safe deletion, retire don't erase, data minimization, framework vs implementation, testing shape, deterministic tests, component packages, working agreements, documentation placement and discoverability. Load BEFORE planning a feature, adding a module/service/class, deciding who may see or do something, writing a migration that drops or changes data, reviewing a diff, or deciding where code, tests, or docs go. Any language or framework; stack-specific bindings live inside.
+description: Design principles for maintainable, testable, decoupled code — deep modules, pure core / persistent shell, detachable domain, config vs record, single chokepoint per fact, acting on behalf, every action through a service, data view, URL paths as a tree, explicit names, explicit events, concept families, safe deletion, retire don't erase, data minimization, framework vs implementation, testing shape, deterministic tests, component packages, working agreements, documentation placement and discoverability. Load BEFORE planning a feature, adding a module/service/class, deciding who may see or do something, writing a migration that drops or changes data, reviewing a diff, or deciding where code, tests, or docs go. Any language or framework; framework examples live inside.
 ---
 
 # Design Principles
@@ -95,21 +95,22 @@ They compose rather than compete — each makes a different claim:
 
 The code lenses share one tool — the data class as the medium across boundaries — which is why they look overlapping. The division: deep-modules shapes the surface, pure-core keeps a computation clean inside, detachable-domain decides what may cross the surface and who owns the model behind it, and config-and-record decides what identity the things crossing it carry.
 
-## Stacks and bindings
+## Stacks and framework examples
 
-The principle docs use an illustrative, language-neutral vocabulary for a module's parts — `modules/{domain}/` with `public/` (the surface), `services/`, `models/`, `data/`, `enums/`, `entrypoints/{http,cli,jobs,listeners}/`, `modules/` (every child module: sub-modules, and family modules whose members are modules under them), and a wiring file. A module's root holds only these reserved directories. Real directory names, the wiring mechanism, and the enforcement tool differ per stack. That mapping is a **binding**, and it lives beside the principle it binds, one directory per stack:
+The principle docs use an illustrative, language-neutral vocabulary for a module's parts — `modules/{domain}/` with `public/` (the surface), `services/`, `models/`, `data/`, `enums/`, `entrypoints/{http,cli,jobs,listeners}/`, `modules/` (every child module: sub-modules, and family modules whose members are modules under them), and a wiring file. A module's root holds only these reserved directories. Real directory names, the wiring mechanism, and the tools differ per stack. That mapping is a **framework example**, and it lives beside the principle it shows, one directory per stack, the way documentation shows the same thing in several frameworks:
 
 ```
-<principle>/bindings/<stack>/README.md      e.g. deep-modules/bindings/laravel/README.md
+<principle>/examples/<stack>/README.md      e.g. deep-modules/examples/laravel/README.md
+<principle>/enforcement/<rule-key>/<stack>.md   how to check one rule in that stack
 ```
 
-Bindings exist today for: **laravel** (`deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree`, `explicit-events`), **nestjs** (`deep-modules`, `testing`) and **vue** (`explicit-events`, `component-packages`).
+Framework examples exist today for: **laravel** (`deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree`, `explicit-events`), **nestjs** (`deep-modules`, `testing`) and **vue** (`explicit-events`, `component-packages`).
 
 How to use them:
 
 1. Detect the stack from the repo (`composer.json` → laravel/php, `pyproject.toml` → python, `package.json` → node/typescript, `go.mod` → go, `Cargo.toml` → rust, …).
-2. When you read a principle, check whether `<principle>/bindings/<stack>/` exists. If it does, read it alongside the principle — it tells you the real names and the enforcement mechanism.
-3. If it does not, apply the principle directly: use the language's native visibility mechanism for the public surface (package-private, `internal/`, `pub`, index re-exports, `__all__`), the stack's idiomatic wiring, and the test runner's tagging for cost tiers. At the end of the task, propose a new binding file for that stack in the same shape as the laravel one — but only from what you actually verified in that codebase; do not invent conventions.
+2. When you read a principle, check whether `<principle>/examples/<stack>/` exists. If it does, read it alongside the principle — it tells you the real names.
+3. If it does not, apply the principle directly: use the language's native visibility mechanism for the public surface (package-private, `internal/`, `pub`, index re-exports, `__all__`), the stack's idiomatic wiring, and the test runner's tagging for cost tiers. At the end of the task, propose a new example directory for that stack in the same shape as the laravel one — but only from what you actually verified in that codebase; do not invent conventions.
 
 ## Changes
 
@@ -117,6 +118,6 @@ How to use them:
 
 ## Rules for editing these docs
 
-- Principles are stack- and project-agnostic. Nothing outside `bindings/` may name a language, framework, tool, company, or product. The repo's `check.sh` enforces this.
-- Every stack-specific mechanic goes into a binding, never inline.
+- Principles are stack- and project-agnostic. Nothing outside `examples/<stack>/` and `enforcement/` may name a language, framework, tool, company, or product. The repo's `check.sh` enforces this.
+- Every stack-specific mechanic goes into the stack's `examples/<stack>/` or `enforcement/` folder, never inline.
 - A new principle earns a place here when it is a **reusable lens** — a way of evaluating many designs, not a rule about one feature or framework. Keep examples generic, add a directory, and add a row to both tables above.

@@ -8,7 +8,7 @@ description: For each module role/directory — its purpose, contents, who may i
 
 Per-role reference. Each entry covers: purpose, contents, who may import from it, and when to add it to a module.
 
-Directory names are the convention's neutral defaults; a stack [binding](bindings/) gives the real names (e.g. an `entrypoints/` role split into `http/`, `cli/`, `jobs/`, `listeners/`). The roles and import rules are what transfer.
+Directory names are the convention's neutral defaults; a stack [framework examples](examples/) gives the real names (e.g. an `entrypoints/` role split into `http/`, `cli/`, `jobs/`, `listeners/`). The roles and import rules are what transfer.
 
 For the rules about when *optional* directories earn their place, see [`promotion-criteria.md`](promotion-criteria.md).
 
@@ -45,7 +45,7 @@ Only things on the public surface are importable from outside the module. Placin
   | `data/payloads/` | **Action payloads** — the input an action accepts, owned by the action (the service method that performs it), not by the entry point that happens to receive it. A form, an API call and an assistant tool performing the same action send the same payload, and the entry point passes it on unchanged (see [`acting-on-behalf`](../acting-on-behalf/README.md)). Published when the action is. | `*ActionPayloadData` |
   | `data/views/` | **Views** — what a [data view](../data-view/README.md) returns: one presentation-agnostic shape per view (the list, the overview, a section), named for what the view is, not where it is shown. Published when the data view is. | `*ViewData` |
 
-  The placement rule, in one line: *an action's input → `data/payloads/`; a data view's output → `data/views/`; a pure domain value → the root — each under `public/data/` if published, `data/` if internal.* Entry points own no data classes: they pass payloads to actions and present views. A suffix signals the layer without reading the path; the suffixes above are the neutral illustration and your binding spells them (`*Data` / `*ActionPayloadData` / `*ViewData` in one stack, `*Dto` / `*RequestDto` / `*ViewDto` in another). Don't over-structure a module with three data classes — promote to the sub-buckets when the flat directory starts mixing the kinds.
+  The placement rule, in one line: *an action's input → `data/payloads/`; a data view's output → `data/views/`; a pure domain value → the root — each under `public/data/` if published, `data/` if internal.* Entry points own no data classes: they pass payloads to actions and present views. A suffix signals the layer without reading the path; the suffixes above are the neutral illustration and your stack's framework examples spells them (`*Data` / `*ActionPayloadData` / `*ViewData` in one stack, `*Dto` / `*RequestDto` / `*ViewDto` in another). Don't over-structure a module with three data classes — promote to the sub-buckets when the flat directory starts mixing the kinds.
 
 ### `public/enums/`
 
@@ -145,7 +145,7 @@ Outside callers may not import directly. Routing here goes through the module's 
   - **One mega-registration.** Stuffing every module's bindings into the application's root wiring couples bootstrap to module internals. If a module needs bindings, give it its own file.
   - **Wiring as a router.** Routes belong in the route tables.
   - **Cross-module bindings.** A module's wiring binds only its own classes. If module A's wiring binds module B's classes, that is a leak — refactor.
-- **Stack specifics** (what the file is called, how it is registered): see your [binding](bindings/).
+- **Stack specifics** (what the file is called, how it is registered): see your [framework examples](examples/).
 
 ## Forbidden anywhere in the source tree
 
@@ -175,4 +175,4 @@ The single rule:
 - [`public-surface.md`](public-surface.md) — deeper rationale for the public boundary and how to enforce it
 - [`promotion-criteria.md`](promotion-criteria.md) — when optional directories earn their place
 - [`decision-tree.md`](decision-tree.md) — "where does this class go?" flowchart
-- [`bindings/`](bindings/) — real names and mechanisms per stack
+- [`examples/`](examples/) — real names and mechanisms per stack
