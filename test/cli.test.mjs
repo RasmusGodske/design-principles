@@ -146,6 +146,13 @@ test('coverage init in an empty repository creates sources.json and every file',
   assert.equal(run(['coverage'], { root, cwd: repo }).code, 0);
 });
 
+test('coverage: an unknown argument fails; init beats --review', () => {
+  const { root } = released();
+  const repo = tmp();
+  assert.equal(run(['coverage', 'foo'], { root, cwd: repo }).code, 2);
+  assert.match(run(['coverage', 'init', '--review'], { root, cwd: repo }).out, /file\(s\) written/);
+});
+
 test('coverage --help prints help and does not check anything', () => {
   const { root } = released();
   const r = run(['coverage', '--help'], { root, cwd: tmp() });

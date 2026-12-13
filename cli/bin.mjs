@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // design-principles: read the principles in the installed version, and check how a repository follows them.
-// It never writes code or changes files.
+// It never writes code or changes a file that exists; `coverage init` only adds missing coverage files.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -158,11 +158,15 @@ function coverage() {
   }
   const dir = flag('--dir') || COVERAGE_DIR;
   const strict = flag('--strict');
-  if (flag('--review')) return reviewList(dir);
   if (args[0] === 'init') {
     const { created, kept } = initCoverage(packageRoot, process.cwd(), { dir });
     out(`${created.length} file(s) written, ${kept} already there and left alone. Each new rule file is not-yet with a placeholder reason: replace it.`);
     return 0;
+  }
+  if (flag('--review')) return reviewList(dir);
+  if (args.length) {
+    console.error(`Unknown coverage argument "${args[0]}". Try: design-principles coverage --help`);
+    return 2;
   }
   const { errors, warnings, outdated, summary } = checkCoverage(packageRoot, process.cwd(), { dir });
   for (const e of errors) console.error(`  - ${e}`);
