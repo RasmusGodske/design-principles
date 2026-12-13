@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.counts-and-search-see-only-visible: what it checks'
-description: 'Counts, sorting, filtering and search see only what the actor sees.'
+description: 'Counts, sorting, filtering and search see only what the actor may see.'
 ---
 
 # acting-on-behalf.counts-and-search-see-only-visible

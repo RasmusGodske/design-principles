@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.data-views-reach-entities-through-on-behalf: what it checks'
-description: 'A data view reaches every entity, its own included, only through that entity''s on-behalf services.'
+description: 'A data view reaches every entity, its own included, only through on-behalf services.'
 ---
 
 # data-view.data-views-reach-entities-through-on-behalf

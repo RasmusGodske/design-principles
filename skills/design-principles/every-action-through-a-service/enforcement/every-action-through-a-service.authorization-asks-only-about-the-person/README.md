@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.authorization-asks-only-about-the-person: what it checks'
-description: 'An authorization service answers only about the person acting, and asks other modules'' query services for facts it needs.'
+description: 'An authorization service answers only about the person acting.'
 ---
 
 # every-action-through-a-service.authorization-asks-only-about-the-person

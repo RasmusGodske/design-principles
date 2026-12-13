@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.actions-have-three-states: what it checks'
-description: 'Each action in an action list is absent when not permitted, available when allowed, or blocked with a stable reason code and a sentence.'
+description: 'Each action in an action list is absent, available, or blocked with a reason code and a sentence.'
 ---
 
 # acting-on-behalf.actions-have-three-states

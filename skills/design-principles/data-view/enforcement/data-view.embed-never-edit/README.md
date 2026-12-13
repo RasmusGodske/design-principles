@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.embed-never-edit: what it checks'
-description: 'An on-behalf service''s answer goes into the view shape as it arrived, and the data view never removes or changes anything inside it.'
+description: 'An on-behalf service''s answer goes into the view shape as it arrived, with nothing removed or changed.'
 ---
 
 # data-view.embed-never-edit

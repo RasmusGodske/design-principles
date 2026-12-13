@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'url-paths-are-a-tree.shallow-nesting: what it checks'
-description: 'A path nests a child under its parent only to list or create children, and a path with two parameters is marked as using a scoped id.'
+description: 'A child is nested under its parent only to list or create children; any other nested path marks its extra id as scoped.'
 ---
 
 # url-paths-are-a-tree.shallow-nesting

@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.business-rules-in-the-action-service: what it checks'
-description: 'A rule about the thing itself, which holds whoever acts, is a can-function in the action''s own service that the action always runs first.'
+description: 'A rule that holds whoever acts is a can-function in the action''s own service, run first by the action.'
 ---
 
 # every-action-through-a-service.business-rules-in-the-action-service

@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.names-say-what-service-provides: what it checks'
-description: 'A service''s name says what it provides and never ends in a catch-all word such as Service alone, Manager, Helper or Util.'
+description: 'A service''s name says what it provides, never a catch-all such as Manager, Helper or Util.'
 ---
 
 # every-action-through-a-service.names-say-what-service-provides

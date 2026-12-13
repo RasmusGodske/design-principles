@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.reading-and-writing-never-merged: what it checks'
-description: 'A service never both reads and writes, and never performs two different writing actions.'
+description: 'A service performs one kind of action: it reads or it creates or it updates or it deletes.'
 ---
 
 # every-action-through-a-service.reading-and-writing-never-merged

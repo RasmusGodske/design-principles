@@ -32,7 +32,7 @@ const HELP = `design-principles ${pkg.version}
   whatsnew [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at
                                          (--latest: against the newest published version, fetched with npm)
   coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules; lists what is out of date
-  coverage --review                      the rules marked `review`, with their lens: what a review agent focuses on
+  coverage --review                      the rules marked "review", with their lens: what a review agent focuses on
   refs                                   where this repository refers to each rule key; fails on a key that no longer exists
   check                                  the structural checks of the principles themselves (for contributors)
 

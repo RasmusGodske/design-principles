@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.other-entities-asked-with-filters: what it checks'
-description: 'A slice of another entity is asked of that entity''s owner as a filter, and a filter that does not exist is added to the owner''s on-behalf service.'
+description: 'A slice of another entity is asked of that entity''s owner as a filter on its on-behalf service.'
 ---
 
 # data-view.other-entities-asked-with-filters

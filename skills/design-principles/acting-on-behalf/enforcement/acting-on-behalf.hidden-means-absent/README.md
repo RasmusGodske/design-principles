@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.hidden-means-absent: what it checks'
-description: 'A part the actor may not see is left out of the shape entirely and is never sent as an empty value.'
+description: 'A part the actor may not see is left out of the shape, never sent as an empty value.'
 ---
 
 # acting-on-behalf.hidden-means-absent

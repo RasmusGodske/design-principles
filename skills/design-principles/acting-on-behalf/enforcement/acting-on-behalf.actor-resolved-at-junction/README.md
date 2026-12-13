@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.actor-resolved-at-junction: what it checks'
-description: 'The actor is resolved once, at the junction where a way in starts, and nothing below the junction reads the session, a header or a token to find who is asking.'
+description: 'The actor is resolved once, at the junction where a way in starts, and nothing below it reads the session, a header or a token.'
 ---
 
 # acting-on-behalf.actor-resolved-at-junction

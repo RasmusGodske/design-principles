@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.one-action-one-place: what it checks'
-description: 'Purpose-specific services each add their own steps and all end in the one service that performs the action.'
+description: 'Every purpose-specific service ends in the one service that performs the action.'
 ---
 
 # every-action-through-a-service.one-action-one-place

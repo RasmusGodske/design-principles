@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'url-paths-are-a-tree.no-mixed-levels: what it checks'
-description: 'No level of a path mixes fixed words and parameters, except the word `create` beside an id.'
+description: 'No level of a path mixes fixed words and parameters, except `create`.'
 ---
 
 # url-paths-are-a-tree.no-mixed-levels

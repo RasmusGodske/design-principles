@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.no-actor-inspection: what it checks'
-description: 'A data view passes the actor to on-behalf services and never reads the actor''s role or relationships itself.'
+description: 'A data view only passes the actor on and never reads the actor''s role or relationships.'
 ---
 
 # data-view.no-actor-inspection

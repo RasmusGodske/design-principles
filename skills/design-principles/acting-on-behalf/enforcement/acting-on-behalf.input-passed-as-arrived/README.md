@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.input-passed-as-arrived: what it checks'
-description: 'A request handler passes the actor''s input to the on-behalf service as the action''s typed payload, without building, reshaping or trimming it.'
+description: 'A request handler passes the actor''s input to the on-behalf service as the typed payload, unchanged.'
 ---
 
 # acting-on-behalf.input-passed-as-arrived

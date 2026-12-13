@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.refusal-reasons-in-one-enum-per-module: what it checks'
-description: 'Each module keeps its refusal reasons in one enum in its data folder, each with a stable key and a human message.'
+description: 'Each module keeps its refusal reasons in one enum, each with a stable key and a human message.'
 ---
 
 # every-action-through-a-service.refusal-reasons-in-one-enum-per-module

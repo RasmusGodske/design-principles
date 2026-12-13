@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'single-chokepoint-per-fact.channel-work-stays-in-channel: what it checks'
-description: 'Only genuinely channel-specific work, such as unpacking a delivery format, stays in a channel; the shared function starts where the data means something.'
+description: 'Only genuinely channel-specific work, such as unpacking a delivery format, stays in a channel.'
 ---
 
 # single-chokepoint-per-fact.channel-work-stays-in-channel

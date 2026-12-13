@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.record-rules-stay-below: what it checks'
-description: 'A rule that would stop every actor equally, even one permitted everything, lives in the base service and not in the on-behalf service.'
+description: 'A rule that would stop every actor equally, even one permitted everything, lives in the base service.'
 ---
 
 # acting-on-behalf.record-rules-stay-below

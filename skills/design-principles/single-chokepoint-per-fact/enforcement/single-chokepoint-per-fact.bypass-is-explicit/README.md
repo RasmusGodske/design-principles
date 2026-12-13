@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'single-chokepoint-per-fact.bypass-is-explicit: what it checks'
-description: 'Where guarded records have an escape hatch for seeding or a service''s own internals, using it is a visible, named decision.'
+description: 'Using the escape hatch of a guarded record is a visible, named decision.'
 ---
 
 # single-chokepoint-per-fact.bypass-is-explicit

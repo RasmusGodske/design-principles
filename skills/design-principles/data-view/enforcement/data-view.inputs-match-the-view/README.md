@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.inputs-match-the-view: what it checks'
-description: 'A data view takes the actor, a subject when the view is about one record, and a payload when it has a query.'
+description: 'A data view takes the actor and what its view is about: a subject for one record, a payload for a query.'
 ---
 
 # data-view.inputs-match-the-view

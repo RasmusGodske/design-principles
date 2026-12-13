@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.on-behalf-never-writes: what it checks'
-description: 'An on-behalf service never queries, writes or sends anything itself; it checks, passes the actor''s limits down and calls the service it guards.'
+description: 'An on-behalf service only checks and delegates: it never queries, writes or sends anything itself.'
 ---
 
 # acting-on-behalf.on-behalf-never-writes

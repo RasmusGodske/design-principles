@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.refusal-look-is-presentation: what it checks'
-description: 'Whether to refuse is decided by the on-behalf service, and only how the refusal looks is decided by the presentation.'
+description: 'The presentation decides only how a refusal looks, never whether to refuse.'
 ---
 
 # data-view.refusal-look-is-presentation

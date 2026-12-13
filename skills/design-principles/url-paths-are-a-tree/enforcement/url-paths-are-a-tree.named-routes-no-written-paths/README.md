@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'url-paths-are-a-tree.named-routes-no-written-paths: what it checks'
-description: 'Every route has a name, and the interface builds paths with generated helpers and never writes them out.'
+description: 'Every route has a name, and the interface never writes a path out.'
 ---
 
 # url-paths-are-a-tree.named-routes-no-written-paths

@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.decide-now-fetch-later: what it checks'
-description: 'When a section must be shown before its data loads, the cheap "may this actor see it" answer is fetched immediately and only the contents are deferred.'
+description: 'A section shown before its data loads has its cheap "may this actor see it" answer fetched immediately.'
 ---
 
 # data-view.decide-now-fetch-later

@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.actor-has-principal-and-performer: what it checks'
-description: 'The actor is one value holding the principal whose permissions apply and the performer, which defaults to the principal.'
+description: 'The actor is one value holding the principal whose permissions apply, plus the performer.'
 ---
 
 # acting-on-behalf.actor-has-principal-and-performer

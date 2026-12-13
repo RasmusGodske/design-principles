@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.entry-points-call-services: what it checks'
-description: 'Handlers, commands, tool endpoints, jobs and listeners call a service and never create, change, remove or read stored things themselves.'
+description: 'Handlers, commands, tool endpoints, jobs and listeners call a service and never act on stored things themselves.'
 ---
 
 # every-action-through-a-service.entry-points-call-services

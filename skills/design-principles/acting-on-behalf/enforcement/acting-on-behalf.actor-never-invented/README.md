@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.actor-never-invented: what it checks'
-description: 'A job or task that nobody triggered has no actor and does not borrow an invented system user.'
+description: 'A job that nobody triggered has no actor and never borrows an invented system user.'
 ---
 
 # acting-on-behalf.actor-never-invented

@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.refusals-match-the-page: what it checks'
-description: 'A request sent directly, skipping the page, gets exactly the refusal the page would have given.'
+description: 'A request sent directly gets exactly the refusal the page would have given.'
 ---
 
 # acting-on-behalf.refusals-match-the-page

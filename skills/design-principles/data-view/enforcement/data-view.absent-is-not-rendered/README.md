@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.absent-is-not-rendered: what it checks'
-description: 'A part or section that did not come back is not rendered, and no second list decides which sections exist.'
+description: 'A part or section that did not come back is not rendered, and no second list decides which exist.'
 ---
 
 # data-view.absent-is-not-rendered

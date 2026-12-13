@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.existing-helpers-only-narrow: what it checks'
-description: 'An on-behalf service that uses an existing permission helper owns the rule and applies the helper only in addition to it.'
+description: 'An on-behalf service owns its rule and uses an existing permission helper only as an added narrowing.'
 ---
 
 # acting-on-behalf.existing-helpers-only-narrow

@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.handler-is-one-line: what it checks'
-description: 'A presentation calls exactly one data view and presents the result, with no condition and no other call.'
+description: 'A presentation calls exactly one data view and presents its result, with no condition.'
 ---
 
 # data-view.handler-is-one-line

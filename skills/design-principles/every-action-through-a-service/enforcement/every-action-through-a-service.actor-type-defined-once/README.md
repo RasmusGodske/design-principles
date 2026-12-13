@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.actor-type-defined-once: what it checks'
-description: 'The codebase defines once what an actor is, and every on-behalf service receives that type.'
+description: 'Every on-behalf service receives the one type the codebase defines for an actor.'
 ---
 
 # every-action-through-a-service.actor-type-defined-once

@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.principal-kinds-stated: what it checks'
-description: 'Each on-behalf service states which kinds of principal it supports and refuses the others loudly.'
+description: 'Each on-behalf service states which kinds of principal it supports.'
 ---
 
 # acting-on-behalf.principal-kinds-stated

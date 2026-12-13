@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'single-chokepoint-per-fact.one-chokepoint-per-fact-not-one-service: what it checks'
-description: 'Each piece of data has its own small chokepoint, and a module is never funneled through one giant service.'
+description: 'A module is never funneled through one giant service; each piece of data has its own small chokepoint.'
 ---
 
 # single-chokepoint-per-fact.one-chokepoint-per-fact-not-one-service

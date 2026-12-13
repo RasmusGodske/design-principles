@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'acting-on-behalf.withholdable-parts-explicit: what it checks'
-description: 'Each part an on-behalf service may withhold is an explicit argument to the base service, named for what it adds, with no default value.'
+description: 'Each part an on-behalf service may withhold is an explicit base-service argument with no default value.'
 ---
 
 # acting-on-behalf.withholdable-parts-explicit

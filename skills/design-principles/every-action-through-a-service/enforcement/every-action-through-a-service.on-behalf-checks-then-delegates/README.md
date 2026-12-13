@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'every-action-through-a-service.on-behalf-checks-then-delegates: what it checks'
-description: 'An on-behalf service asks the authorization service and the action''s own check, returns the first refusal, passes the limits down, and calls the guarded service; it never queries, writes or sends itself.'
+description: 'An on-behalf service only checks and delegates: it never queries, writes or sends anything itself.'
 ---
 
 # every-action-through-a-service.on-behalf-checks-then-delegates

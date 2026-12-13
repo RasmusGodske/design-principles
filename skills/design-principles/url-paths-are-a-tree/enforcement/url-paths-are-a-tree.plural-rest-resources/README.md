@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'url-paths-are-a-tree.plural-rest-resources: what it checks'
-description: 'Resource paths are plural and follow the list, create, show and edit shape.'
+description: 'Resource paths are plural and follow the REST shape.'
 ---
 
 # url-paths-are-a-tree.plural-rest-resources

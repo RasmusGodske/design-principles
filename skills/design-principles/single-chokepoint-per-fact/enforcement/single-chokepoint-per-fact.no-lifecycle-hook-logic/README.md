@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'single-chokepoint-per-fact.no-lifecycle-hook-logic: what it checks'
-description: 'Rules about changing data live in the service and not in model lifecycle hooks.'
+description: 'Rules about changing data live in the service, never in model lifecycle hooks.'
 ---
 
 # single-chokepoint-per-fact.no-lifecycle-hook-logic

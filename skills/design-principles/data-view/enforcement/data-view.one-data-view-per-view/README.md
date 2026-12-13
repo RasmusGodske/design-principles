@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.one-data-view-per-view: what it checks'
-description: 'Each view has exactly one data view that returns exactly one view shape, named as a pair.'
+description: 'Each view has exactly one data view, returning one view shape, named as a pair.'
 ---
 
 # data-view.one-data-view-per-view

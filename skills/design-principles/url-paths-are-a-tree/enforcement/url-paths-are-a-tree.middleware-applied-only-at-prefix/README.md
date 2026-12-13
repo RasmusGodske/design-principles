@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'url-paths-are-a-tree.middleware-applied-only-at-prefix: what it checks'
-description: 'Middleware and prefixes are set only in the one routes file that nests the groups, never on a single route and never inside a module.'
+description: 'Middleware and prefixes are set only in the one routes file that nests the groups.'
 ---
 
 # url-paths-are-a-tree.middleware-applied-only-at-prefix

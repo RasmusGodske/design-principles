@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'single-chokepoint-per-fact.no-direct-writes-at-call-sites: what it checks'
-description: 'Only the owning service calls create, save or delete on a stored record; call sites go through the service.'
+description: 'Only the owning service calls create, save or delete on a stored record.'
 ---
 
 # single-chokepoint-per-fact.no-direct-writes-at-call-sites
