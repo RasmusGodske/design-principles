@@ -1,0 +1,27 @@
+{
+  "version": "1.5.0",
+  "principles": {
+    "acting-on-behalf": "1.0.0",
+    "component-packages": "1.0.0",
+    "concept-families": "1.0.0",
+    "config-and-record": "1.0.0",
+    "data-minimization": "1.0.0",
+    "data-view": "1.0.0",
+    "deep-modules": "1.0.0",
+    "detachable-domain": "1.0.0",
+    "deterministic-tests": "1.0.0",
+    "discoverable-knowledge": "1.0.0",
+    "documentation-placement": "1.0.0",
+    "every-action-through-a-service": "1.0.0",
+    "explicit-events": "1.0.0",
+    "explicit-names": "1.0.0",
+    "framework-and-implementation": "1.0.0",
+    "pure-core-persistent-shell": "1.0.0",
+    "retire-dont-erase": "1.0.0",
+    "safe-deletion": "1.0.0",
+    "single-chokepoint-per-fact": "1.0.0",
+    "testing": "1.0.0",
+    "url-paths-are-a-tree": "1.0.0",
+    "working-agreements": "1.0.0"
+  }
+}
