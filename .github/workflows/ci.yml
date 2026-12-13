@@ -30,5 +30,8 @@ jobs:
       - name: The versions are the ones the keys require (the release is part of the pull request)
         if: github.event_name == 'pull_request'
         run: node scripts/verify-release.mjs --base "origin/${{ github.base_ref }}"
+      - name: This repository's own coverage of the principles is complete and honest (docs/coverage-format.md)
+        run: node cli/bin.mjs coverage --strict
+
       - name: Tests
         run: npm test
