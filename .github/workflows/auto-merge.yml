@@ -12,16 +12,22 @@ permissions:
 
 jobs:
   enable:
-    # Opt-in: without a ruleset that requires the checks, auto-merge would merge at once. apply-settings.sh sets AUTO_MERGE.
-    if: >-
-      vars.AUTO_MERGE == 'on' &&
-      !github.event.pull_request.draft &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      (github.event.pull_request.user.id == 8774823 || github.event.pull_request.user.id == 368645745)
+    # Without a ruleset that requires the checks, auto-merge would merge at once: the job asks GitHub whether the
+    # base branch has such a rule (scripts/apply-settings.sh applies it) and does nothing when it has not. It always runs and says why it did nothing, so a silent skip cannot hide a missing setting.
     runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.event.pull_request.base.ref }}
+      DRAFT: ${{ github.event.pull_request.draft }}
+      SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+      AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
     steps:
       - name: Enable auto-merge (squash); it merges when the required checks pass
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-        run: gh pr merge "$PR" --auto --squash --repo "${{ github.repository }}" || echo "::notice::Auto-merge is not enabled for this repository yet (run scripts/apply-settings.sh as the owner)."
+        run: |
+          required=$(gh api "repos/${{ github.repository }}/rules/branches/$BASE" --jq '[.[] | select(.type == "required_status_checks")] | length')
+          if [ "$required" != "1" ]; then echo "::notice::No ruleset requires status checks on $BASE, so auto-merge would merge at once: nothing done (run scripts/apply-settings.sh as the owner)."; exit 0; fi
+          if [ "$DRAFT" = "true" ]; then echo "::notice::A draft: nothing to merge yet."; exit 0; fi
+          if [ "$SAME_REPO" != "true" ]; then echo "::notice::The branch is not in this repository: it waits for the owner."; exit 0; fi
+          case "$AUTHOR_ID" in 8774823|368645745) ;; *) echo "::notice::Author $AUTHOR_ID is not trusted: it waits for the owner."; exit 0;; esac
+          gh pr merge "$PR" --auto --squash --repo "${{ github.repository }}"

@@ -1,6 +1,6 @@
 {
   "name": "@rasmusgodske/design-principles",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Design principles for maintainable, testable, decoupled code: stack-agnostic lenses with framework examples, enforcement guides and a small CLI.",
   "license": "MIT",
   "author": "RasmusGodske",
@@ -33,7 +33,8 @@
   "scripts": {
     "check": "./check.sh && node scripts/check-structure.mjs",
     "test": "node --test test/*.test.mjs",
-    "release:plan": "node scripts/release.mjs plan"
+    "release:plan": "node scripts/release.mjs plan",
+    "release:apply": "node scripts/release.mjs apply"
   },
   "engines": {
     "node": ">=20"

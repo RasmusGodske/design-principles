@@ -2,6 +2,6 @@
 
 The principles in `skills/design-principles/` are the one source for many projects. Before you touch anything there, read `skills/writing-design-principles/SKILL.md`: the structure of a principle, rule keys, the change file, and the final pass that keeps every project's words out of the text.
 
-- A change to a principle carries `changes/next/change.md`. Never pick a version, never edit a snapshot, a released `changes/<version>/` or a version field: CI does.
+- A change to a principle carries `changes/next/change.md`, then you run `npm run release:apply` and commit what it writes (version folder, snapshot, the package and plugin versions): the release is part of the pull request. Never pick a version, never edit a snapshot, a released `changes/<version>/` or a version field by hand; `structure` refuses versions that are not the ones the keys require.
 - Run `npm run check` before you push.
 - Changes reach `main` by pull request when the rules say so; keep commits small and each with a clear message.

@@ -54,7 +54,7 @@ test('apply writes the version folder, the snapshot, the manifest and both versi
   assert.ok(fs.existsSync(path.join(dir, 'changes/1.0.0/snapshot/rules.md')));
   assert.ok(!fs.existsSync(path.join(dir, 'changes/1.0.0/snapshot/changes')));
   assert.ok(!fs.existsSync(path.join(dir, 'changes/next')));
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'principles.json'), 'utf8')), { version: '1.1.0', principles: { alpha: '1.0.0' } });
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'principles.json'), 'utf8')), { version: '1.1.0', principles: { alpha: '1.0.0' }, changed: [{ name: 'alpha', from: null, to: '1.0.0', description: 'Initial keyed version.' }] });
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '1.1.0');
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin/plugin.json'), 'utf8')).version, '1.1.0');
   assert.deepEqual(checkStructure(root), []);

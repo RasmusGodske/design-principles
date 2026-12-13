@@ -80,7 +80,7 @@ Each principle has its own version; the package has one release version for the 
 
 ### Changing a principle
 
-Read [the writing guide](skills/writing-design-principles/SKILL.md) first (it is also a skill of the plugin). A change is a pull request: it carries `changes/next/change.md`, `npm run check` and `npm test` pass, and the review ([REVIEW.md](REVIEW.md)) is read. When it merges, CI writes the version folder and snapshot, bumps the package and the plugin, tags, publishes to npm and releases. Nobody picks a number.
+Read [the writing guide](skills/writing-design-principles/SKILL.md) first (it is also a skill of the plugin). A change is a pull request: it carries `changes/next/change.md`, `npm run check` and `npm test` pass, and the review ([REVIEW.md](REVIEW.md)) is read. You then run `npm run release:apply` and commit what it writes (version folder, snapshot, the package and plugin versions), so the release is part of the pull request and `structure` checks it. When it merges, `release.yml` tags, publishes to npm and releases the version on `main`. Nobody picks a number.
 
 ## Install
 

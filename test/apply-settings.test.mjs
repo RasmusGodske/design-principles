@@ -22,16 +22,15 @@ test('the dry run lists the steps and calls nothing', () => {
   const s = stub();
   const r = spawnSync('sh', [script], { env: s.env, encoding: 'utf8' });
   assert.equal(r.status, 0);
-  assert.match(r.stdout, /AUTO_MERGE/);
   assert.match(r.stdout, /CLAUDE_CODE_OAUTH_TOKEN/);
   assert.equal(calls(s.log), '');
 });
 
-test('--apply with an empty answer sets the settings and the variable but no secret', () => {
+test('--apply with an empty answer sets the settings but no secret', () => {
   const s = stub();
   const r = spawnSync('sh', [script, '--apply'], { env: s.env, encoding: 'utf8', input: '\n' });
   assert.equal(r.status, 0, r.stderr);
-  assert.match(calls(s.log), /variable set AUTO_MERGE/);
+  assert.match(calls(s.log), /api -X PATCH/);
   assert.doesNotMatch(calls(s.log), /secret set/);
 });
 
@@ -46,4 +45,5 @@ test('a failing gh call fails the script', () => {
   const s = stub();
   const r = spawnSync('sh', [script, '--apply'], { env: { ...s.env, GH_FAIL: '1' }, encoding: 'utf8', input: '\n' });
   assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /FAILED: gh api -X PATCH/);
 });
