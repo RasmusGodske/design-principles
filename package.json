@@ -21,6 +21,7 @@
     "cli",
     "skills",
     "principles.json",
+    "docs/coverage-format.md",
     "README.md",
     "LICENSE"
   ],
