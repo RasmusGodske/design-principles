@@ -1,6 +1,6 @@
 ---
 status: not-yet
-version: 1.1.0
+version: 1.1.1
 ---
 
 README says what the principles are but not who the repository is for and not for.

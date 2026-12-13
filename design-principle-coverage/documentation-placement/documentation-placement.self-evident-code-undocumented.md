@@ -1,6 +1,6 @@
 ---
 status: not-yet
-version: 1.1.0
+version: 1.1.1
 ---
 
 No check; the code is small and commented where a reason is not obvious.
