@@ -37,13 +37,13 @@ description: "Every rule of Deep Modules, one statement each, with its stable ke
 - `deep-modules.family-member-self-contained`: A family member carries its own tests, fakes, fixtures, entry points and pages inside itself.
 - `deep-modules.family-names-no-member`: No code above a family member names or lists the members.
 - `deep-modules.module-name-only-for-faces`: A class carries its module’s name only when it is the module’s face toward an outsider.
-- `deep-modules.support-litmus`: A module is a support module only if no product user would name it and it needs no domain’s words, and it is used by several domains.
+- `deep-modules.support-litmus`: Code is a support module only when several domains use it without needing any domain’s words.
 - `deep-modules.listeners-in-consumer`: An event listener lives in the module that reacts, never in the module that fires the event.
-- `deep-modules.legacy-not-half-converted`: A module publishes either explicitly or by kind, never both, and an old area gets no public folder for one new file.
+- `deep-modules.legacy-not-half-converted`: A module publishes either explicitly or by kind, never both.
 - `deep-modules.legacy-callers-move-with-code`: When old code is migrated into a module, its callers move to the public surface in the same change.
 - `deep-modules.no-cross-module-test-reach`: A module’s tests build their data from the module’s own fixtures, never from another module’s.
-- `deep-modules.data-class-buckets`: Action payloads, view data and domain data classes sit in three separate buckets, each with its own suffix.
+- `deep-modules.data-class-buckets`: Each data class sits in the bucket of its role: action payload, view or domain value.
 - `deep-modules.readme-promises-tested`: A module’s README promises nothing its tests do not prove.
-- `deep-modules.name-alternative-homes`: Before placing a new class, two alternative homes are named and the strongest is chosen.
+- `deep-modules.name-alternative-homes`: A new class is placed only after at least one alternative home was named.
 
 ## Retired

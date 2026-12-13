@@ -49,7 +49,41 @@ These principles do not make that wall disappear. What they do is move it: by gi
 
 Start at [`skills/design-principles/SKILL.md`](skills/design-principles/SKILL.md) — the index that tells an agent (or a human) which lens applies when.
 
+## The package and the command line
+
+Every release publishes the same files as an npm package, `@rasmusgodske/design-principles`, and as a new version of the plugin (the same version number). Inside a code repository the installed package is the version that counts; the plugin is for places with no repository, such as a chat.
+
+```sh
+npm install --save-dev @rasmusgodske/design-principles
+npx design-principles list                    # every principle with its version and rule keys
+npx design-principles show deep-modules.public-surface-only    # a rule by key: the statement, how it is checked
+npx design-principles show deep-modules --enforcement          # a principle, or one rule's enforcement guides in full
+npx design-principles whatsnew                # the change files newer than what the repository last looked at
+npx design-principles whatsnew --latest       # ... against the newest published version
+npx design-principles coverage                # check design-principle-coverage/ (see docs/coverage-format.md)
+npx design-principles refs                    # where the repository refers to each key; fails on one that no longer exists
+```
+
+It never writes code or changes files. Claude rules, checks and docs in a repository refer to rules by key; `node_modules/@rasmusgodske/design-principles` is never committed and never edited.
+
+### Each principle has three parts
+
+```
+<principle>/README.md              the principle: free of any project and any tech stack
+<principle>/examples/<framework>/  the same thing in Laravel, Vue, FastAPI ... like docs show it in Vue and React
+<principle>/rules.md               every rule as one statement with a stable key  (`deep-modules.public-surface-only`)
+<principle>/enforcement/           how to check each rule per stack: suggestions, never implementations
+<principle>/changes/<version>/     change.md and a full snapshot of the principle at that version
+```
+
+Each principle has its own version; the package has one release version for the whole set. Versions are decided mechanically from the keys: a new principle starts at 1.0.0, a new rule key is a minor bump, a removed or renamed key is major; a change to the text alone proposes patch or major in its change file and the review confirms it.
+
+### Changing a principle
+
+Read [the writing guide](skills/writing-design-principles/SKILL.md) first (it is also a skill of the plugin). A change is a pull request: it carries `changes/next/change.md`, `npm run check` and `npm test` pass, and the review ([REVIEW.md](REVIEW.md)) is read. When it merges, CI writes the version folder and snapshot, bumps the package and the plugin, tags, publishes to npm and releases. Nobody picks a number.
+
 ## Install
+
 
 The repo is a Claude Code plugin marketplace containing one plugin. In Claude Code:
 

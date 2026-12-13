@@ -6,7 +6,7 @@ description: "is this module wholly on the explicit public surface, or wholly le
 
 # deep-modules.legacy-not-half-converted
 
-> A module publishes either explicitly or by kind, never both, and an old area gets no public folder for one new file.
+> A module publishes either explicitly or by kind, never both.
 
 ## What it checks
 

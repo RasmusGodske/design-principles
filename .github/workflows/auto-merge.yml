@@ -22,4 +22,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-        run: gh pr merge "$PR" --auto --squash --repo "${{ github.repository }}"
+        run: gh pr merge "$PR" --auto --squash --repo "${{ github.repository }}" || echo "::notice::Auto-merge is not enabled for this repository yet (run scripts/apply-settings.sh as the owner)."

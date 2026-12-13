@@ -6,7 +6,7 @@ description: "is each data class in the bucket for its role: an action’s input
 
 # deep-modules.data-class-buckets
 
-> Action payloads, view data and domain data classes sit in three separate buckets, each with its own suffix.
+> Each data class sits in the bucket of its role: action payload, view or domain value.
 
 ## What it checks
 

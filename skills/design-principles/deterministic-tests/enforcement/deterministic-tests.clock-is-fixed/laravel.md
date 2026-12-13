@@ -10,7 +10,7 @@ A suggestion for the shape of the check, not an implementation.
 
 ```php
 // tests/Concerns/ControlsInputs.php, called from setUp()
-$this->travelTo(Carbon::parse('2030-01-16 12:00:00'));   // fixed weekday, mid-month, midday
+$this->travelTo(Carbon::create(2030, 1, 16, 12));   // fixed weekday, mid-month, midday
 ```
 
 Ban the uncontrolled readers with a Pest architecture expectation:

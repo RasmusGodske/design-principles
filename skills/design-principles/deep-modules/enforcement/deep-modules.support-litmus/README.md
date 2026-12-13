@@ -6,7 +6,7 @@ description: "would a product user name it, does it need a domain’s words, do 
 
 # deep-modules.support-litmus
 
-> A module is a support module only if no product user would name it and it needs no domain’s words, and it is used by several domains.
+> Code is a support module only when several domains use it without needing any domain’s words.
 
 ## What it checks
 

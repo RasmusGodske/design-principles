@@ -6,7 +6,7 @@ description: "How each rule of Deep Modules can be checked: mechanically, by rev
 
 # Deep Modules — enforcement
 
-These are suggestions, never implementations: each rule is sorted by how it can honestly be checked, and the pages beside this one sketch the shape of a check. Nothing here is run by this repository. Rules about depth, the public surface, the module tree and its naming are sorted by how a check can see them: imports and file names can be machine-read; whether a module hides something worth hiding cannot.
+These are suggestions, never implementations: each rule is sorted by how it can honestly be checked, and the pages beside this one sketch the shape of a check. Nothing here is run by the principles themselves. Rules about depth, the public surface, the module tree and its naming are sorted by how a check can see them: imports and file names can be machine-read; whether a module hides something worth hiding cannot.
 
 ## Easy to check mechanically
 - `deep-modules.modules-root-only`: a directory shaped like a module (README plus a public surface) found outside the modules root fails
