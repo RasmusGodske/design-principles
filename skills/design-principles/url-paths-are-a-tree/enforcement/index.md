@@ -10,6 +10,7 @@ These are suggestions, never implementations: the shape of a check, in the stack
 
 ## Easy to check mechanically
 
+- `url-paths-are-a-tree.every-route-named`: a script lists the registered routes and fails on one without a name.
 - `url-paths-are-a-tree.paths-start-with-area`: the route list is compared with the declared area prefixes.
 - `url-paths-are-a-tree.only-access-segments-under-area`: the second path segment of each route must be an allowed access segment.
 - `url-paths-are-a-tree.uniform-middleware-per-prefix`: a route-list test compares each route's middleware with its prefix's.
@@ -20,7 +21,7 @@ These are suggestions, never implementations: the shape of a check, in the stack
 - `url-paths-are-a-tree.no-mixed-levels`: sibling routes at one level are compared for fixed words beside a parameter.
 - `url-paths-are-a-tree.shallow-nesting`: paths with two parameters must carry a scoped-id marker.
 - `url-paths-are-a-tree.lowercase-hyphen-paths`: a pattern check over every path.
-- `url-paths-are-a-tree.named-routes-no-written-paths`: unnamed routes fail a route-list test and written-out paths fail a lint rule.
+- `url-paths-are-a-tree.named-routes-no-written-paths`: written-out paths fail a lint rule.
 - `url-paths-are-a-tree.api-version-in-path`: routes in the public API area must start with a version segment.
 
 ## Needs review

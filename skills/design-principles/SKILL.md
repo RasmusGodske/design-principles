@@ -104,7 +104,7 @@ The principle docs use an illustrative, language-neutral vocabulary for a module
 <principle>/enforcement/<rule-key>/<stack>.md   how to check one rule in that stack
 ```
 
-Framework examples exist today for: **laravel** (`deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree`, `explicit-events`), **nestjs** (`deep-modules`, `testing`) and **vue** (`explicit-events`, `component-packages`).
+Framework examples exist today for: **laravel** (`deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree`, `explicit-events`), **nestjs** (`deep-modules`, `testing`), **rust** and **fastapi** (`deep-modules`) and **vue** (`explicit-events`, `component-packages`).
 
 How to use them:
 

@@ -18,8 +18,8 @@ hits=$(grep -rniE "$stack" "$root" --include='*.md' | grep -vE '/examples/[^/]+/
 [ -n "$hits" ] && { echo "STACK-COUPLED lines outside examples/<stack>/ and enforcement/:"; echo "$hits"; fail=1; }
 hits=$(grep -rniE "$project" "$root" --include='*.md')
 [ -n "$hits" ] && { echo "PROJECT-SPECIFIC lines:"; echo "$hits"; fail=1; }
-# Broken relative markdown links
-broken=$(find "$root" -name '*.md' | while read -r f; do
+# Broken relative markdown links (a snapshot is a frozen copy: its links are relative to where it was taken)
+broken=$(find "$root" -name '*.md' -not -path '*/changes/*/snapshot/*' | while read -r f; do
   awk '/^```/{c=!c; next} !c' "$f" | grep -oE '\]\(([^)#]+)(#[^)]*)?\)' | sed -E 's/^\]\(//;s/\)$//;s/#.*//' | grep -vE '^(https?:|mailto:|$)' | while read -r l; do
     [ -e "$(dirname "$f")/$l" ] || echo "$f -> $l"
   done

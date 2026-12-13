@@ -1,7 +1,7 @@
 ---
 type: lookup-reference
 title: 'data-view.actor-facts-come-as-data: what it checks'
-description: 'A fact about who is looking is returned by the on-behalf service as data, and a template uses it for wording only, never to hide anything.'
+description: 'A fact about who is looking is returned by the on-behalf service as data that a template uses for wording only, never to hide anything.'
 ---
 
 # data-view.actor-facts-come-as-data

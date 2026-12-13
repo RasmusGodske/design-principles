@@ -6,11 +6,11 @@ description: What a mechanical check of the rule documentation-placement.generat
 
 # documentation-placement.generated-docs-marked
 
-A generated document is kept apart from hand-written ones and marked "generated, do not hand-edit".
+A generated document is marked "generated, do not hand-edit".
 
 ## What it checks
 
-Every document in the generated area opens with the marker, and no hand-written file is in that area.
+Every document in the generated area opens with the marker.
 
 ## Why
 

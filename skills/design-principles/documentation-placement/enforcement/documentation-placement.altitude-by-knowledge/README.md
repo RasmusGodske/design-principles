@@ -6,11 +6,11 @@ description: The question a reviewer asks about the rule documentation-placement
 
 # documentation-placement.altitude-by-knowledge
 
-Behavior, intent and constraints go in a README, a local why goes in a doc-comment, and self-evident code gets nothing.
+Each piece of knowledge is written at the altitude it belongs to: behavior, intent and constraints in a README, a local why in a doc-comment.
 
 ## What it checks
 
-A reviewer takes each documented fact and asks: behavior you would dig through code to learn, a local why, or self-evident.
+A reviewer takes each documented fact and asks: behavior you would dig through code to learn (a README) or a local why (a doc-comment).
 
 ## Why
 

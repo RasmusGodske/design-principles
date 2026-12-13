@@ -10,6 +10,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 ## Easy to check mechanically
 
+- `documentation-placement.generated-docs-kept-apart`: a script finds hand-written files in the generated area and marked documents outside it.
 - `documentation-placement.elevated-doc-marked`: a script checks the marker on documents in the elevation area.
 - `documentation-placement.docs-folder-has-several-files`: a script counts files in each docs directory.
 - `documentation-placement.docs-folder-has-index`: a script checks for an index in each docs directory and that it links every file.
@@ -20,7 +21,8 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 ## Needs review
 
-- `documentation-placement.altitude-by-knowledge`: ask which of the three each new sentence is.
+- `documentation-placement.self-evident-code-undocumented`: ask of each new doc-comment what a reader would lose without it.
+- `documentation-placement.altitude-by-knowledge`: ask whether each new sentence is behavior (a README) or a local why (a doc-comment).
 - `documentation-placement.no-restating-the-code`: ask whether deleting the document would lose any knowledge.
 - `documentation-placement.describes-code-then-beside-it`: ask what the document primarily describes and where that code lives.
 - `documentation-placement.cross-cutting-central`: ask which single code area, if any, owns the concept.
