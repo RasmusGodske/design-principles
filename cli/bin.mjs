@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COVERAGE_DIR, bumpUnchanged, checkCoverage, coverageFile, initCoverage, planMove, sourceInfo } from './lib/coverage.mjs';
+import { COVERAGE_DIR, planBump, checkCoverage, coverageFile, initCoverage, planMove, sourceInfo } from './lib/coverage.mjs';
 import { KEY_PATTERN, loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
 import { splitFrontmatter } from './lib/frontmatter.mjs';
 import { findRefs } from './lib/refs.mjs';
@@ -46,7 +46,7 @@ const COVERAGE_HELP = `design-principles coverage: how this repository follows t
   coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists the rules to look at again: text changed, new, or named by a change file (--strict: fails on those only)
   coverage init [--dir <dir>] [--flat] write a not-yet file with a placeholder reason for every rule that has none, and an empty
                                       sources.json if there is none; never overwrites a file
-  coverage bump                       move the version of every file whose rule is unchanged (and named by no change file) to the installed one
+  coverage bump                       print the commands that move the version of every file whose rule is unchanged (and named by no change file) to the installed one (changes nothing)
   coverage move --flat|--folders      print the git mv commands that take the files to the flat layout, or into one folder per principle (changes nothing)
   coverage --all                      also list, rule by rule, those whose text is unchanged since the file was written (nothing to do for them)
   coverage --review                   the rules marked "review", with their lens
@@ -184,11 +184,12 @@ function coverage() {
     return 0;
   }
   if (args[0] === 'bump') {
-    // Rewrites only the `version:` line of files whose rule asks nothing new; the rest stay for a person.
-    const { moved, left } = bumpUnchanged(packageRoot, process.cwd(), { dir });
-    for (const f of moved) out(`  ${f}`);
-    out(`${moved.length} file(s) moved forward to the installed version; ${left} rule(s) still to look at (run \`design-principles coverage\`).`);
-    return 0;
+    // The CLI changes nothing of the repository's files: it prints the commands, and the repository runs them.
+    const { errors, commands, files, left } = planBump(packageRoot, process.cwd(), { dir });
+    for (const e of errors) console.error(`  - ${e}`);
+    for (const cmd of commands) out(cmd);
+    console.error(`${files} file(s) whose rule asks nothing new to move forward; nothing was changed, run the commands above. ${left} rule(s) still to look at (run \`design-principles coverage\`).`);
+    return errors.length ? 1 : 0;
   }
   if (args[0] === 'move') {
     const flat = flag('--flat');
@@ -222,7 +223,7 @@ function coverage() {
     for (const o of outdated) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}${{ changed: '  (text changed)', new: '  (new text)', touched: '  (named by a change file: see whatsnew)', unknown: '  (no snapshot to compare with)' }[o.what] ?? ''}`);
   }
   if (unchanged.length) {
-    out(`${unchanged.length} rule(s) whose text is the same as when you looked and that no change file names: nothing to do. \`design-principles coverage bump\` moves their version forward${all ? ':' : ' (--all lists them).'}`);
+    out(`${unchanged.length} rule(s) whose text is the same as when you looked and that no change file names: nothing to do. \`design-principles coverage bump\` prints the commands that move their version forward${all ? ':' : ' (--all lists them).'}`);
     if (all) for (const o of unchanged) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);
   }
   out(`checked ${summary.checked ?? 0}, review ${summary.review ?? 0}, not-yet ${summary['not-yet'] ?? 0}, not-applicable ${summary['not-applicable'] ?? 0}${summary.legacy ? ` (${summary.legacy} with legacy breaches, baselined)` : ''}`);

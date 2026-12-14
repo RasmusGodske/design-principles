@@ -510,7 +510,7 @@ test('touches: a change file names rules the to-do and --strict then ask about, 
   assert.match(w.out, /alpha 1\.1\.0 \(minor\).*\n.*\n? *touches: alpha\.two/);
 });
 
-test('coverage bump: moves the version of unchanged rules forward and leaves the rest', () => {
+test('coverage bump: prints the commands that move unchanged rules forward and changes nothing', () => {
   const { root, dir } = released();
   write(dir, 'changes/1.1.0/change.md', CHANGE());
   write(dir, 'changes/1.1.0/snapshot/README.md', '# Alpha\n');
@@ -518,11 +518,26 @@ test('coverage bump: moves the version of unchanged rules forward and leaves the
   write(dir, 'rules.md', fs.readFileSync(path.join(dir, 'rules.md'), 'utf8').replace('The statement of alpha.one in a full sentence.', 'A stricter statement of alpha.one in a full sentence.'));
   const repo = tmp();
   coverage(repo, { 'alpha.one': file('review', 'lens: structure\n'), 'alpha.two': file('review', 'lens: structure\n') });
+  const before = fs.readFileSync(path.join(repo, 'design-principle-coverage/alpha/alpha.two.md'), 'utf8');
   const r = run(['coverage', 'bump'], { root, cwd: repo });
   assert.equal(r.code, 0, r.err);
-  assert.match(r.out, /1 file\(s\) moved forward to the installed version; 1 rule\(s\) still to look at/);
-  assert.match(fs.readFileSync(path.join(repo, 'design-principle-coverage/alpha/alpha.two.md'), 'utf8'), /\nversion: 1\.1\.0\n---\n\nEvery module/);
-  assert.match(fs.readFileSync(path.join(repo, 'design-principle-coverage/alpha/alpha.one.md'), 'utf8'), /\nversion: 1\.0\.0\n/);
+  assert.match(r.out, /^sed -i 's\/\^version: \.\*\/version: 1\.1\.0\/' 'design-principle-coverage\/alpha\/alpha\.two\.md'$/m);
+  assert.doesNotMatch(r.out, /alpha\.one/);
+  assert.match(r.err, /1 file\(s\) whose rule asks nothing new to move forward; nothing was changed.*1 rule\(s\) still to look at/);
+  assert.equal(fs.readFileSync(path.join(repo, 'design-principle-coverage/alpha/alpha.two.md'), 'utf8'), before);
+});
+
+test('coverage bump: nothing to move prints no command; a missing coverage folder fails', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure\n'), 'alpha.two': file('review', 'lens: structure\n') });
+  let r = run(['coverage', 'bump'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.equal(r.out, '');
+  assert.match(r.err, /0 file\(s\) whose rule asks nothing new/);
+  r = run(['coverage', 'bump'], { root, cwd: tmp() });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /does not exist/);
 });
 
 test('lens: supplies the words of each rule a point cites; an unknown or retired key fails', () => {

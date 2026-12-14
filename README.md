@@ -66,7 +66,7 @@ npx design-principles coverage                # check design-principle-coverage/
 npx design-principles refs                    # where the repository refers to each key; fails on one that no longer exists
 ```
 
-It never writes code and never changes a file that exists; `coverage init` only adds the coverage files that are missing. Claude rules, checks and docs in a repository refer to rules by key; `node_modules/@rasmusgodske/design-principles` is never committed and never edited.
+It never writes code and never changes a file that exists; `coverage init` only adds the coverage files that are missing, and `coverage move` and `coverage bump` print commands for you to run. Claude rules, checks and docs in a repository refer to rules by key; `node_modules/@rasmusgodske/design-principles` is never committed and never edited.
 
 A package manager with a release-age cooldown (npm's `min-release-age`, pnpm's `minimumReleaseAge`) will not install a version until it is that old, so `whatsnew --latest` can show a release that `npm install` still refuses. Install it by hand with the cooldown off (`npm install --min-release-age=0 @rasmusgodske/design-principles@<version>`) when you want it sooner. A repository with an age gate can exempt this one package, so an upgrade does not wait: add `min-release-age-exclude[]=@rasmusgodske/design-principles` to its `.npmrc` (npm 11.21 or newer).
 

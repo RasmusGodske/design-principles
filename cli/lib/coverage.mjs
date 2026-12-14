@@ -284,19 +284,19 @@ function ruleSince(principle, key, looked) {
 }
 
 /**
- * Move forward the version of every coverage file whose rule asks nothing new: its text is the same and no change file
- * names it. A file for a rule that changed, is new or is touched is left for a person to look at. Rewrites only the
- * `version:` line. Returns { moved: [file, ...], left: n }.
+ * The commands that move forward the version of every coverage file whose rule asks nothing new: its text is the same and
+ * no change file names it. Changes nothing, like `planMove`: returns { errors, commands: [one `sed -i` per principle], files: n, left: n }
+ * for the caller to print. A file for a rule that changed, is new or is touched is left for a person to look at.
  */
-export function bumpUnchanged(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}) {
-  const { unchanged, outdated } = checkCoverage(packageRoot, repoRoot, { dir });
-  const moved = [];
+export function planBump(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}) {
+  const { errors, unchanged, outdated } = checkCoverage(packageRoot, repoRoot, { dir });
+  const groups = new Map();
   for (const entry of unchanged) {
-    const text = fs.readFileSync(entry.file, 'utf8');
-    const next = text.replace(/^(version:[ \t]*).*$/m, `$1${entry.installed}`);
-    if (next === text) continue;
-    fs.writeFileSync(entry.file, next);
-    moved.push(path.relative(repoRoot, entry.file));
+    const key = `${entry.principle} ${entry.installed}`;
+    if (!groups.has(key)) groups.set(key, { version: entry.installed, files: [] });
+    groups.get(key).files.push(path.relative(repoRoot, entry.file));
   }
-  return { moved, left: outdated.length };
+  const quote = (f) => `'${f.replace(/'/g, "'\\''")}'`;
+  const commands = [...groups.values()].map((g) => `sed -i 's/^version: .*/version: ${g.version}/' ${g.files.map(quote).join(' ')}`);
+  return { errors, commands, files: unchanged.length, left: outdated.length };
 }
