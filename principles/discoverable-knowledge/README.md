@@ -39,7 +39,7 @@ The full model is in [the-trail.md](the-trail.md); the short version:
 A document's *identity* lives in YAML frontmatter; the *graph* lives in the body's links. The split that makes the trail navigable:
 
 - The **target** carries a one-sentence `description` in its frontmatter — "what this is", written once, where it cannot drift.
-- The **source** simply links to it (with grouping and order). It does **not** hand-write a copy of the target's description next to the link — that is *read from the target's description*. The one note a link may carry is a **"read when" line**: when to open it, which is a fact about the reader's work, not about the target. An index's list of links and descriptions can therefore be **generated** from its children's frontmatter; only the read-when lines are written by hand.
+- The **source** simply links to it (with grouping and order). It does **not** hand-write a copy of the target's description next to the link — the reader gets it from the target's frontmatter. The one note a link may carry is a **"read when" line**: when to open it, which is a fact about the reader's work, not about the target. An index's list of links and descriptions can therefore be **generated** from its children's frontmatter; only the read-when lines are written by hand.
 
 So you write the description once, at the doc, and every reference to it inherits a self-describing label for free. The required frontmatter fields, the description-writing guidance, and the document-type vocabulary are in [frontmatter-and-types.md](frontmatter-and-types.md).
 
@@ -59,7 +59,7 @@ Discoverable Knowledge governs a project's **durable documentation** — the kno
 
 ## Enforcement
 
-The discipline is designed to be machine-checkable, and a companion checker can enforce it: walk the link graph from the root, flag orphans, validate frontmatter, and generate the reading-map indexes. The principle is the contract; any such tool is a separate artifact that checks it. The principle stands on its own without the tool — a human can follow it with no tooling at all.
+The discipline is designed to be machine-checkable, and a companion checker can enforce it: walk the link graph from the root, flag orphans, validate frontmatter, and generate the index lists of links and descriptions. The principle is the contract; any such tool is a separate artifact that checks it. The principle stands on its own without the tool — a human can follow it with no tooling at all.
 
 ## Reading map
 
