@@ -211,6 +211,54 @@ test('coverage: an empty list names nothing, and an entry with no path is said t
   assert.match(r.err, /check "empty" has no path in sources\.json/);
 });
 
+test('coverage: legacy says old code still breaks a checked or reviewed rule, and counts', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, {
+    'alpha.one': file('checked', 'check: arch-test\nlegacy: baseline in arch-test\n'),
+    'alpha.two': file('review', 'lens: structure\nlegacy: two old modules, listed in the lens notes\n'),
+  });
+  let r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /checked 1, review 1, not-yet 0, not-applicable 0 \(2 with legacy breaches, baselined\)/);
+  assert.match(run(['coverage', '--review'], { root, cwd: repo }).out, /alpha\.two {2}\[structure\].*\(legacy: two old modules/);
+  coverage(repo, { 'alpha.one': file('not-yet', 'legacy: baseline in x\n', 'Not guarded yet: nothing checks it.'), 'alpha.two': file('checked', 'check: arch-test\nlegacy:\n') });
+  r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /alpha\.one\.md: `legacy:` goes with `checked` or `review`/);
+  assert.match(r.err, /alpha\.two\.md: `legacy:` says where the old breaches are listed/);
+});
+
+test('coverage: files may sit flat in the coverage folder, not in both places; init --flat writes them flat', () => {
+  const { root } = released();
+  const repo = tmp();
+  write(repo, 'design-principle-coverage/sources.json', JSON.stringify({ checks: { 'arch-test': 'tests/arch.php' }, lenses: {}, claude_rules: {} }));
+  write(repo, 'tests/arch.php', '<?php');
+  write(repo, 'design-principle-coverage/alpha.one.md', file('checked', 'check: arch-test\n'));
+  write(repo, 'design-principle-coverage/alpha.two.md', file('not-yet', '', 'Not guarded yet: nothing checks it.'));
+  assert.equal(run(['coverage'], { root, cwd: repo }).code, 0);
+  write(repo, 'design-principle-coverage/alpha/alpha.two.md', file('not-yet', '', 'Not guarded yet: nothing checks it.'));
+  assert.match(run(['coverage'], { root, cwd: repo }).err, /a second file for "alpha\.two"/);
+  const empty = tmp();
+  assert.match(run(['coverage', 'init', '--flat'], { root, cwd: empty }).out, /3 file\(s\) written/);
+  assert.ok(fs.existsSync(path.join(empty, 'design-principle-coverage/alpha.one.md')));
+  assert.equal(run(['coverage'], { root, cwd: empty }).code, 0);
+});
+
+test('coverage: a lens may name one point of its checklist, which must exist', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure#2\n'), 'alpha.two': file('review', 'lens: [structure#1, structure]\n') });
+  write(repo, 'lenses/structure.md', '# Structure\n\n1. First point.\n2. **Second point.**\n');
+  assert.equal(run(['coverage'], { root, cwd: repo }).code, 0);
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure#7\n'), 'alpha.two': file('review', 'lens: structure#x\n') });
+  write(repo, 'lenses/structure.md', '# Structure\n\n1. First point.\n2. **Second point.**\n');
+  const r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /review lens "structure" has no point 7/);
+  assert.match(r.err, /review lens "structure" has no point x/);
+});
+
 test('coverage: no folder, a missing file, an unknown key, a retired key all fail', () => {
   const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
   assert.match(run(['coverage'], { root }).err, /does not exist/);

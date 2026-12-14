@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COVERAGE_DIR, checkCoverage, initCoverage } from './lib/coverage.mjs';
+import { COVERAGE_DIR, checkCoverage, coverageFile, initCoverage } from './lib/coverage.mjs';
 import { loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
 import { splitFrontmatter } from './lib/frontmatter.mjs';
 import { findRefs } from './lib/refs.mjs';
@@ -32,7 +32,7 @@ const HELP = `design-principles ${pkg.version}
   whatsnew [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at
                                          (--latest: against the newest published version, fetched with npm)
   coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules; lists what is out of date
-  coverage init [--dir <dir>]            write a not-yet file (placeholder reason) for every rule that has none, and an empty
+  coverage init [--dir <dir>] [--flat]   write a not-yet file (placeholder reason) for every rule that has none, and an empty
                                          sources.json if there is none; never overwrites a file
   coverage --review                      the rules marked "review", with their lens: what a review agent focuses on
   refs                                   where this repository refers to each rule key; fails on a key that no longer exists
@@ -43,7 +43,7 @@ Run it from the root of the repository you are checking.`;
 const COVERAGE_HELP = `design-principles coverage: how this repository follows the principles, one file per rule in ${COVERAGE_DIR}/
 
   coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists what is out of date (--strict: fails on it)
-  coverage init [--dir <dir>]         write a not-yet file with a placeholder reason for every rule that has none, and an empty
+  coverage init [--dir <dir>] [--flat] write a not-yet file with a placeholder reason for every rule that has none, and an empty
                                       sources.json if there is none; never overwrites a file
   coverage --review                   the rules marked "review", with their lens
 
@@ -145,11 +145,11 @@ function reviewList(dir) {
   const base = path.join(process.cwd(), dir);
   for (const p of principles) {
     for (const r of p.rules) {
-      const file = path.join(base, p.name, `${r.key}.md`);
-      if (!fs.existsSync(file)) continue;
+      const file = coverageFile(base, p.name, r.key);
+      if (!file) continue;
       const { data } = splitFrontmatter(fs.readFileSync(file, 'utf8'));
       if (data.status !== 'review') continue;
-      out(`${r.key}  [${[data.lens ?? data.claude_rule ?? '?'].flat().join(', ')}]  looked at ${data.version ?? '?'}\n  ${r.statement}`);
+      out(`${r.key}  [${[data.lens ?? data.claude_rule ?? '?'].flat().join(', ')}]  looked at ${data.version ?? '?'}${data.legacy ? `  (legacy: ${data.legacy})` : ''}\n  ${r.statement}`);
     }
   }
   return 0;
@@ -163,7 +163,7 @@ function coverage() {
   const dir = flag('--dir') || COVERAGE_DIR;
   const strict = flag('--strict');
   if (args[0] === 'init') {
-    const { created, kept } = initCoverage(packageRoot, process.cwd(), { dir });
+    const { created, kept } = initCoverage(packageRoot, process.cwd(), { dir, flat: Boolean(flag('--flat')) });
     out(`${created.length} file(s) written, ${kept} already there and left alone. Each new rule file is not-yet with a placeholder reason: replace it.`);
     return 0;
   }
@@ -182,7 +182,7 @@ function coverage() {
     out(`${outdated.length} rule(s) last looked at against an older version (an upgrade to-do list):`);
     for (const o of outdated) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);
   }
-  out(`checked ${summary.checked ?? 0}, review ${summary.review ?? 0}, not-yet ${summary['not-yet'] ?? 0}, not-applicable ${summary['not-applicable'] ?? 0}`);
+  out(`checked ${summary.checked ?? 0}, review ${summary.review ?? 0}, not-yet ${summary['not-yet'] ?? 0}, not-applicable ${summary['not-applicable'] ?? 0}${summary.legacy ? ` (${summary.legacy} with legacy breaches, baselined)` : ''}`);
   if (errors.length) {
     console.error(`COVERAGE: ${errors.length} problem(s)`);
     return 1;
