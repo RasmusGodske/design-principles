@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.0.1",
   "principles": {
     "acting-on-behalf": "1.0.3",
     "component-packages": "1.0.2",
@@ -24,12 +24,5 @@
     "url-paths-are-a-tree": "1.1.2",
     "working-agreements": "1.1.2"
   },
-  "changed": [
-    {
-      "name": "deep-modules",
-      "from": "1.0.2",
-      "to": "2.0.0",
-      "description": "Another module's data in a test is built through that module's creation services or a fixture it offers, never through its factories; no exception for shared test-data builders."
-    }
-  ]
+  "changed": []
 }
