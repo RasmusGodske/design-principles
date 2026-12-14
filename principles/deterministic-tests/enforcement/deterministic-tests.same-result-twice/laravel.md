@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
+The rule's own check, as the README says: Two runs produce identical per-test results and assertion counts; any difference names a hidden input.
 
 ## Not written yet
 

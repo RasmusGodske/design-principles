@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Any router can list its routes; the check fails on an unnamed one.
 
 ## Not written yet

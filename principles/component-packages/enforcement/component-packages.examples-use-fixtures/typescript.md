@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Mount each example with only the package's own stand-ins (for instance the stand-in link component), so any need for the application fails the render. A grep over the examples folder flags literal arrays of records that do not import a `*.fixtures` file.
 
 ## Not written yet

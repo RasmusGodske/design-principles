@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 dependency-cruiser `forbidden` rules, or the equivalent `no-restricted-imports` patterns.
 
 ## Not written yet

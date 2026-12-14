@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Opting out is explicit: `Http::fake([...])` for one URL, or `Http::allowStrayRequests()` with a comment saying why.
 
 ## Not written yet

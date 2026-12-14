@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Tags are PHPUnit `#[Group('database')]` attributes or Pest `->group('database')`; untagged means the cheapest tier.
 
 ## Not written yet

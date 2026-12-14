@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 A lint script over the markdown files (Node, Python or shell; the shape is the same).
 
 ## Not written yet

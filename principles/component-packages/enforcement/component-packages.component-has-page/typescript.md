@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 A script for the page, plus a test that mounts every example (Vue Test Utils with Vitest).
 
 ## Not written yet

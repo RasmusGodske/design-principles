@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 A test over the source tree (the paths and the allowed list are the project's own).
 
 `creating`, `saved` and similar hooks on a model need the same grep, with the guard and derived-column cases on an allow list.

@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Back it with one test that expects the exception from an untagged test.
 
 ## Not written yet

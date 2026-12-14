@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 ESLint `no-restricted-syntax` with an esquery selector (the callee names are the project's request helpers).
 
 Allowed exceptions (URL sync, local storage, outside library) carry an `eslint-disable-next-line` with the reason.

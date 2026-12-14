@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
+The rule's own check, as the README says: Each module directory in the frontend trees has the same path in the backend, unless it is on the shrinking exceptions list.
 
 ## Not written yet
 

@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
+The rule's own check, as the README says: No lint suppression, baseline entry or skip marker refers to a file under a package.
 
 ## Not written yet
 

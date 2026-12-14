@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 For Pest files that use `uses(...)`, check the `uses` declaration in `tests/Pest.php` covers every directory.
 
 ## Not written yet

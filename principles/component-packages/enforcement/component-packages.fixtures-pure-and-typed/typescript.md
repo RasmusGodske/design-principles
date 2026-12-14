@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Run `tsc --noEmit` for the package in CI; the purity restriction covers the rest.
 
 ## Not written yet

@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 ESLint 9.24+ can record bulk suppressions in `eslint-suppressions.json`. A CI step compares counts with the base branch:
 
 ## Not written yet

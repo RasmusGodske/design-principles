@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Ban the uncontrolled readers with a Pest architecture expectation:
 
 ## Not written yet

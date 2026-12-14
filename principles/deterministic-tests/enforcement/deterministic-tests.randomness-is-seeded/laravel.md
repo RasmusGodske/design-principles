@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
+The rule's own check, as the README says: The base test case seeds fake data per test, and tests and factories avoid generators that cannot be seeded.
 
 ## Not written yet
 

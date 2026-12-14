@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 A test that builds the router, lists its routes and fails on one registered without a name.
 
 ## Not written yet

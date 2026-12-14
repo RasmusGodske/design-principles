@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 ESLint `no-restricted-imports` in the package's own config.
 
 Leave out any `paths` alias to the application in the package's `tsconfig.json` and `vitest.config.ts`.

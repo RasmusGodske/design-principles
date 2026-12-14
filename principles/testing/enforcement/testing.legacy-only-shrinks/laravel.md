@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
+The rule's own check, as the README says: The number of files under the legacy branch is at most the committed ceiling, and the ceiling is lowered when files leave.
 
 ## Not written yet
 

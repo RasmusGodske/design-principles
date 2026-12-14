@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Walk the route table, map each controller action to its mirrored test path, and fail on a missing file.
 
 ## Not written yet

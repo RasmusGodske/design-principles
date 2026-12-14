@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
+The rule's own check, as the README says: No hand-written file is in the generated area, and no document outside it carries the generated marker.
 
 ## Not written yet
 

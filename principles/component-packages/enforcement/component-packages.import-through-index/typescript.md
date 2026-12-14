@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Inside the package, a short script walks the same rule over relative imports.
 
 ## Not written yet

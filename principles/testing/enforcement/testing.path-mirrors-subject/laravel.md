@@ -9,8 +9,6 @@ status: not-written-yet
 
 ## The idea
 
-A suggestion for the shape of the check, not an implementation.
-
 Pest architecture-style test over the filesystem; no framework boot needed.
 
 ## Not written yet
