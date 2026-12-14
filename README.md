@@ -60,7 +60,7 @@ npx design-principles show deep-modules.public-surface-only    # a rule by key: 
 npx design-principles show deep-modules --enforcement          # a principle, or one rule's enforcement guides in full
 npx design-principles whatsnew                # the change files newer than what the repository last looked at
 npx design-principles whatsnew --latest       # ... against the newest published version
-npx design-principles whatsnew --major        # majors first; leaves out patches that touch no rule's text
+npx design-principles whatsnew --major        # majors first; leaves out patches that touch no rule text
 npx design-principles coverage init           # a not-yet file for every rule that has none, to start from
 npx design-principles coverage                # check design-principle-coverage/ (the format: docs/coverage-format.md)
 npx design-principles refs                    # where the repository refers to each key; fails on one that no longer exists

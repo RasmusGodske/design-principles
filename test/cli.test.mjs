@@ -364,9 +364,52 @@ test('coverage: the to-do says which rules changed their text since the file was
   coverage(repo, { 'alpha.one': file('review', 'lens: structure\n', undefined, '1.0.0'), 'alpha.two': file('review', 'lens: structure\n', undefined, '1.0.0') });
   write(repo, 'lenses/structure.md', '# S\n');
   const r = run(['coverage'], { root, cwd: repo });
-  assert.match(r.out, /1 whose text changed or that are new since then \(read these\):\n {2}alpha\.one {2}looked at 1\.0\.0, installed 1\.1\.0 {2}\(text changed\)/);
+  assert.match(r.out, /1 whose text changed, that are new, or that cannot be compared since then \(read these\):\n {2}alpha\.one {2}looked at 1\.0\.0, installed 1\.1\.0 {2}\(text changed\)/);
   assert.match(r.out, /1 whose text is the same as when you looked.*\n {2}alpha: 1/);
   assert.doesNotMatch(r.out, /alpha\.two {2}looked/);
+});
+
+test('coverage: a lens point may carry a label, like DM17', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure#DM17\n'), 'alpha.two': file('review', 'lens: structure#DM2\n') });
+  write(repo, 'lenses/structure.md', '# S\n\n- **DM17.** First.\n- **DM3.** Second.\n');
+  const r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /no point DM2/);
+  assert.doesNotMatch(r.err, /no point DM17/);
+});
+
+test('coverage move: prints the git mv commands and changes nothing; a taken target, an unknown key and a missing layout are reported', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('not-yet', '', 'Not guarded yet: nothing checks it.'), 'alpha.two': file('not-yet', '', 'Not guarded yet: nothing checks it.') });
+  let r = run(['coverage', 'move', '--flat'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /git mv design-principle-coverage\/alpha\/alpha\.one\.md design-principle-coverage\/alpha\.one\.md/);
+  assert.match(r.out, /rmdir design-principle-coverage\/alpha/);
+  assert.match(r.err, /2 file\(s\) to move flat into .*nothing was changed/);
+  assert.ok(fs.existsSync(path.join(repo, 'design-principle-coverage/alpha/alpha.one.md')), 'nothing moved');
+  r = run(['coverage', 'move', '--folders'], { root, cwd: repo });
+  assert.match(r.err, /0 file\(s\) to move into principle folders under .*2 already there/);
+  write(repo, 'design-principle-coverage/alpha.one.md', file('not-yet', '', 'Not guarded yet: nothing checks it.'));
+  write(repo, 'design-principle-coverage/alpha/alpha.gone.md', file('not-yet', '', 'Not guarded yet: nothing checks it.'));
+  r = run(['coverage', 'move', '--folders'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /alpha\.one\.md exists already, not moved/);
+  assert.match(r.err, /"alpha\.gone" is not a rule of the installed version, left where it is/);
+  assert.equal(run(['coverage', 'move', '--flat', '--folders'], { root, cwd: repo }).code, 2);
+  assert.equal(run(['coverage', 'move'], { root, cwd: repo }).code, 2);
+});
+
+test('coverage: a file naming a version with no snapshot is listed as one that cannot be compared', () => {
+  const { root, dir } = released();
+  write(dir, 'changes/1.1.0/change.md', CHANGE());
+  write(dir, 'changes/1.1.0/snapshot/README.md', '# Alpha\n');
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('not-yet', '', 'Not guarded yet: nothing checks it.', '0.9.0'), 'alpha.two': file('not-yet', '', 'Not guarded yet: nothing checks it.', '1.1.0') });
+  const r = run(['coverage'], { root, cwd: repo });
+  assert.match(r.out, /alpha\.one {2}looked at 0\.9\.0, installed 1\.1\.0 {2}\(no snapshot of the version you looked at/);
 });
 
 test('coverage: a stale reviewed version is an upgrade to-do, and fails only with --strict', () => {
