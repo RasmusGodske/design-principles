@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COVERAGE_DIR, checkCoverage, coverageFile, initCoverage, planMove } from './lib/coverage.mjs';
-import { loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
+import { COVERAGE_DIR, planBump, checkCoverage, coverageFile, initCoverage, planMove, sourceInfo } from './lib/coverage.mjs';
+import { KEY_PATTERN, loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
 import { splitFrontmatter } from './lib/frontmatter.mjs';
 import { findRefs } from './lib/refs.mjs';
 import { checkStructure } from './lib/structure.mjs';
@@ -35,6 +35,7 @@ const HELP = `design-principles ${pkg.version}
   coverage init [--dir <dir>] [--flat]   write a not-yet file (placeholder reason) for every rule that has none, and an empty
                                          sources.json if there is none; never overwrites a file
   coverage --review                      the rules marked "review", with their lens: what a review agent focuses on
+  lens <name|path>                       a review lens with the words of each rule its points cite (a point cites a key; the CLI supplies the statement)
   refs                                   where this repository refers to each rule key; fails on a key that no longer exists
   check                                  the structural checks of the principles themselves (for contributors)
 
@@ -42,11 +43,12 @@ Run it from the root of the repository you are checking.`;
 
 const COVERAGE_HELP = `design-principles coverage: how this repository follows the principles, one file per rule in ${COVERAGE_DIR}/
 
-  coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists what is out of date (--strict: fails on it)
+  coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists the rules to look at again: text changed, new, or named by a change file (--strict: fails on those only)
   coverage init [--dir <dir>] [--flat] write a not-yet file with a placeholder reason for every rule that has none, and an empty
                                       sources.json if there is none; never overwrites a file
+  coverage bump                       print the commands that move the version of every file whose rule is unchanged (and named by no change file) to the installed one (changes nothing)
   coverage move --flat|--folders      print the git mv commands that take the files to the flat layout, or into one folder per principle (changes nothing)
-  coverage --all                      also list, rule by rule, those whose text is unchanged since the file was written
+  coverage --all                      also list, rule by rule, those whose text is unchanged since the file was written (nothing to do for them)
   coverage --review                   the rules marked "review", with their lens
 
 Statuses: checked, review, not-yet, not-applicable. The format is in docs/coverage-format.md of the package
@@ -140,14 +142,14 @@ function whatsnew() {
   }
   if (changes.length === 0) out('Nothing new.');
   // A change matters when it is a major or a minor, or when it touches the text of a rule; the rest is patch noise.
-  const touches = (c) => !c.rules || c.rules.added.length + c.rules.changed.length + c.rules.gone.length > 0;
+  const touches = (c) => !c.rules || c.rules.added.length + c.rules.changed.length + c.rules.gone.length + c.touches.length > 0;
   const matters = (c) => c.level !== 'patch' || touches(c);
   const shown = flag('--major') ? changes.filter(matters) : changes;
   const order = { major: 0, minor: 1, patch: 2 };
   for (const c of [...shown].sort((a, b) => order[a.level] - order[b.level])) {
     const r = c.rules;
     const rules = !r ? '' : !touches(c) ? 'no rule text changed' : [r.added.length && `${r.added.length} new`, r.changed.length && `${r.changed.length} text changed`, r.gone.length && `${r.gone.length} retired`].filter(Boolean).join(', ');
-    out(`${c.principle} ${c.version} (${c.level}): ${c.description}${rules ? `\n    rules: ${rules}` : ''}${flag('--paths') ? `\n    ${path.relative(process.cwd(), c.file)}` : ''}`);
+    out(`${c.principle} ${c.version} (${c.level}): ${c.description}${rules ? `\n    rules: ${rules}` : ''}${c.touches.length ? `\n    touches: ${c.touches.join(', ')}` : ''}${flag('--paths') ? `\n    ${path.relative(process.cwd(), c.file)}` : ''}`);
   }
   if (shown.length < changes.length) out(`(${changes.length - shown.length} patch change(s) that touch no rule not shown; leave out --major to list them)`);
   return 0;
@@ -181,6 +183,14 @@ function coverage() {
     out(`${created.length} file(s) written, ${kept} already there and left alone. Each new rule file is not-yet with a placeholder reason: replace it.`);
     return 0;
   }
+  if (args[0] === 'bump') {
+    // The CLI changes nothing of the repository's files: it prints the commands, and the repository runs them.
+    const { errors, commands, files, left } = planBump(packageRoot, process.cwd(), { dir });
+    for (const e of errors) console.error(`  - ${e}`);
+    for (const cmd of commands) out(cmd);
+    console.error(`${files} file(s) whose rule asks nothing new to move forward; nothing was changed, run the commands above. ${left} rule(s) still to look at (run \`design-principles coverage\`).`);
+    return errors.length ? 1 : 0;
+  }
   if (args[0] === 'move') {
     const flat = flag('--flat');
     const folders = flag('--folders');
@@ -201,29 +211,20 @@ function coverage() {
     console.error(`Unknown coverage argument "${args[0]}". Try: design-principles coverage --help`);
     return 2;
   }
-  const { errors, warnings, outdated, summary } = checkCoverage(packageRoot, process.cwd(), { dir });
+  const { errors, warnings, outdated, unchanged, summary } = checkCoverage(packageRoot, process.cwd(), { dir });
   for (const e of errors) console.error(`  - ${e}`);
   if (warnings.length) {
     console.error(`${warnings.length} warning(s):`);
     for (const w of warnings) console.error(`  - ${w}`);
   }
   if (outdated.length) {
-    // The rules whose text changed (or that are new) since the file was written need a look; the rest only follow a version that changed elsewhere.
-    const needs = outdated.filter((o) => o.what !== 'same');
-    const same = outdated.filter((o) => o.what === 'same');
-    out(`${outdated.length} rule(s) last looked at against an older version (an upgrade to-do list):`);
-    if (needs.length) out(`${needs.length} whose text changed, that are new, or that cannot be compared since then (read these):`);
-    for (const o of needs) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}${o.what === 'changed' ? '  (text changed)' : o.what === 'new' ? '  (new text)' : o.what === 'unknown' ? '  (no snapshot of the version you looked at to compare with)' : ''}`);
-    if (same.length) {
-      out(`${same.length} whose text is the same as when you looked; the principle changed around them (\`design-principles whatsnew --major\` says what), so a look is only for a major:`);
-      if (all) for (const o of same) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);
-      else {
-        const per = {};
-        for (const o of same) per[o.principle] = (per[o.principle] ?? 0) + 1;
-        for (const [name, n] of Object.entries(per).sort()) out(`  ${name}: ${n}`);
-        out('  (--all lists each rule)');
-      }
-    }
+    // Only a rule whose text changed, a new one, or one a change file names asks for a look.
+    out(`${outdated.length} rule(s) to look at again (an upgrade to-do list): their text changed, they are new, a change file names them, or there is no snapshot of the version you looked at to compare with:`);
+    for (const o of outdated) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}${{ changed: '  (text changed)', new: '  (new text)', touched: '  (named by a change file: see whatsnew)', unknown: '  (no snapshot to compare with)' }[o.what] ?? ''}`);
+  }
+  if (unchanged.length) {
+    out(`${unchanged.length} rule(s) whose text is the same as when you looked and that no change file names: nothing to do. \`design-principles coverage bump\` prints the commands that move their version forward${all ? ':' : ' (--all lists them).'}`);
+    if (all) for (const o of unchanged) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);
   }
   out(`checked ${summary.checked ?? 0}, review ${summary.review ?? 0}, not-yet ${summary['not-yet'] ?? 0}, not-applicable ${summary['not-applicable'] ?? 0}${summary.legacy ? ` (${summary.legacy} with legacy breaches, baselined)` : ''}`);
   if (errors.length) {
@@ -242,6 +243,50 @@ function refs() {
   return problems.length ? 1 : 0;
 }
 
+/**
+ * A review lens, with the words of every rule it cites. A lens point cites a rule key (`- **DM17.** \`deep-modules.public-surface-only\`:
+ * what to look at here`) and the statement comes from the installed version, so the lens holds only what to look at in this repository.
+ */
+function lens() {
+  const dir = flag('--dir') || COVERAGE_DIR;
+  const target = args[0];
+  if (!target) {
+    console.error('Say which lens: design-principles lens <name in sources.json | path>');
+    return 2;
+  }
+  let files = [target];
+  const sourcesText = readText(path.join(process.cwd(), dir, 'sources.json'));
+  const entry = sourcesText === null ? undefined : (() => { try { return JSON.parse(sourcesText).lenses?.[target]; } catch { return undefined; } })();
+  if (entry !== undefined) files = sourceInfo(entry)?.files ?? [];
+  const keys = new Map(loadAll(packageRoot).flatMap((p) => [...p.rules.map((r) => [r.key, { ...r, retired: false }]), ...p.retired.map((r) => [r.key, { ...r, retired: true }])]));
+  let problems = 0;
+  for (const file of files) {
+    const text = readText(path.resolve(process.cwd(), file));
+    if (text === null) {
+      console.error(`  - ${file} does not exist`);
+      problems += 1;
+      continue;
+    }
+    for (const line of text.split(/\r?\n/)) {
+      out(line);
+      for (const [, key] of line.matchAll(/`([a-z0-9-]+\.[a-z0-9-]+)`/g)) {
+        const rule = keys.get(key);
+        if (!rule) {
+          if (KEY_PATTERN.test(key) && /^\s*(?:[-*]\s+)?(?:\*\*)?[A-Za-z]*\d+[.)]/.test(line)) {
+            console.error(`  - "${key}" is cited by a lens point and is not a rule of the installed version`);
+            problems += 1;
+          }
+          continue;
+        }
+        out(`      > ${rule.statement}${rule.retired ? '  (retired: remove this point)' : ''}${rule.appliesWhen ? `  [applies when ${rule.appliesWhen}]` : ''}`);
+        if (rule.retired) problems += 1;
+      }
+    }
+  }
+  if (problems) console.error(`LENS: ${problems} problem(s)`);
+  return problems ? 1 : 0;
+}
+
 function check() {
   const errors = checkStructure(packageRoot);
   for (const e of errors) console.error(`  - ${e}`);
@@ -251,7 +296,7 @@ function check() {
 }
 
 const command = args.shift();
-const commands = { show: () => show(args[0] ?? ''), list, whatsnew, coverage, refs, check };
+const commands = { show: () => show(args[0] ?? ''), list, whatsnew, coverage, lens, refs, check };
 if (!command || command === '--help' || command === '-h') {
   out(HELP);
   exit(0);

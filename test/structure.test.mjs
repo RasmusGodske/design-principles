@@ -122,3 +122,12 @@ test('a rule with a written stack page has the stack-free sections in its README
   write(dir, 'enforcement/alpha.one/python.md', '# a bare snippet\n');
   assert.match(problems(root).join('\n'), /alpha\.one\/python\.md: frontmatter `status`/);
 });
+
+test('touches in a change file must name rules of that principle', () => {
+  const { root, dir } = fixture();
+  const change = (touches) => `---\ndescription: Initial keyed version.\n${touches}---\n\n## What changed\nx\n## Why\nx\n## How to migrate\nx\n## How to enforce\nx\n`;
+  write(dir, 'changes/next/change.md', change('touches: [alpha.one]\n'));
+  assert.deepEqual(problems(root), []);
+  write(dir, 'changes/next/change.md', change('touches: [alpha.one, alpha.gone]\n'));
+  assert.match(problems(root).join('\n'), /`touches:` names "alpha.gone", which is not a rule of alpha/);
+});

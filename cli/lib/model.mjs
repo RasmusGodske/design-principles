@@ -91,6 +91,21 @@ export function ruleDiff(before, after) {
   return { added, changed, gone };
 }
 
+/**
+ * The keys that change files name in `touches:` for the versions after `looked` (up to the installed one): rules whose
+ * meaning a change moved without moving their text, such as one whose guide was rewritten. Returns a Set.
+ */
+export function touchedSince(principle, looked) {
+  const keys = new Set();
+  for (const v of principle.versions) {
+    if (compare(v, looked) <= 0) continue;
+    const text = readText(path.join(principle.dir, 'changes', v, 'change.md'));
+    if (text === null) continue;
+    for (const key of [splitFrontmatter(text).data.touches ?? []].flat()) keys.add(key);
+  }
+  return keys;
+}
+
 export function loadPrinciple(packageRoot, name) {
   const dir = path.join(principlesDir(packageRoot), name);
   const { versions, hasNext, other } = listVersions(dir);

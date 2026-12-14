@@ -40,7 +40,7 @@ export function changesSince(packageRoot, since = {}) {
       const rules = after && before ? ruleDiff(before, after) : null;
       const text = fs.readFileSync(path.join(p.dir, 'changes', v, 'change.md'), 'utf8');
       const { data, body } = splitFrontmatter(text);
-      out.push({ principle: p.name, version: v, description: data.description ?? '', bump: data.bump ?? null, level, rules, body, file: path.join(p.dir, 'changes', v, 'change.md'), isNew: !from });
+      out.push({ principle: p.name, version: v, description: data.description ?? '', bump: data.bump ?? null, level, rules, touches: [data.touches ?? []].flat(), body, file: path.join(p.dir, 'changes', v, 'change.md'), isNew: !from });
     }
   }
   return out;
