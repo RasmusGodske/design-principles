@@ -1,5 +1,6 @@
 {
   "version": "5.0.3",
+  "package": "A lens point may carry a label (structure#DM17); coverage move changes layout; the format says what legacy means on review.",
   "principles": {
     "acting-on-behalf": "1.0.3",
     "component-packages": "1.0.3",
