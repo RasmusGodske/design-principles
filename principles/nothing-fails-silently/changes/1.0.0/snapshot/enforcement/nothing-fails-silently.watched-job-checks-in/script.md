@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A reviewer reads each watched job for its check-in call, and the monitor for an alert window a little longer than the job's period.
+A reviewer reads each watched job for its check-in call at the end of every run.
 
 ## Not written yet
 

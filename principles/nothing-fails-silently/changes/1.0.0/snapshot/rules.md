@@ -19,9 +19,10 @@ description: Every rule of Nothing Fails Silently, each as one statement with it
 - `nothing-fails-silently.errors-carry-version`: Every error carries the version that raised it.
 - `nothing-fails-silently.errors-carry-actor`: Every error carries an id of who was acting.
 - `nothing-fails-silently.errors-carry-no-personal-data`: No error carries personal or sensitive data.
-- `nothing-fails-silently.outside-check-notices-app-down`: A check that runs outside the app notices when the whole app is down and alerts.
+- `nothing-fails-silently.outside-check-alerts-when-app-down`: A check that runs outside the app alerts when the whole app is down.
 - `nothing-fails-silently.scheduled-job-decided`: Every scheduled job is either watched or marked as not worth watching, with the reason.
-- `nothing-fails-silently.watched-job-checks-in`: A watched job checks in every run, and a missing check-in alerts.
+- `nothing-fails-silently.watched-job-checks-in`: A watched job checks in on every run.
+- `nothing-fails-silently.missing-check-in-alerts`: A missing check-in alerts within a window a little longer than the job's period.
 
 ## Retired
 

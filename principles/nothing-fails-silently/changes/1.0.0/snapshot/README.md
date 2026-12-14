@@ -32,20 +32,21 @@ Alerts people learn to ignore hide the real one. A recurring alert about somethi
 ### You can find where to look
 
 6. **An agent looking at the repository can find where its errors go and how to look into them**: which tracker and project, how to get access, where the outside check lives, and who gets the alerts. The repository need not hold these details itself: it either writes them down, on a page found without being told, or points to where the environment's documentation lives (an operations repository, a knowledge base). Either way, an agent reading the code can always learn about the environment it runs in.
-7. **The tracker's keys and ids are on the project's list of secrets and setup values.** (This is the list of the principle on self-describing secrets.)
+7. **The tracker's keys and ids are on the project's list of secrets and setup values.** (This is the list of [the principle on self-describing secrets](../self-describing-secrets/README.md).)
    Applies when: the project keeps such a list.
 
 ### What an error carries
 
-8. **Every error carries the version that raised it**, so it leads to the exact code (see the principle on versions).
+8. **Every error carries the version that raised it**, so it leads to the exact code (see [the principle on versions](../versions-say-what-they-promise/README.md)).
 9. **Every error carries who was acting**, as an id, never a name or address.
 10. **No error carries personal or sensitive data.** Trackers collect a lot by default (request bodies, headers, user details); it is scrubbed before it leaves.
 
 ### When there is nobody to report
 
-11. **An outside check notices when the whole app is down.** A dead app cannot report its own errors, so something that is not the app asks it, on a schedule, and alerts when it does not answer.
+11. **A check outside the app alerts when the whole app is down.** A dead app cannot report its own errors, so something that is not the app asks it, on a schedule, and alerts when it does not answer.
 12. **Every scheduled job is either watched or marked as not worth watching, with the reason.** Some jobs do not matter, and that is a fine answer; "nobody decided" is not.
-13. **A watched job checks in every run, and a missing check-in alerts.** A job that never starts raises no error; only the absence of its check-in shows it.
+13. **A watched job checks in on every run.**
+14. **A missing check-in alerts**, within a window a little longer than the job's period. A job that never starts raises no error; only the absence of its check-in shows it.
 
 The details (what to group, how to scrub, who to alert, how to keep the outside check outside) are in [the errors guide](errors-guide.md).
 

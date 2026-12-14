@@ -1,11 +1,11 @@
 ---
 type: lookup-reference
-title: 'nothing-fails-silently.outside-check-notices-app-down in Script: not written yet'
+title: 'nothing-fails-silently.outside-check-alerts-when-app-down in Script: not written yet'
 description: 'No check of this rule has been built and proven in Script yet; the idea only.'
 status: not-written-yet
 ---
 
-# nothing-fails-silently.outside-check-notices-app-down in Script
+# nothing-fails-silently.outside-check-alerts-when-app-down in Script
 
 ## The idea
 

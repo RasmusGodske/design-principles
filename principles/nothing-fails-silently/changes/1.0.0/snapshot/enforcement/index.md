@@ -16,16 +16,17 @@ These are suggestions, never implementations: each page shows the shape of a che
 - `nothing-fails-silently.tracker-keys-are-listed`: the list check of the secrets principle, run over the names the error-tracking setup asks for.
 - `nothing-fails-silently.errors-carry-version`: a test that raises a deliberate error with a fake tracker transport and checks the captured event has the version.
 - `nothing-fails-silently.errors-carry-actor`: the same test, checking the actor field is present and is an id.
-- `nothing-fails-silently.outside-check-notices-app-down`: a check that the monitor's definition exists and points at the page named on the errors page.
+- `nothing-fails-silently.outside-check-alerts-when-app-down`: a check that the monitor's definition exists and points at the page named on the errors page.
 - `nothing-fails-silently.scheduled-job-decided`: a check that lists the scheduled jobs from the schedule definitions and fails on one missing from the page.
+- `nothing-fails-silently.missing-check-in-alerts`: a check that reads each watched job's monitor definition and fails when it has no alert, or when its window is shorter than the job's period or far longer than it.
 
 ## Needs review
 
+- `nothing-fails-silently.watched-job-checks-in`: a reviewer reads each watched job for its check-in call at the end of every run.
 - `nothing-fails-silently.real-errors-reach-tracker`: a reviewer reads where the tracker is installed and lists the entry points that bypass it; a test raises a deliberate error at each and looks for it in the tracker.
 - `nothing-fails-silently.new-errors-announced-once`: a reviewer reads the alert rules in the tracker's settings and the page that says who receives them.
 - `nothing-fails-silently.normal-outcome-is-not-an-error`: a reviewer reads the five most frequent error groups of the last month and asks of each whether it is a normal outcome in disguise.
 - `nothing-fails-silently.errors-carry-no-personal-data`: a reviewer reads the scrubbing settings; a test sends fake personal data and fails if it appears in the captured event.
-- `nothing-fails-silently.watched-job-checks-in`: a reviewer reads each watched job for its check-in call, and the monitor for an alert window a little longer than the job's period.
 
 ## Not worth enforcing
 
