@@ -22,7 +22,7 @@ A coding-agent's configuration file (if the harness has one) is **not** the root
 
 Every document on the trail is one of two kinds, and the distinction is what lets a README live without being referenced by a content doc:
 
-- **Index nodes** — `README.md` and `index.md` files. Discoverable *by convention*: a reader who opens a directory knows to read its README. An index node's job is to **delegate scope downward** — name and link its children — not to explain code itself. Index nodes are the branch points of the trail.
+- **Index nodes** — `README.md` files. Discoverable *by convention*: a reader who opens a directory knows to read its README. An index node's job is to **delegate scope downward** — name and link its children — not to explain code itself. Index nodes are the branch points of the trail.
 - **Content nodes** — every other document. Discoverable *only by being referenced*. A content node explains its subject. An unreferenced content node is the orphan the whole discipline exists to prevent.
 
 This is why "a README can exist without an inbound reference" is true but narrow: a README is found by the convention of looking in its directory. A content node has no such convention — references are its *only* route to being found.
@@ -58,9 +58,9 @@ An index node and a content node answer different questions, and mixing them is 
 Reachability gets you *to* a document; navigability lets you decide whether to bother *before* you open it. The rule:
 
 - The **target document** carries its self-description once, in frontmatter (`description`) — see [frontmatter-and-types.md](frontmatter-and-types.md).
-- The **source** that links to it carries only *which* documents it points to and *how they're grouped/ordered*. It does not duplicate the target's description into a hand-written "read this when…" gloss.
+- The **source** that links to it carries only *which* documents it points to and *how they're grouped/ordered*. It does not copy the target's description into a hand-written gloss. The one note a link may carry is a "read when" line, which says when to open it.
 
-Because the description lives once at the target, an index node's reading-map can be **generated** from its children's frontmatter rather than hand-maintained — and it cannot drift per-link, because there is only one copy. Genuine *lateral* cross-references (one content node citing another for context) still carry a sentence of prose explaining the relationship; that's a property of the edge, not a duplicate of the target's identity.
+Because the description lives once at the target, an index node's links and descriptions can be **generated** from its children's frontmatter rather than hand-maintained — and it cannot drift per-link, because there is only one copy. Genuine *lateral* cross-references (one content node citing another for context) still carry a sentence of prose explaining the relationship; that's a property of the edge, not a duplicate of the target's identity.
 
 ## Ecosystems and the owned-discovery test
 
