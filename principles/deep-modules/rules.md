@@ -41,7 +41,7 @@ description: "Every rule of Deep Modules, one statement each, with its stable ke
 - `deep-modules.listeners-in-consumer`: An event listener lives in the module that reacts, never in the module that fires the event.
 - `deep-modules.legacy-not-half-converted`: A module publishes either explicitly or by kind, never both.
 - `deep-modules.legacy-callers-move-with-code`: When old code is migrated into a module, its callers move to the public surface in the same change.
-- `deep-modules.no-cross-module-test-reach`: A module’s tests build their data from the module’s own fixtures, never from another module’s.
+- `deep-modules.no-cross-module-test-reach`: A module’s tests build another module’s data through that module’s creation services or a fixture it offers, never through its factories or internals.
 - `deep-modules.data-class-buckets`: Each data class sits in the bucket of its role: action payload, view or domain value.
 - `deep-modules.readme-promises-tested`: A module’s README promises nothing its tests do not prove.
 - `deep-modules.name-alternative-homes`: A new class is placed only after at least one alternative home was named.
