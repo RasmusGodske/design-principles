@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COVERAGE_DIR, checkCoverage, coverageFile, initCoverage, moveCoverage } from './lib/coverage.mjs';
+import { COVERAGE_DIR, checkCoverage, coverageFile, initCoverage, planMove } from './lib/coverage.mjs';
 import { loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
 import { splitFrontmatter } from './lib/frontmatter.mjs';
 import { findRefs } from './lib/refs.mjs';
@@ -45,7 +45,7 @@ const COVERAGE_HELP = `design-principles coverage: how this repository follows t
   coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists what is out of date (--strict: fails on it)
   coverage init [--dir <dir>] [--flat] write a not-yet file with a placeholder reason for every rule that has none, and an empty
                                       sources.json if there is none; never overwrites a file
-  coverage move --flat|--folders      move the existing files to the flat layout, or into one folder per principle; never overwrites
+  coverage move --flat|--folders      print the git mv commands that take the files to the flat layout, or into one folder per principle (changes nothing)
   coverage --all                      also list, rule by rule, those whose text is unchanged since the file was written
   coverage --review                   the rules marked "review", with their lens
 
@@ -188,9 +188,12 @@ function coverage() {
       console.error('Say which layout: design-principles coverage move --flat  or  --folders');
       return 2;
     }
-    const { moved, kept, problems } = moveCoverage(packageRoot, process.cwd(), { dir, flat: Boolean(flat) });
+    // The CLI changes nothing of the repository's files: it prints the commands, and the repository runs them.
+    const { moves, rmdirs, kept, problems } = planMove(packageRoot, process.cwd(), { dir, flat: Boolean(flat) });
     for (const p of problems) console.error(`  - ${p}`);
-    out(`${moved.length} file(s) moved ${flat ? 'flat into' : 'into principle folders under'} ${dir}/, ${kept} already there.`);
+    for (const m of moves) out(`git mv ${m.from} ${m.to}`);
+    for (const d of rmdirs) out(`rmdir ${d}`);
+    console.error(`${moves.length} file(s) to move ${flat ? 'flat into' : 'into principle folders under'} ${dir}/, ${kept} already there; nothing was changed, run the commands above.`);
     return problems.length ? 1 : 0;
   }
   if (flag('--review')) return reviewList(dir);

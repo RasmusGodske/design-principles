@@ -30,37 +30,39 @@ export function coverageFile(base, principle, key) {
   return null;
 }
 /**
- * Move every coverage file to the other layout: into its principle's folder (`flat: false`) or flat into the coverage folder.
- * Never overwrites; empty principle folders are removed. Returns { moved, kept }.
+ * The moves that take every coverage file to the other layout: into its principle's folder (`flat: false`) or flat into the
+ * coverage folder. Changes nothing: returns { moves: [{from, to}], rmdirs, kept, problems } for the caller to print.
  */
-export function moveCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR, flat = false } = {}) {
+export function planMove(packageRoot, repoRoot, { dir = COVERAGE_DIR, flat = false } = {}) {
   const base = path.join(repoRoot, dir);
-  const moved = [];
-  let kept = 0;
+  const moves = [];
   const problems = [];
-  const principles = loadAll(packageRoot);
-  const owner = new Map(principles.flatMap((p) => [...p.rules, ...p.retired].map((r) => [r.key, p.name])));
+  let kept = 0;
+  const owner = new Map(loadAll(packageRoot).flatMap((p) => [...p.rules, ...p.retired].map((r) => [r.key, p.name])));
+  const rel = (f) => path.relative(repoRoot, f);
   const files = [];
+  const folders = [];
   for (const entry of fs.existsSync(base) ? fs.readdirSync(base, { withFileTypes: true }) : []) {
-    if (entry.isDirectory()) for (const f of fs.readdirSync(path.join(base, entry.name)).filter((n) => n.endsWith('.md'))) files.push(path.join(base, entry.name, f));
-    else if (entry.name.endsWith('.md') && KEY_PATTERN.test(entry.name.slice(0, -3))) files.push(path.join(base, entry.name));
+    if (entry.isDirectory()) {
+      folders.push(path.join(base, entry.name));
+      for (const f of fs.readdirSync(path.join(base, entry.name)).filter((n) => n.endsWith('.md'))) files.push(path.join(base, entry.name, f));
+    } else if (entry.name.endsWith('.md') && KEY_PATTERN.test(entry.name.slice(0, -3))) files.push(path.join(base, entry.name));
   }
+  const targets = new Set();
   for (const file of files) {
     const key = path.basename(file, '.md');
     const principle = owner.get(key);
-    if (!principle) { problems.push(`${path.relative(repoRoot, file)}: "${key}" is not a rule of the installed version, left where it is`); continue; }
+    if (!principle) { problems.push(`${rel(file)}: "${key}" is not a rule of the installed version, left where it is`); continue; }
     const target = flat ? path.join(base, `${key}.md`) : path.join(base, principle, `${key}.md`);
     if (target === file) { kept += 1; continue; }
-    if (fs.existsSync(target)) { problems.push(`${path.relative(repoRoot, file)}: ${path.relative(repoRoot, target)} exists already, left alone`); continue; }
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.renameSync(file, target);
-    moved.push(path.relative(repoRoot, target));
+    if (fs.existsSync(target) || targets.has(target)) { problems.push(`${rel(file)}: ${rel(target)} exists already, not moved`); continue; }
+    targets.add(target);
+    moves.push({ from: rel(file), to: rel(target) });
   }
-  for (const entry of fs.existsSync(base) ? fs.readdirSync(base, { withFileTypes: true }) : []) {
-    const folder = path.join(base, entry.name);
-    if (entry.isDirectory() && fs.readdirSync(folder).length === 0) fs.rmdirSync(folder);
-  }
-  return { moved, kept, problems };
+  // A folder is empty afterwards when everything in it moves out (a flat move empties them; a move into folders empties none).
+  const leaving = new Set(moves.map((m) => path.join(repoRoot, m.from)));
+  const rmdirs = folders.filter((f) => fs.readdirSync(f).every((n) => leaving.has(path.join(f, n)))).map(rel);
+  return { moves, rmdirs, kept, problems };
 }
 
 export const PLACEHOLDER = 'Not looked at yet. Replace this with why it is not yet, and what would close it.';
