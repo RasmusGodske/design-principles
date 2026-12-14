@@ -200,3 +200,13 @@ test('a package change file for the wrong version, a missing bump, or an edited 
   commit(root);
   assert.match(verifyRelease(root, 'main').join('\n'), /`bump` \(patch, minor or major\) says how much the package changes/);
 });
+
+test('the index beside the principle folders is shipped: editing it needs a patch release, editing a principle needs that principle\'s own', () => {
+  const root = baseRepo();
+  write(root, 'principles/README.md', '# Index\n');
+  commit(root);
+  assert.match(verifyRelease(root, 'main').join('\n'), /package\.json: the version is 1\.0\.0, but this change makes the package 1\.0\.1/);
+  assert.equal(run(root, 'release.mjs', 'apply', '--base', 'main').status, 0);
+  commit(root);
+  assert.deepEqual(verifyRelease(root, 'main'), []);
+});

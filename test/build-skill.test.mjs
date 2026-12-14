@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -53,4 +53,17 @@ test('relativeLinks skips URLs, anchors and code fences', () => {
 test('the real repository builds a good skill', () => {
   const zip = buildSkill(path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), path.join(tmp(), 'real.skill'));
   assert.deepEqual(checkSkill(zip), []);
+});
+
+test('--check as a process: exit 0 and OK for a good skill, exit 1 and SKILL for a broken one', () => {
+  const script = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../scripts/build-skill.mjs');
+  const run = (root) => spawnSync(process.execPath, [script, '--check', '--out', path.join(tmp(), 's.skill')], { encoding: 'utf8', env: { ...process.env, DESIGN_PRINCIPLES_ROOT: root } });
+  const root = repo();
+  let r = run(root);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /^OK: .*opens, SKILL\.md is at the top/);
+  write(root, 'skills/design-principles/SKILL.md', SKILL.replace('name: design-principles', 'name: other'));
+  r = run(root);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /^SKILL: 1 problem\(s\)[\s\S]*frontmatter `name` must be design-principles/);
 });

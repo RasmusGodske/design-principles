@@ -117,8 +117,9 @@ export function notes(result) {
 /** Has anything the package ships changed against the base ref (the pull request's base)? */
 export function shippedChangedSince(root, base) {
   try {
-    const out = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`, '--', 'cli', 'skills', '.claude-plugin', 'README.md', 'LICENSE'], { cwd: root, encoding: 'utf8' });
-    return out.split('\n').some((f) => f && f !== '.claude-plugin/plugin.json');
+    const out = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`, '--', 'cli', 'skills', 'principles', '.claude-plugin', 'README.md', 'LICENSE'], { cwd: root, encoding: 'utf8' });
+    // A file inside a principle's folder is that principle's change (it bumps its own version); the index beside the folders is the package's.
+    return out.split('\n').some((f) => f && f !== '.claude-plugin/plugin.json' && !/^principles\/[^/]+\//.test(f));
   } catch {
     return false; // no base to compare with: the keys alone decide
   }

@@ -9,7 +9,7 @@ import { splitFrontmatter } from '../cli/lib/frontmatter.mjs';
 import { loadAll, parseRules } from '../cli/lib/model.mjs';
 import { LEVELS, bump, compare, isVersion, maxLevel } from '../cli/lib/semver.mjs';
 import { readChange, requiredLevel } from '../cli/lib/structure.mjs';
-import { PRINCIPLES, baseLocation, changedFiles as principleFiles } from './principle-changes.mjs';
+import { baseLocation, changedFiles as principleFiles } from './principle-changes.mjs';
 
 const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const gitShow = (root, ref, file) => {
@@ -67,7 +67,7 @@ export function verifyRelease(root, base) {
     levels.push(level);
   }
   // The package: the highest of the principle bumps; a patch for anything else it ships; unchanged otherwise.
-  const shipped = changedFiles.some((f) => /^(cli\/|skills\/|\.claude-plugin\/|README\.md$|LICENSE$)/.test(f) && f !== '.claude-plugin/plugin.json' && !new RegExp(`^${PRINCIPLES}/[^/]+/changes/`).test(f));
+  const shipped = changedFiles.some((f) => /^(cli\/|skills\/|principles\/[^/]+$|\.claude-plugin\/|README\.md$|LICENSE$)/.test(f) && f !== '.claude-plugin/plugin.json');
   const basePkg = JSON.parse(gitShow(root, base, 'package.json') ?? '{"version":"0.0.0"}');
   // A change to the package itself, which no principle's keys show: changes/<version>/change.md at the root.
   let packageLevel = null;

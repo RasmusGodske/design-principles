@@ -1,6 +1,6 @@
 ---
 name: writing-design-principles
-description: How to add or change a design principle in this repository without breaking it — the structure of a principle (principle, framework examples, enforcement), how to word a rule and give it a stable key, when a change is a patch, minor or major, the change file, and the final pass that keeps every project's words out of the text. Read BEFORE touching anything under skills/design-principles/, and before reviewing a change to it.
+description: How to add or change a design principle in this repository without breaking it — the structure of a principle (principle, framework examples, enforcement), how to word a rule and give it a stable key, when a change is a patch, minor or major, the change file, and the final pass that keeps every project's words out of the text. Read BEFORE touching anything under principles/, and before reviewing a change to it.
 ---
 
 # Writing design principles

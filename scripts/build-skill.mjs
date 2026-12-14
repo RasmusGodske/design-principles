@@ -65,7 +65,7 @@ export function checkSkill(zipFile) {
   try {
     execFileSync('unzip', ['-q', zipFile, '-d', dir]);
     const { data } = splitFrontmatter(fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8'));
-    if (data.name !== 'design-principles') problems.push('SKILL.md: frontmatter `name` is design-principles');
+    if (data.name !== 'design-principles') problems.push('SKILL.md: frontmatter `name` must be design-principles');
     if (!data.description) problems.push('SKILL.md: frontmatter needs a `description`');
     for (const file of walk(dir).filter((f) => f.endsWith('.md'))) {
       for (const link of relativeLinks(fs.readFileSync(path.join(dir, file), 'utf8'))) {
