@@ -18,7 +18,7 @@ The on-behalf service gives it one place per action. Entry points stay empty: th
 
 1. **Any action an actor triggers goes through an on-behalf service**, whether it touches an entity (creating a car) or not (sending a mail for someone, starting an import).
 2. **The codebase decides what the actor is.** A user, an actor abstraction with principal and performer, a tenant member: this principle does not prescribe it; the module or codebase defines what an on-behalf service receives, and uses it consistently.
-3. **They mirror the services they guard, one per action**: `CarCreationOnBehalfService` in front of `CarCreationService`, `WelcomeMailSendingOnBehalfService` in front of `WelcomeMailSendingService`.
+3. **They mirror the services they guard, one per entity and action** (an action on no entity, one per action): `CarCreationOnBehalfService` in front of `CarCreationService`, `WelcomeMailSendingOnBehalfService` in front of `WelcomeMailSendingService`.
 4. **Only where an actor acts.** If cars are only removed by a nightly job, there is a `CarDeletionService` and no on-behalf version. An on-behalf service exists exactly when a handler, tool or job acting for someone needs that action.
 5. **They check, then delegate.** An on-behalf service asks the module's [authorization service](authorization-services.md) and the action's own `can_` check, returns the first refusal, passes the actor's limits down, and calls the service it guards. It never queries, writes or sends itself (the rule is owned by [acting on behalf](../acting-on-behalf/README.md), as is the rule that every entry point serving an actor calls one).
 

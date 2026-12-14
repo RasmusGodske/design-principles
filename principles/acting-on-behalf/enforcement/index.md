@@ -21,7 +21,7 @@ These are suggestions, never implementations: the shape of a check, in the stack
 
 ## Needs review
 
-- `acting-on-behalf.actor-never-invented`: a reviewer looks for made-up system users standing in for a missing actor.
+- `acting-on-behalf.actor-never-invented`: a reviewer looks for made-up system users standing in for a missing actor, and for actors of verified callers created on first use.
 - `acting-on-behalf.actor-has-principal-and-performer`: a reviewer checks the actor type carries both principal and performer.
 - `acting-on-behalf.principal-kinds-stated`: a reviewer checks each on-behalf service opens by naming the principals it supports.
 - `acting-on-behalf.skipping-is-visible`: a reviewer checks every bypass of the on-behalf layer is written down in place.

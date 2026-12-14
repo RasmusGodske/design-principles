@@ -16,7 +16,7 @@ description: 'Every rule of acting on behalf as one checkable statement with its
 - `acting-on-behalf.withholdable-parts-explicit`: Each part an on-behalf service may withhold is an explicit base-service argument with no default value.
 - `acting-on-behalf.unopenable-is-not-found`: An actor who may not open a record gets the same answer as for a record that does not exist.
 - `acting-on-behalf.refusals-match-the-page`: A request sent directly gets exactly the refusal the page would have given.
-- `acting-on-behalf.actor-never-invented`: A job that nobody triggered has no actor and never borrows an invented system user.
+- `acting-on-behalf.actor-never-invented`: A job that nobody triggered has no actor and never borrows an invented system user, while a verified external caller is a real actor stored as a row.
 - `acting-on-behalf.actor-has-principal-and-performer`: The actor is one value holding the principal whose permissions apply, plus the performer.
 - `acting-on-behalf.principal-kinds-stated`: Each on-behalf service states which kinds of principal it supports.
 - `acting-on-behalf.skipping-is-visible`: Code that deliberately calls a base service without control or audit says so where a reviewer will see it.
