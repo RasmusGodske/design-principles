@@ -1,29 +1,161 @@
 {
-  "version": "2.0.0",
-  "package": "The principles moved from skills/design-principles/ to principles/; the skill is a short entry point, and a standalone design-principles.skill is built and attached to every release.",
+  "version": "2.0.1",
   "principles": {
-    "acting-on-behalf": "1.0.2",
-    "component-packages": "1.0.1",
-    "concept-families": "1.0.1",
-    "config-and-record": "1.0.1",
-    "data-minimization": "1.0.2",
-    "data-view": "1.1.1",
-    "deep-modules": "1.0.1",
-    "detachable-domain": "1.0.1",
-    "deterministic-tests": "1.0.1",
-    "discoverable-knowledge": "1.0.1",
-    "documentation-placement": "1.1.1",
-    "every-action-through-a-service": "1.1.1",
-    "explicit-events": "1.0.1",
-    "explicit-names": "1.0.1",
-    "framework-and-implementation": "1.0.1",
-    "pure-core-persistent-shell": "1.0.1",
-    "retire-dont-erase": "1.0.1",
-    "safe-deletion": "1.0.1",
-    "single-chokepoint-per-fact": "1.0.1",
-    "testing": "1.0.1",
-    "url-paths-are-a-tree": "1.1.1",
-    "working-agreements": "1.1.1"
+    "acting-on-behalf": "1.0.3",
+    "component-packages": "1.0.2",
+    "concept-families": "1.0.2",
+    "config-and-record": "1.0.2",
+    "data-minimization": "1.0.3",
+    "data-view": "1.1.2",
+    "deep-modules": "1.0.2",
+    "detachable-domain": "1.0.2",
+    "deterministic-tests": "1.0.2",
+    "discoverable-knowledge": "1.0.2",
+    "documentation-placement": "1.1.2",
+    "every-action-through-a-service": "1.1.2",
+    "explicit-events": "1.0.2",
+    "explicit-names": "1.0.2",
+    "framework-and-implementation": "1.0.2",
+    "pure-core-persistent-shell": "1.0.2",
+    "retire-dont-erase": "1.0.2",
+    "safe-deletion": "1.0.2",
+    "single-chokepoint-per-fact": "1.0.2",
+    "testing": "1.0.2",
+    "url-paths-are-a-tree": "1.1.2",
+    "working-agreements": "1.1.2"
   },
-  "changed": []
+  "changed": [
+    {
+      "name": "acting-on-behalf",
+      "from": "1.0.2",
+      "to": "1.0.3",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "component-packages",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "concept-families",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "config-and-record",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "data-minimization",
+      "from": "1.0.2",
+      "to": "1.0.3",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "data-view",
+      "from": "1.1.1",
+      "to": "1.1.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "deep-modules",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only). Some rules have full pages."
+    },
+    {
+      "name": "detachable-domain",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "deterministic-tests",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "discoverable-knowledge",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "documentation-placement",
+      "from": "1.1.1",
+      "to": "1.1.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "every-action-through-a-service",
+      "from": "1.1.1",
+      "to": "1.1.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "explicit-events",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "explicit-names",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "framework-and-implementation",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "pure-core-persistent-shell",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "retire-dont-erase",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "safe-deletion",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "single-chokepoint-per-fact",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "testing",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    },
+    {
+      "name": "url-paths-are-a-tree",
+      "from": "1.1.1",
+      "to": "1.1.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only). Some rules have full pages."
+    },
+    {
+      "name": "working-agreements",
+      "from": "1.1.1",
+      "to": "1.1.2",
+      "description": "Enforcement pages follow one shape; a stack page is written from a proven check or is an honest stub (the idea only)."
+    }
+  ]
 }
