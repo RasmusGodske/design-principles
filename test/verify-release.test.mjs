@@ -36,7 +36,7 @@ test('a pull request that ran the release passes', () => {
 
 test('a changed principle without the release is refused, with the command to run', () => {
   const { root } = repo();
-  fs.rmSync(path.join(root, 'skills/design-principles/alpha/changes/next'), { recursive: true });
+  fs.rmSync(path.join(root, 'principles/alpha/changes/next'), { recursive: true });
   commit(root);
   assert.match(verifyRelease(root, 'main').join('\n'), /still 1\.0\.0.*release:apply/);
 });
@@ -106,7 +106,7 @@ test('verify-release run as a process: exit 0 and OK, exit 1 and VERSIONS, exit 
   r = run(root, 'verify-release.mjs', '--base', 'nowhere');
   assert.equal(r.status, 1);
   assert.match(r.out, /Could not compare with nowhere/);
-  write(root, 'skills/design-principles/alpha/changes/1.0.0/change.md', CHANGE('bump: patch\n'));
+  write(root, 'principles/alpha/changes/1.0.0/change.md', CHANGE('bump: patch\n'));
   commit(root);
   r = run(root, 'verify-release.mjs', '--base', 'main');
   assert.equal(r.status, 1);
@@ -149,4 +149,54 @@ test('release.mjs notes lists what a release changed', () => {
   const notes = run(root, 'release.mjs', 'notes');
   assert.equal(notes.status, 0);
   assert.match(notes.out, /\*\*alpha\*\* 1\.0\.0 → 1\.1\.0: Initial keyed version\./);
+});
+
+const baseRepo = (principlesAt = 'principles') => {
+  const { root } = fixture({ version: '1.0.0', next: false, pkgVersion: '1.0.0' });
+  write(root, 'principles.json', JSON.stringify({ version: '1.0.0', principles: { alpha: '1.0.0' } }));
+  if (principlesAt !== 'principles') {
+    fs.mkdirSync(path.join(root, path.dirname(principlesAt)), { recursive: true });
+    fs.renameSync(path.join(root, 'principles'), path.join(root, principlesAt));
+  }
+  git(root, 'init', '-q', '-b', 'main');
+  git(root, 'add', '-A');
+  git(root, 'commit', '-qm', 'base');
+  git(root, 'checkout', '-qb', 'work');
+  return root;
+};
+const PACKAGE_CHANGE = (bump) => CHANGE(`bump: ${bump}\n`).replace('Initial keyed version.', 'The principles moved to principles/.');
+
+test('principles that only moved folder change no principle: the package change file alone makes a major, and nothing else is asked', () => {
+  const root = baseRepo('skills/design-principles');
+  fs.renameSync(path.join(root, 'skills/design-principles'), path.join(root, 'principles'));
+  write(root, 'skills/design-principles/SKILL.md', '# entry\n');
+  write(root, 'changes/next/change.md', PACKAGE_CHANGE('major'));
+  commit(root);
+  assert.match(verifyRelease(root, 'main').join('\n'), /changes\/next is still there/);
+  const result = apply(root, { baseVersion: '1.0.0' });
+  assert.equal(result.next, '2.0.0');
+  assert.deepEqual(result.principles, []);
+  commit(root);
+  assert.deepEqual(verifyRelease(root, 'main'), []);
+  assert.ok(fs.existsSync(path.join(root, 'changes/2.0.0/change.md')));
+  assert.match(JSON.parse(fs.readFileSync(path.join(root, 'principles.json'), 'utf8')).package, /moved to principles/);
+});
+
+test('a moved principle with an edited file is a changed principle', () => {
+  const root = baseRepo('skills/design-principles');
+  fs.renameSync(path.join(root, 'skills/design-principles'), path.join(root, 'principles'));
+  write(root, 'principles/alpha/README.md', '# Alpha\n\nChanged text.\n');
+  commit(root);
+  assert.match(verifyRelease(root, 'main').join('\n'), /alpha: the principle changed but its version is still 1\.0\.0/);
+});
+
+test('a package change file for the wrong version, a missing bump, or an edited released one is refused', () => {
+  const root = baseRepo();
+  write(root, 'cli/bin.mjs', '// changed\n');
+  write(root, 'changes/3.0.0/change.md', PACKAGE_CHANGE('major'));
+  commit(root);
+  assert.match(verifyRelease(root, 'main').join('\n'), /changes\/3\.0\.0\/change\.md: this change makes the package 2\.0\.0, not 3\.0\.0/);
+  write(root, 'changes/3.0.0/change.md', CHANGE());
+  commit(root);
+  assert.match(verifyRelease(root, 'main').join('\n'), /`bump` \(patch, minor or major\) says how much the package changes/);
 });

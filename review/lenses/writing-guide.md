@@ -3,7 +3,7 @@ type: binding-rule
 title: Lens - the writing guide
 description: Checklist for whether a change follows the structure of a principle - the three parts and where each lives.
 triggers:
-  - skills/design-principles/**
+  - principles/**
   - skills/writing-design-principles/**
 ---
 

@@ -74,15 +74,24 @@ jobs:
           case "$version" in *-*) tag=next;; esac
           npm publish --access public --tag "$tag"
 
-      - name: GitHub release of the version in package.json
+      # The standalone skill is a build output: built from the tagged commit, attached to the release, never committed.
+      - name: GitHub release of the version in package.json, with the standalone skill
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(node -p "require('./package.json').version")
           tag="v$version"
-          if gh release view "$tag" >/dev/null 2>&1; then
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            node scripts/release.mjs notes > release-notes.md
+            gh release create "$tag" --title "Design principles $version" --notes-file release-notes.md
+          else
             echo "$tag is already released."
+          fi
+          if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx design-principles.skill; then
+            echo "$tag already has design-principles.skill."
             exit 0
           fi
-          node scripts/release.mjs notes > release-notes.md
-          gh release create "$tag" --title "Design principles $version" --notes-file release-notes.md
+          src=$(mktemp -d)
+          git archive "$tag" | tar -x -C "$src"
+          DESIGN_PRINCIPLES_ROOT="$src" node scripts/build-skill.mjs --check --out "$RUNNER_TEMP/design-principles.skill"
+          gh release upload "$tag" "$RUNNER_TEMP/design-principles.skill"

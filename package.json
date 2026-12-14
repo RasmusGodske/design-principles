@@ -19,6 +19,7 @@
   "type": "module",
   "files": [
     "cli",
+    "principles",
     "skills",
     "principles.json",
     "docs/coverage-format.md",

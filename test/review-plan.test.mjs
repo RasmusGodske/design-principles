@@ -10,14 +10,14 @@ import { tmp, write } from './helpers.mjs';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('globs: ** crosses folders, * does not', () => {
-  assert.ok(globToRegExp('skills/design-principles/**').test('skills/design-principles/a/b/c.md'));
-  assert.ok(globToRegExp('skills/design-principles/*/rules.md').test('skills/design-principles/deep-modules/rules.md'));
-  assert.ok(!globToRegExp('skills/design-principles/*/rules.md').test('skills/design-principles/a/b/rules.md'));
+  assert.ok(globToRegExp('principles/**').test('principles/a/b/c.md'));
+  assert.ok(globToRegExp('principles/*/rules.md').test('principles/deep-modules/rules.md'));
+  assert.ok(!globToRegExp('principles/*/rules.md').test('principles/a/b/rules.md'));
   assert.ok(globToRegExp('**').test('anything/at/all.md'));
 });
 
 test('this repository: a change to rules.md starts the rule-keys lens, the agnostic lens and the scope lens', () => {
-  const result = plan(repoRoot, ['skills/design-principles/deep-modules/rules.md']);
+  const result = plan(repoRoot, ['principles/deep-modules/rules.md']);
   const names = result.applies.map((a) => path.basename(a.lens));
   assert.deepEqual(names, ['agnostic-text.md', 'correctness-and-scope.md', 'rule-keys.md', 'versions.md', 'writing-guide.md']);
 });

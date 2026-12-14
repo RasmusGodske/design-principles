@@ -4,7 +4,7 @@
 # gitignored file check.local next to this script, one extended-regex alternation per line.
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
-root="$here/skills/design-principles"
+root="$here/principles"
 stack='laravel|eloquent|\bphp\b|\bpest\b|phpunit|artisan|inertia|\bvue\b|spatie|composer\.json|ServiceProvider|PHPArkitect|\bapp/|App\\\\|django|fastapi|\brails\b|nestjs|spring boot|findOrFail|firstOrFail|firstOrCreate|updateOrCreate|PropsData|\bprops\b'
 project='this repo|in this codebase|this is us|\bour (team|codebase|product|company)\b|20[0-9]{2}-[0-9]{2}|\+45 ?[0-9]|\bdkk\b|\bkr\.|\bcvr\b|mitid|competition|gamification'
 if [ -f "$here/check.local" ]; then

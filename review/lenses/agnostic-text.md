@@ -3,7 +3,7 @@ type: binding-rule
 title: Lens - agnostic text
 description: Checklist for whether a change to principle text keeps the core free of any project and any tech stack, and understandable to a stranger.
 triggers:
-  - skills/design-principles/**
+  - principles/**
 ---
 
 # Lens: agnostic text
