@@ -29,7 +29,7 @@
       "name": "acting-on-behalf",
       "from": "1.0.3",
       "to": "2.0.0",
-      "description": "A verified external caller (a signed webhook, the holder of a valid public link) is a real actor of its own, and actors that are not people are stored rows, never created on first use."
+      "description": "A verified external caller (a signed webhook, the holder of a valid public link) is a real actor of its own; actors that are not people are stored rows, never created on first use."
     },
     {
       "name": "every-action-through-a-service",
