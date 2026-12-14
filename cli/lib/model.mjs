@@ -71,6 +71,26 @@ export function listVersions(principleDir) {
   };
 }
 
+/** The rules of a principle as of a released version (its snapshot), as a Map key -> text; null when there is no snapshot. */
+export function snapshotRules(principle, version) {
+  const text = readText(path.join(principle.dir, 'changes', version, 'snapshot', 'rules.md'));
+  if (text === null) return null;
+  return ruleTexts(parseRules(splitFrontmatter(text).body).rules);
+}
+
+/** A Map key -> the words that matter for review: the statement and its "Applies when" line. */
+export function ruleTexts(rules) {
+  return new Map(rules.map((r) => [r.key, `${r.statement}${r.appliesWhen ? `\nApplies when: ${r.appliesWhen}` : ''}`]));
+}
+
+/** What changed between two sets of rule texts: keys added, keys whose text differs, keys gone. */
+export function ruleDiff(before, after) {
+  const added = [...after.keys()].filter((k) => !before.has(k));
+  const changed = [...after.keys()].filter((k) => before.has(k) && before.get(k) !== after.get(k));
+  const gone = [...before.keys()].filter((k) => !after.has(k));
+  return { added, changed, gone };
+}
+
 export function loadPrinciple(packageRoot, name) {
   const dir = path.join(principlesDir(packageRoot), name);
   const { versions, hasNext, other } = listVersions(dir);

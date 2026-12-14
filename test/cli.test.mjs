@@ -62,6 +62,29 @@ test('show: an "Applies when" line under a rule is printed, and an indented line
   assert.match(run(['show', 'alpha'], { root }).out, /alpha\.one: .*\[applies when the project has a frontend\.\]/);
 });
 
+test('whatsnew: majors first, rules touched named, --major leaves out patches that touch no rule, paths only on request', () => {
+  const { root, dir } = fixture({ keys: ['alpha.one', 'alpha.two'], version: '1.0.0', next: false });
+  const snap = (v, keys, words = 'The statement of') => {
+    write(dir, `changes/${v}/change.md`, CHANGE());
+    write(dir, `changes/${v}/snapshot/rules.md`, `---\ntype: lookup-reference\ntitle: R\ndescription: R.\n---\n\n## Rules\n${keys.map((k) => `- \`${k}\`: ${words} ${k} in a full sentence.`).join('\n')}\n\n## Retired\n`);
+  };
+  snap('1.0.0', ['alpha.one']);
+  snap('1.0.1', ['alpha.one']);
+  snap('1.1.0', ['alpha.one', 'alpha.two']);
+  snap('2.0.0', ['alpha.one', 'alpha.two'], 'A stricter statement of');
+  const all = run(['whatsnew', '--since', 'alpha=0.0.1'], { root }).out;
+  assert.ok(all.indexOf('alpha 2.0.0 (major)') < all.indexOf('alpha 1.1.0 (minor)'));
+  assert.ok(all.indexOf('alpha 1.1.0 (minor)') < all.indexOf('alpha 1.0.1 (patch)'));
+  assert.match(all, /alpha 1\.0\.1 \(patch\).*\n    rules: no rule text changed/);
+  assert.match(all, /alpha 1\.1\.0 \(minor\).*\n    rules: 1 new/);
+  assert.match(all, /alpha 2\.0\.0 \(major\).*\n    rules: 2 text changed/);
+  assert.doesNotMatch(all, /change\.md/);
+  const major = run(['whatsnew', '--since', 'alpha=0.0.1', '--major'], { root }).out;
+  assert.doesNotMatch(major, /1\.0\.1/);
+  assert.match(major, /1 patch change\(s\) that touch no rule not shown/);
+  assert.match(run(['whatsnew', '--since', 'alpha=1.0.0', '--paths'], { root }).out, /change\.md/);
+});
+
 test('show: an unknown key fails with a hint; a retired key says so; a principle lists its rules', () => {
   const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
   const unknown = run(['show', 'alpha.nope'], { root });
@@ -86,7 +109,7 @@ test('whatsnew: change files newer than what the repository last looked at', () 
   coverage(repo, { 'alpha.one': file('review', 'lens: structure\n') });
   const r = run(['whatsnew'], { root, cwd: repo });
   assert.equal(r.code, 0);
-  assert.match(r.out, /alpha 1\.1\.0: A new rule about modules\./);
+  assert.match(r.out, /alpha 1\.1\.0 \(minor\): A new rule about modules\./);
   assert.doesNotMatch(r.out, /alpha 1\.0\.0/);
 });
 
@@ -94,7 +117,7 @@ test('whatsnew: with no coverage everything is listed; with nothing newer, nothi
   const { root } = released();
   const r = run(['whatsnew'], { root });
   assert.match(r.out, /No design-principle-coverage\/ here/);
-  assert.match(r.out, /alpha 1\.0\.0: Initial keyed version\./);
+  assert.match(r.out, /alpha 1\.0\.0 \(major\): Initial keyed version\./);
   assert.match(run(['whatsnew', '--since', 'alpha=1.0.0'], { root }).out, /Nothing new\./);
 });
 
@@ -112,7 +135,7 @@ test('whatsnew --latest: compares with the newest published version', () => {
   write(latest.root, 'package.json', JSON.stringify({ name: '@x/design-principles', version: '1.2.0' }));
   const r = run(['whatsnew', '--latest'], { root: installed.root, env: { DESIGN_PRINCIPLES_LATEST_ROOT: latest.root } });
   assert.match(r.out, /installed 1\.0\.0, latest 1\.2\.0 {2}\(update the dependency/);
-  assert.match(r.out, /alpha 1\.1\.0: Newer rule\./);
+  assert.match(r.out, /alpha 1\.1\.0 \(minor\): Newer rule\./);
 });
 
 test('coverage: a complete, honest repository passes', () => {
@@ -136,8 +159,8 @@ test('coverage: the spaced spelling of a status still passes, with a warning tha
   });
   const r = run(['coverage'], { root, cwd: repo });
   assert.equal(r.code, 0, r.err);
-  assert.match(r.err, /2 warning\(s\)/);
-  assert.match(r.err, /status "not yet" is spelled "not-yet" now/);
+  assert.match(r.err, /1 warning\(s\)/);
+  assert.match(r.err, /2 file\(s\) spell a status with a space/);
   assert.match(r.out, /not-yet 1, not-applicable 1/);
 });
 
@@ -269,7 +292,7 @@ test('whatsnew: flat coverage files record the versions too, so older changes ar
   const repo = tmp();
   write(repo, 'design-principle-coverage/alpha.one.md', file('not-yet', '', 'Not guarded yet: nothing checks it.'));
   const r = run(['whatsnew'], { root, cwd: repo });
-  assert.match(r.out, /alpha 1\.1\.0: A new rule about modules\./);
+  assert.match(r.out, /alpha 1\.1\.0 \(minor\): A new rule about modules\./);
   assert.doesNotMatch(r.out, /alpha 1\.0\.0/);
 });
 
@@ -327,9 +350,23 @@ test('coverage: a lens whose file is missing fails; a file naming a stale or fut
   let r = run(['coverage'], { root, cwd: repo });
   assert.match(r.err, /review lens "structure" points at lenses\/missing\.md, which does not exist/);
   coverage(repo, { 'alpha.one': file('review', 'lens: structure\n', undefined, '1.0.0'), 'alpha.two': file('review', 'lens: structure\n', undefined, '3.0.0') });
-  r = run(['coverage'], { root, cwd: repo });
+  r = run(['coverage', '--all'], { root, cwd: repo });
   assert.match(r.out, /alpha\.one {2}looked at 1\.0\.0, installed 1\.1\.0/);
   assert.match(r.err, /version 3\.0\.0 is newer than the installed alpha 1\.1\.0/);
+});
+
+test('coverage: the to-do says which rules changed their text since the file was written, and counts the rest', () => {
+  const { root, dir } = released();
+  write(dir, 'changes/1.1.0/change.md', CHANGE());
+  write(dir, 'changes/1.1.0/snapshot/README.md', '# Alpha\n');
+  write(dir, 'rules.md', fs.readFileSync(path.join(dir, 'rules.md'), 'utf8').replace('The statement of alpha.one in a full sentence.', 'A stricter statement of alpha.one in a full sentence.'));
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure\n', undefined, '1.0.0'), 'alpha.two': file('review', 'lens: structure\n', undefined, '1.0.0') });
+  write(repo, 'lenses/structure.md', '# S\n');
+  const r = run(['coverage'], { root, cwd: repo });
+  assert.match(r.out, /1 whose text changed or that are new since then \(read these\):\n {2}alpha\.one {2}looked at 1\.0\.0, installed 1\.1\.0 {2}\(text changed\)/);
+  assert.match(r.out, /1 whose text is the same as when you looked.*\n {2}alpha: 1/);
+  assert.doesNotMatch(r.out, /alpha\.two {2}looked/);
 });
 
 test('coverage: a stale reviewed version is an upgrade to-do, and fails only with --strict', () => {

@@ -29,7 +29,7 @@ const HELP = `design-principles ${pkg.version}
 
   show <key|principle> [--enforcement]   a rule by key (statement, how it is checked) or a principle (its page and rules)
   list [--retired]                       every principle with its version and rule keys
-  whatsnew [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at
+  whatsnew [--major] [--paths] [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at, majors first; --major leaves out patches that touch no rule; --paths adds each change file's path
                                          (--latest: against the newest published version, fetched with npm)
   coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules; lists what is out of date
   coverage init [--dir <dir>] [--flat]   write a not-yet file (placeholder reason) for every rule that has none, and an empty
@@ -45,6 +45,7 @@ const COVERAGE_HELP = `design-principles coverage: how this repository follows t
   coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists what is out of date (--strict: fails on it)
   coverage init [--dir <dir>] [--flat] write a not-yet file with a placeholder reason for every rule that has none, and an empty
                                       sources.json if there is none; never overwrites a file
+  coverage --all                      also list, rule by rule, those whose text is unchanged since the file was written
   coverage --review                   the rules marked "review", with their lens
 
 Statuses: checked, review, not-yet, not-applicable. The format is in docs/coverage-format.md of the package
@@ -137,7 +138,17 @@ function whatsnew() {
     out(`No ${COVERAGE_DIR}/ here, so everything in the installed version is listed. Pass --since <principle>=<version> to narrow it.`);
   }
   if (changes.length === 0) out('Nothing new.');
-  for (const c of changes) out(`${c.principle} ${c.version}${c.bump ? ` (${c.bump})` : ''}: ${c.description}\n    ${path.relative(process.cwd(), c.file)}`);
+  // A change matters when it is a major or a minor, or when it touches the text of a rule; the rest is patch noise.
+  const touches = (c) => !c.rules || c.rules.added.length + c.rules.changed.length + c.rules.gone.length > 0;
+  const matters = (c) => c.level !== 'patch' || touches(c);
+  const shown = flag('--major') ? changes.filter(matters) : changes;
+  const order = { major: 0, minor: 1, patch: 2 };
+  for (const c of [...shown].sort((a, b) => order[a.level] - order[b.level])) {
+    const r = c.rules;
+    const rules = !r ? '' : !touches(c) ? 'no rule text changed' : [r.added.length && `${r.added.length} new`, r.changed.length && `${r.changed.length} text changed`, r.gone.length && `${r.gone.length} retired`].filter(Boolean).join(', ');
+    out(`${c.principle} ${c.version} (${c.level}): ${c.description}${rules ? `\n    rules: ${rules}` : ''}${flag('--paths') ? `\n    ${path.relative(process.cwd(), c.file)}` : ''}`);
+  }
+  if (shown.length < changes.length) out(`(${changes.length - shown.length} patch change(s) that touch no rule not shown; leave out --major to list them)`);
   return 0;
 }
 
@@ -163,6 +174,7 @@ function coverage() {
   }
   const dir = flag('--dir') || COVERAGE_DIR;
   const strict = flag('--strict');
+  const all = flag('--all');
   if (args[0] === 'init') {
     const { created, kept } = initCoverage(packageRoot, process.cwd(), { dir, flat: Boolean(flag('--flat')) });
     out(`${created.length} file(s) written, ${kept} already there and left alone. Each new rule file is not-yet with a placeholder reason: replace it.`);
@@ -180,8 +192,22 @@ function coverage() {
     for (const w of warnings) console.error(`  - ${w}`);
   }
   if (outdated.length) {
+    // The rules whose text changed (or that are new) since the file was written need a look; the rest only follow a version that changed elsewhere.
+    const needs = outdated.filter((o) => o.what !== 'same');
+    const same = outdated.filter((o) => o.what === 'same');
     out(`${outdated.length} rule(s) last looked at against an older version (an upgrade to-do list):`);
-    for (const o of outdated) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);
+    if (needs.length) out(`${needs.length} whose text changed or that are new since then (read these):`);
+    for (const o of needs) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}${o.what === 'changed' ? '  (text changed)' : o.what === 'new' ? '  (new text)' : ''}`);
+    if (same.length) {
+      out(`${same.length} whose text is the same as when you looked; the principle changed around them (\`design-principles whatsnew --major\` says what), so a look is only for a major:`);
+      if (all) for (const o of same) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);
+      else {
+        const per = {};
+        for (const o of same) per[o.principle] = (per[o.principle] ?? 0) + 1;
+        for (const [name, n] of Object.entries(per).sort()) out(`  ${name}: ${n}`);
+        out('  (--all lists each rule)');
+      }
+    }
   }
   out(`checked ${summary.checked ?? 0}, review ${summary.review ?? 0}, not-yet ${summary['not-yet'] ?? 0}, not-applicable ${summary['not-applicable'] ?? 0}${summary.legacy ? ` (${summary.legacy} with legacy breaches, baselined)` : ''}`);
   if (errors.length) {
