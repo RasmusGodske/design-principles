@@ -1,5 +1,5 @@
 {
-  "version": "3.0.1",
+  "version": "4.0.0",
   "principles": {
     "acting-on-behalf": "1.0.3",
     "component-packages": "1.0.2",
@@ -7,10 +7,10 @@
     "config-and-record": "1.0.2",
     "data-minimization": "1.0.3",
     "data-view": "1.1.2",
-    "deep-modules": "2.0.0",
+    "deep-modules": "2.0.1",
     "detachable-domain": "1.0.2",
     "deterministic-tests": "1.0.2",
-    "discoverable-knowledge": "1.0.2",
+    "discoverable-knowledge": "1.0.3",
     "documentation-placement": "1.1.2",
     "every-action-through-a-service": "1.1.2",
     "explicit-events": "1.0.2",
@@ -22,7 +22,26 @@
     "single-chokepoint-per-fact": "1.0.2",
     "testing": "1.0.2",
     "url-paths-are-a-tree": "1.1.2",
-    "working-agreements": "1.1.2"
+    "working-agreements": "2.0.0"
   },
-  "changed": []
+  "changed": [
+    {
+      "name": "deep-modules",
+      "from": "2.0.0",
+      "to": "2.0.1",
+      "description": "The guide on directories names the root agreements index `working-agreements/README.md`."
+    },
+    {
+      "name": "discoverable-knowledge",
+      "from": "1.0.2",
+      "to": "1.0.3",
+      "description": "A link may carry one note, a \"read when\" line; index nodes are `README.md` files, as documentation placement says."
+    },
+    {
+      "name": "working-agreements",
+      "from": "1.1.2",
+      "to": "2.0.0",
+      "description": "The root index of agreements is `working-agreements/README.md`, like every other index; `index.md` is no longer named."
+    }
+  ]
 }
