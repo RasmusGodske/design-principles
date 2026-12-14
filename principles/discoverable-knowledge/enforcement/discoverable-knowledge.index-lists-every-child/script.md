@@ -1,18 +1,16 @@
 ---
-type: how-to-guide
-title: discoverable-knowledge.index-lists-every-child — Script sketch
-description: How a check for discoverable-knowledge.index-lists-every-child can be shaped with Script tooling.
+type: lookup-reference
+title: 'discoverable-knowledge.index-lists-every-child in Script: not written yet'
+description: 'No check of this rule has been built and proven in Script yet; the idea only.'
+status: not-written-yet
 ---
 
-# discoverable-knowledge.index-lists-every-child — Script sketch
+# discoverable-knowledge.index-lists-every-child in Script
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
 A lint script over the markdown files (Node, Python or shell; the shape is the same). It reads frontmatter and links with a small parser or a regular expression.
 
-```js
-for (const dir of directoriesWithIndex()) {
-  const links = new Set(localMarkdownLinks(indexOf(dir)));
-  for (const f of siblingsAndChildIndexes(dir)) if (!links.has(f)) fail(indexOf(dir), `does not link ${f}`);
-}
-```
+## Not written yet
+
+No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

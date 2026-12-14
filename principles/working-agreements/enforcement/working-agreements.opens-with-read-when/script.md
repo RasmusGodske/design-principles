@@ -1,16 +1,16 @@
 ---
-type: how-to-guide
-title: working-agreements.opens-with-read-when — Script sketch
-description: How a check for working-agreements.opens-with-read-when can be shaped with Script tooling.
+type: lookup-reference
+title: 'working-agreements.opens-with-read-when in Script: not written yet'
+description: 'No check of this rule has been built and proven in Script yet; the idea only.'
+status: not-written-yet
 ---
 
-# working-agreements.opens-with-read-when — Script sketch
+# working-agreements.opens-with-read-when in Script
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
 A lint script over the markdown files (Node, Python or shell; the shape is the same). It reads frontmatter and links with a small parser or a regular expression.
 
-```js
-const own = firstLineAfterTitle(f).replace(/^\*\*Read (when|always):\*\*\s*/i, '');
-for (const idx of indexesLinking(f)) if (!linkText(idx, f).toLowerCase().includes(own.toLowerCase().slice(0, 60))) fail(f, `differs in ${idx}`);
-```
+## Not written yet
+
+No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

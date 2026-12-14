@@ -1,24 +1,16 @@
 ---
 type: lookup-reference
-title: deep-modules.readme-present in Laravel
-description: "Walk app/Modules, including nested Modules folders."
+title: 'deep-modules.readme-present in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # deep-modules.readme-present in Laravel
 
+## The idea
+
 Walk app/Modules, including nested Modules folders.
 
-```php
-it('gives every module a README', function () {
-    $dirs = collect(File::directories(app_path('Modules')));
-    $missing = [];
-    while ($dirs->isNotEmpty()) {
-        $dir = $dirs->shift();
-        if (! file_exists("$dir/README.md")) { $missing[] = $dir; }
-        if (is_dir("$dir/Modules")) {
-            $dirs = $dirs->merge(File::directories("$dir/Modules"));
-        }
-    }
-    expect($missing)->toBeEmpty();
-});
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

@@ -1,16 +1,16 @@
 ---
 type: lookup-reference
-title: pure-core-persistent-shell.core-takes-and-returns-data in Laravel
-description: "The same PHPStan idea as for service signatures, scoped to the core namespace."
+title: 'pure-core-persistent-shell.core-takes-and-returns-data in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # pure-core-persistent-shell.core-takes-and-returns-data in Laravel
 
+## The idea
+
 The same PHPStan idea as for service signatures, scoped to the core namespace.
 
-```php
-// getNodeType(): ClassMethod; in classes under ...\\Core\\
-// fail when a parameter or return type is a subtype of Illuminate\\Database\\Eloquent\\Model, Builder or Collection<Model>
-$model = new ObjectType(\Illuminate\Database\Eloquent\Model::class);
-if ($model->isSuperTypeOf($scope->getFunctionType($param->type, false, false))->yes()) { /* report */ }
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

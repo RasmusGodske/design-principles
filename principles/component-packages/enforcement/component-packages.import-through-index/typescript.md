@@ -1,18 +1,16 @@
 ---
-type: how-to-guide
-title: component-packages.import-through-index — TypeScript sketch
-description: How a check for component-packages.import-through-index can be shaped with TypeScript tooling.
+type: lookup-reference
+title: 'component-packages.import-through-index in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# component-packages.import-through-index — TypeScript sketch
+# component-packages.import-through-index in TypeScript
 
-A suggestion for the shape of the check, not an implementation.
-
-```js
-// the app's eslint.config.js
-{ rules: { 'no-restricted-imports': ['error', { patterns: [{
-    group: ['**/components/*/*', '!**/components/*/*.fixtures', '!**/components/*/*.harness'],
-    message: 'Import the component folder, not a file in it.' }] }] } }
-```
+## The idea
 
 Inside the package, a short script walks the same rule over relative imports.
+
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

@@ -1,17 +1,16 @@
 ---
-type: how-to-guide
-title: testing.roots-are-named — Laravel sketch
-description: How a check for testing.roots-are-named can be shaped with Laravel tooling.
+type: lookup-reference
+title: 'testing.roots-are-named in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# testing.roots-are-named — Laravel sketch
+# testing.roots-are-named in Laravel
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
-```php
-it('the test tree has only declared top-level folders', function () {
-    $allowed = ['App', 'Tooling', 'Packages', 'Interface', 'Conventions', 'Legacy'];
-    $found = collect(Finder::create()->directories()->depth(0)->in(base_path('tests')))->map->getFilename();
-    expect($found->diff($allowed)->all())->toBe([]);
-});
-```
+The rule's own check, as the README says: Every top-level folder of the test tree is a declared source root or a declared kind.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

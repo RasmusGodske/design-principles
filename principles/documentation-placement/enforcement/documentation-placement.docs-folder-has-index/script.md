@@ -1,19 +1,16 @@
 ---
-type: how-to-guide
-title: documentation-placement.docs-folder-has-index — Script sketch
-description: How a check for documentation-placement.docs-folder-has-index can be shaped with Script tooling.
+type: lookup-reference
+title: 'documentation-placement.docs-folder-has-index in Script: not written yet'
+description: 'No check of this rule has been built and proven in Script yet; the idea only.'
+status: not-written-yet
 ---
 
-# documentation-placement.docs-folder-has-index — Script sketch
+# documentation-placement.docs-folder-has-index in Script
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
 A lint script over the markdown files (Node, Python or shell; the shape is the same).
 
-```js
-for (const dir of docsDirs()) {
-  const idx = ['README.md', 'index.md'].map((n) => path.join(dir, n)).find(existsSync);
-  if (!idx) { fail(dir, 'no index'); continue; }
-  for (const f of readdirSync(dir)) if (f !== path.basename(idx) && !read(idx).includes(f)) fail(idx, `does not list ${f}`);
-}
-```
+## Not written yet
+
+No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

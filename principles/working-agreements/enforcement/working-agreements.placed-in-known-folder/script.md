@@ -1,20 +1,16 @@
 ---
-type: how-to-guide
-title: working-agreements.placed-in-known-folder — Script sketch
-description: How a check for working-agreements.placed-in-known-folder can be shaped with Script tooling.
+type: lookup-reference
+title: 'working-agreements.placed-in-known-folder in Script: not written yet'
+description: 'No check of this rule has been built and proven in Script yet; the idea only.'
+status: not-written-yet
 ---
 
-# working-agreements.placed-in-known-folder — Script sketch
+# working-agreements.placed-in-known-folder in Script
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
 A lint script over the markdown files (Node, Python or shell; the shape is the same). It reads frontmatter and links with a small parser or a regular expression.
 
-```js
-// agreements are files named *.md under any folder called working-agreements
-const found = globSync('**/working-agreements/**/*.md', { exclude: (p) => p.includes('node_modules') });
-for (const f of found) {
-  const ok = /^working-agreements\/[^/]+\.md$/.test(f) || /\/working-agreements\/[^/]+\.md$/.test(f);
-  if (!ok) fail(f, 'agreement in an unexpected place');
-}
-```
+## Not written yet
+
+No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

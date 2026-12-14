@@ -1,16 +1,16 @@
 ---
-type: how-to-guide
-title: component-packages.component-has-index — TypeScript sketch
-description: How a check for component-packages.component-has-index can be shaped with TypeScript tooling.
+type: lookup-reference
+title: 'component-packages.component-has-index in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# component-packages.component-has-index — TypeScript sketch
+# component-packages.component-has-index in TypeScript
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
-```js
-import { readdirSync, existsSync } from 'node:fs';
-for (const dir of readdirSync('packages/ui/components', { withFileTypes: true }).filter((d) => d.isDirectory())) {
-  if (!existsSync(`packages/ui/components/${dir.name}/index.ts`)) { console.error('no index:', dir.name); process.exitCode = 1; }
-}
-```
+The rule's own check, as the README says: Each folder directly under a component directory contains an index file.
+
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

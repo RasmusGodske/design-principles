@@ -40,6 +40,17 @@ test('show: a rule by key, with the principle and its enforcement section', () =
   assert.match(r.out, /enforcement: not worth enforcing/);
 });
 
+test('show: lists the guides of a rule and marks a stub as the idea only', () => {
+  const { root, dir } = fixture({ version: '1.0.0', next: false });
+  write(dir, 'enforcement/index.md', '---\ntype: lookup-reference\ntitle: E\ndescription: E.\n---\n\n## Easy to check mechanically\n- `alpha.one`: x\n\n## Not worth enforcing\n- `alpha.two`: x\n');
+  write(dir, 'enforcement/alpha.one/README.md', '# one\n');
+  write(dir, 'enforcement/alpha.one/rust.md', '---\nstatus: not-written-yet\n---\n\n## The idea\n\nx\n');
+  write(dir, 'enforcement/alpha.one/laravel.md', '---\nstatus: written\n---\n');
+  const r = run(['show', 'alpha.one'], { root });
+  assert.match(r.out, /laravel\.md, .*rust\.md \(not written yet: the idea only\)/);
+  assert.doesNotMatch(r.out, /laravel\.md \(not written/);
+});
+
 test('show: an unknown key fails with a hint; a retired key says so; a principle lists its rules', () => {
   const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
   const unknown = run(['show', 'alpha.nope'], { root });

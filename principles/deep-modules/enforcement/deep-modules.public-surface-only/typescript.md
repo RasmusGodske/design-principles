@@ -1,22 +1,16 @@
 ---
 type: lookup-reference
-title: deep-modules.public-surface-only in TypeScript
-description: "dependency-cruiser: a file may import from another module only through its index."
+title: 'deep-modules.public-surface-only in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
 # deep-modules.public-surface-only in TypeScript
 
+## The idea
+
 dependency-cruiser: a file may import from another module only through its index.
 
-```ts
-// .dependency-cruiser.cjs
-forbidden: [{
-  name: 'module-public-surface-only',
-  severity: 'error',
-  from: { path: '^src/modules/([^/]+)/' },
-  to: {
-    path: '^src/modules/[^/]+/',
-    pathNot: ['^src/modules/$1/', '^src/modules/[^/]+/index\\.ts$'],
-  },
-}]
-```
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

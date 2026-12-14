@@ -1,17 +1,16 @@
 ---
 type: lookup-reference
-title: 'single-chokepoint-per-fact.no-raw-queries-changing-data in Laravel'
-description: 'A suggested shape for checking this rule in Laravel.'
+title: 'single-chokepoint-per-fact.no-raw-queries-changing-data in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # single-chokepoint-per-fact.no-raw-queries-changing-data in Laravel
 
+## The idea
+
 A Pest test scanning source for raw write calls.
 
-```php
-it('changes data only through services', function () {
-    $hits = grep('/DB::(statement|insert|update|delete)\(|->(?:whereRaw|updateRaw)\(/', app_path(),
-        except: ['Services', 'Migrations']);
-    expect($hits)->toBeEmpty();
-});
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

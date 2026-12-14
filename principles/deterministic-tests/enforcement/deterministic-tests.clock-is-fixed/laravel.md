@@ -1,22 +1,16 @@
 ---
-type: how-to-guide
-title: deterministic-tests.clock-is-fixed — Laravel sketch
-description: How a check for deterministic-tests.clock-is-fixed can be shaped with Laravel tooling.
+type: lookup-reference
+title: 'deterministic-tests.clock-is-fixed in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# deterministic-tests.clock-is-fixed — Laravel sketch
+# deterministic-tests.clock-is-fixed in Laravel
 
-A suggestion for the shape of the check, not an implementation.
-
-```php
-// tests/Concerns/ControlsInputs.php, called from setUp()
-$this->travelTo(Carbon::create(2030, 1, 16, 12));   // fixed weekday, mid-month, midday
-```
+## The idea
 
 Ban the uncontrolled readers with a Pest architecture expectation:
 
-```php
-arch('the system clock is read through now()')
-    ->expect(['time', 'date', 'strtotime', 'DateTime', 'DateTimeImmutable'])
-    ->not->toBeUsed();   // scope it to the code under test and to tests; adjust to taste
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

@@ -1,20 +1,16 @@
 ---
-type: how-to-guide
-title: deterministic-tests.randomness-is-seeded — Laravel sketch
-description: How a check for deterministic-tests.randomness-is-seeded can be shaped with Laravel tooling.
+type: lookup-reference
+title: 'deterministic-tests.randomness-is-seeded in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# deterministic-tests.randomness-is-seeded — Laravel sketch
+# deterministic-tests.randomness-is-seeded in Laravel
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
-```php
-// in setUp()
-fake()->seed(crc32(static::class.'::'.$this->name()));
-```
+The rule's own check, as the README says: The base test case seeds fake data per test, and tests and factories avoid generators that cannot be seeded.
 
-```php
-arch('no unseedable randomness')
-    ->expect(['random_int', 'rand', 'mt_rand', 'shuffle'])
-    ->not->toBeUsed();   // Collection::random() / Arr::random() need a grep: they are method calls
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

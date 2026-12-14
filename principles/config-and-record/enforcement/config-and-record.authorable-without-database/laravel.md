@@ -1,25 +1,18 @@
 ---
-type: binding-rule
-title: config-and-record.authorable-without-database — Laravel
-description: A sketch of the check for config-and-record.authorable-without-database in Laravel; adapt names and paths to the project.
+type: lookup-reference
+title: 'config-and-record.authorable-without-database in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# config-and-record.authorable-without-database — Laravel
+# config-and-record.authorable-without-database in Laravel
+
+## The idea
 
 A plain unit test that deliberately does not boot the application, so any database access fails loudly.
 
-```php
-// tests/Authoring/ReportTemplateGraphTest.php  (extends PHPUnit\Framework\TestCase, not the app TestCase)
-it('builds and validates a report template graph without a database', function () {
-    $graph = ReportTemplateGraph::of(
-        ReportTemplate::named('quarterly-summary', groupBy: 'region', columns: ['net-revenue', 'order-count']),
-        Column::named('net-revenue'),
-        Column::named('order-count'),
-        Column::named('region'),
-    );
-
-    expect($graph->validate())->toBeEmpty();   // every reference resolves by key
-});
-```
-
 In `tests/Pest.php`, bind only the framework-booting `TestCase` to feature folders (`pest()->extend(Tests\TestCase::class)->in('Feature')`) and leave `tests/Authoring` unbound.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

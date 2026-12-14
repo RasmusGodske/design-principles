@@ -1,21 +1,16 @@
 ---
-type: binding-rule
-title: data-minimization.fixtures-scrubbed — Python
-description: A sketch of the check for data-minimization.fixtures-scrubbed in Python; adapt names and paths to the project.
+type: lookup-reference
+title: 'data-minimization.fixtures-scrubbed in Python: not written yet'
+description: 'No check of this rule has been built and proven in Python yet; the idea only.'
+status: not-written-yet
 ---
 
-# data-minimization.fixtures-scrubbed — Python
+# data-minimization.fixtures-scrubbed in Python
 
-```python
-import pathlib, re
+## The idea
 
-PATTERNS = {
-    "email": re.compile(r"[\w.+-]+@(?!example\.(com|org|net))[\w-]+\.[a-z]{2,}"),
-    "phone": re.compile(r"\+\d{8,}"),
-}
+The rule's own check, as the README says: A check that scans fixture files for patterns such as email addresses, phone numbers and token-shaped strings, and fails on any match not on a reviewed allowlist.
 
-def test_fixtures_hold_no_personal_data():
-    hits = [f"{p} ({n})" for p in pathlib.Path("tests/fixtures").rglob("*")
-            if p.is_file() for n, rx in PATTERNS.items() if rx.search(p.read_text(errors="ignore"))]
-    assert not hits
-```
+## Not written yet
+
+No check of this shape has been built and proven in Python yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

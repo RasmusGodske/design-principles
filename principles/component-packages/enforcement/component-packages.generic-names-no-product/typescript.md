@@ -1,18 +1,16 @@
 ---
-type: how-to-guide
-title: component-packages.generic-names-no-product — TypeScript sketch
-description: How a check for component-packages.generic-names-no-product can be shaped with TypeScript tooling.
+type: lookup-reference
+title: 'component-packages.generic-names-no-product in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# component-packages.generic-names-no-product — TypeScript sketch
+# component-packages.generic-names-no-product in TypeScript
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
-```js
-// scripts/no-product-name.mjs: the words come from configuration, so the script names nothing itself
-import { readFileSync } from 'node:fs';
-import { globSync } from 'node:fs';              // Node 22+
-const re = new RegExp(JSON.parse(readFileSync('.product-words.json', 'utf8')).join('|'), 'i');
-const bad = globSync('packages/ui/**/*.*').filter((f) => re.test(f) || re.test(readFileSync(f, 'utf8')));
-if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
-```
+The rule's own check, as the README says: No file path or file content in the generic package contains the product's name or a term of its domain.
+
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

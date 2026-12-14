@@ -1,19 +1,16 @@
 ---
 type: lookup-reference
-title: pure-core-persistent-shell.core-runs-twice-cleanly in Laravel
-description: "A Pest test comparing results and row counts."
+title: 'pure-core-persistent-shell.core-runs-twice-cleanly in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # pure-core-persistent-shell.core-runs-twice-cleanly in Laravel
 
+## The idea
+
 A Pest test comparing results and row counts.
 
-```php
-it('runs twice with no consequence', function () {
-    $before = DB::table('invoices')->count();   // the tables the core could plausibly touch
-    $a = app(PriceCalculator::class)->calculate(PriceInput::fixture());
-    $b = app(PriceCalculator::class)->calculate(PriceInput::fixture());
-    expect($b)->toEqual($a);
-    expect(DB::table('invoices')->count())->toBe($before);
-});
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

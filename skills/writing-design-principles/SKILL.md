@@ -29,8 +29,20 @@ A new principle also gets its row in the tables of `principles/README.md` (which
 
 - **The principle** names no framework, no tool, no company, no product, and no path or word from the project it was written for. Its examples use invented, ordinary things (cars, invoices, orders, a library).
 - **Framework code lives only in `examples/<framework>/` and in `enforcement/`.** Never in the principle's own pages. If a rule needs a Laravel word to be understood, the rule is not yet stated generally enough.
-- **Enforcement is a suggestion, never an implementation.** Show the shape of a check in that stack (a PHPStan rule, a Pest architecture test, an ESLint selector, a custom check script for Rust), in a sketch of a few lines. Agents read these when a project adopts or upgrades, not daily. No tool in this repository runs them.
+- **Enforcement is a suggestion, never an implementation.** Show the shape of a check in that stack (a PHPStan rule, a Pest architecture test, an ESLint selector, a custom check script for Rust), in a sketch of a few lines, in the shape of the next section. Agents read these when a project adopts or upgrades, not daily. No tool in this repository runs them.
 - **The root of a principle is always the newest snapshot.** The version folders are the history; the root is what you read.
+
+## Enforcement pages
+
+An enforcement page is for a reader or an agent from another project, who should leave with the "oh, I could do that" moment: a check they can build in their own stack in an afternoon, and what the first run will teach them. It is never a copy of a project's real check, and never uses a project's names. Where a rule has a check, its folder `enforcement/<key>/` holds:
+
+- **`README.md`, stack-free, in this order.** The idea (**What it checks**, **Why**: what to inspect, and why it is worth a check); **A breach, and the known exceptions** (what a breach looks like, and the cases that are allowed to pass, for example paths an external protocol fixes); **The baseline** (existing breaches are listed once, a new one fails, and a fixed entry left in the list fails too, so the list only shrinks and never grows in a pull request); **Proving the check works** (a small invented example that must fail, and one that must pass).
+- **One file per stack, `<stack>.md`**, with a `status` in its frontmatter. The layout is one file per stack, holding every approach for that stack; there is no folder per approach.
+  - `status: written`: a check was really built and proven in that stack. It has `## Approaches` with one `### <name of the approach>` for each way to enforce the rule there (for Laravel, say, a Pest architecture test, a PHPStan rule, or a test over the route list), and each approach says **When to pick it.**, its **Trade-offs.** and shows a short **Sketch.** in a code block (about 20 lines, at most 30, with invented names); then `## Pitfalls`, what was learned the hard way (text matching gives false alarms, so parse instead: PHPStan for PHP, `syn` for Rust).
+  - `status: carried-by-readme`: the rule is enforced the same way in every stack (a file-name check over known folders, say), so the README holds the whole check, including the fix when it is mechanical, and the stack file only says `## In this stack`: where the folders are and what the names are. The role-folder suffix rule is the model.
+  - `status: not-written-yet`: an honest stub, for every stack where nothing has been built and proven. `## The idea` says in a few sentences how one would check it there, and `## Not written yet` says that nothing was built and the idea is untested. A stub has no code: a snippet would pretend to be a guide.
+
+Write a full page only from a check that really exists and has been seen failing: read it, distil the lesson, and leave the names behind. A rule with a written or carried page needs the three extra README sections above; `structure` refuses a page missing a section, a written approach without trade-offs or a sketch, and a stub with code. `design-principles show <key>` marks the stubs as the idea only.
 
 ## Rules and their keys
 
@@ -48,7 +60,7 @@ A new principle also gets its row in the tables of `principles/README.md` (which
 - **A key is `<principle>.<short-name>`**: lowercase words joined with hyphens, the principle's folder name first. It says what the rule is about, not where it came from.
 - **A key never changes and is never reused.** Reword the statement freely; the key stays. A rule that is dropped moves to `## Retired` with the reason; its key stays taken forever.
 - **The prose never uses keys.** Only `rules.md`, enforcement pages, change files, a project's coverage files and the CLI do. CI fails a key written in a principle page.
-- **Every live rule is sorted in `enforcement/index.md`**, once, under one of the three headings. Rules under "easy to check mechanically" and "needs review" get a folder `enforcement/<key>/` with a short `README.md` and a file per stack you can speak to honestly. A rule that is not worth enforcing says why, in one line, in the index.
+- **Every live rule is sorted in `enforcement/index.md`**, once, under one of the three headings. Rules under "easy to check mechanically" and "needs review" get a folder `enforcement/<key>/` with a short `README.md` and a file per stack, written from a proven check or an honest stub (see Enforcement pages). A rule that is not worth enforcing says why, in one line, in the index.
 
 ## Wording a rule
 

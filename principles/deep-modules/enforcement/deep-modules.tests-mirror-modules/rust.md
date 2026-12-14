@@ -1,13 +1,16 @@
 ---
 type: lookup-reference
-title: deep-modules.tests-mirror-modules in Rust
-description: "Same comparison for integration tests, if the project keeps them under tests/modules."
+title: 'deep-modules.tests-mirror-modules in Rust: not written yet'
+description: 'No check of this rule has been built and proven in Rust yet; the idea only.'
+status: not-written-yet
 ---
 
 # deep-modules.tests-mirror-modules in Rust
 
+## The idea
+
 Same comparison for integration tests, if the project keeps them under tests/modules.
 
-```rust
-// for each tests/modules/**/<name>_test.rs: src/modules/**/<name>.rs must exist
-```
+## Not written yet
+
+No check of this shape has been built and proven in Rust yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

@@ -80,7 +80,11 @@ function show(target) {
       const folder = path.join(p.dir, 'enforcement', rule.key);
       if (fs.existsSync(folder)) {
         const files = fs.readdirSync(folder).sort();
-        out(`  guides: ${files.map((f) => path.relative(process.cwd(), path.join(folder, f))).join(', ')}`);
+        const mark = (f) => {
+          const status = splitFrontmatter(fs.readFileSync(path.join(folder, f), 'utf8')).data.status;
+          return `${path.relative(process.cwd(), path.join(folder, f))}${status === 'not-written-yet' ? ' (not written yet: the idea only)' : ''}`;
+        };
+        out(`  guides: ${files.map(mark).join(', ')}`);
         if (withEnforcement) for (const f of files) out(`\n--- ${f} ---\n${fs.readFileSync(path.join(folder, f), 'utf8')}`);
       }
     }

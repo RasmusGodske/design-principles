@@ -1,15 +1,16 @@
 ---
-type: how-to-guide
-title: component-packages.legacy-only-shrinks — TypeScript sketch
-description: How a check for component-packages.legacy-only-shrinks can be shaped with TypeScript tooling.
+type: lookup-reference
+title: 'component-packages.legacy-only-shrinks in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# component-packages.legacy-only-shrinks — TypeScript sketch
+# component-packages.legacy-only-shrinks in TypeScript
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
-```bash
-# CI: disk == list, and list \ base-list == {}
-diff <(cd resources/js/legacy && git ls-files | sort) <(sort legacy/LIST.txt)
-comm -13 <(git show origin/main:legacy/LIST.txt | sort) <(sort legacy/LIST.txt) | (! grep .)
-```
+The rule's own check, as the README says: Every file on disk is listed, every listed file exists, and the list has no entry the base branch's list lacked.
+
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

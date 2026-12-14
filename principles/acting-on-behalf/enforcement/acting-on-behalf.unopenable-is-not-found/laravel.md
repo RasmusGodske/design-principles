@@ -1,18 +1,16 @@
 ---
 type: lookup-reference
-title: 'acting-on-behalf.unopenable-is-not-found in Laravel'
-description: 'A suggested shape for checking this rule in Laravel.'
+title: 'acting-on-behalf.unopenable-is-not-found in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # acting-on-behalf.unopenable-is-not-found in Laravel
 
+## The idea
+
 A Pest dataset of actors, shared by every on-behalf service's tests.
 
-```php
-it('answers not found for actors who may not open it', function (Actor $actor) {
-    $missing = fn () => $this->service->open($actor, 999999);
-    $hidden  = fn () => $this->service->open($actor, $this->secretRecord->id);
-    expect($hidden)->toThrow(NotFound::class);
-    expect($missing)->toThrow(NotFound::class);
-})->with('actors_who_may_not_open');
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

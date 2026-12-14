@@ -1,15 +1,16 @@
 ---
-type: binding-rule
-title: retire-dont-erase.retire-instead-of-drop — Python
-description: A sketch of the check for retire-dont-erase.retire-instead-of-drop in Python; adapt names and paths to the project.
+type: lookup-reference
+title: 'retire-dont-erase.retire-instead-of-drop in Python: not written yet'
+description: 'No check of this rule has been built and proven in Python yet; the idea only.'
+status: not-written-yet
 ---
 
-# retire-dont-erase.retire-instead-of-drop — Python
+# retire-dont-erase.retire-instead-of-drop in Python
 
-```python
-# a script run in CI over alembic/versions
-import pathlib, re
-bad = [p.name for p in pathlib.Path("alembic/versions").glob("*.py")
-       if re.search(r"op\.drop_(column|table)\(", p.read_text()) and "retired_" not in p.read_text()]
-assert not bad, bad
-```
+## The idea
+
+The rule's own check, as the README says: A static check over migration files flags any drop of a column or table whose name does not already carry the retired prefix.
+
+## Not written yet
+
+No check of this shape has been built and proven in Python yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

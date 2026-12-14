@@ -1,15 +1,16 @@
 ---
-type: how-to-guide
-title: documentation-placement.generated-docs-kept-apart — Script sketch
-description: How a check for documentation-placement.generated-docs-kept-apart can be shaped with Script tooling.
+type: lookup-reference
+title: 'documentation-placement.generated-docs-kept-apart in Script: not written yet'
+description: 'No check of this rule has been built and proven in Script yet; the idea only.'
+status: not-written-yet
 ---
 
-# documentation-placement.generated-docs-kept-apart — Script sketch
+# documentation-placement.generated-docs-kept-apart in Script
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
-```js
-const marker = /generated.{0,10}do not hand-edit/i;
-for (const f of globSync('docs/generated/**/*.md')) if (!marker.test(read(f).slice(0, 400))) fail(f, 'hand-written file in the generated area');
-for (const f of globSync('docs/**/*.md', { exclude: ['docs/generated/**'] })) if (marker.test(read(f).slice(0, 400))) fail(f, 'generated document outside the generated area');
-```
+The rule's own check, as the README says: No hand-written file is in the generated area, and no document outside it carries the generated marker.
+
+## Not written yet
+
+No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

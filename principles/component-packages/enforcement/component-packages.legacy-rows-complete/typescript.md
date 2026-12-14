@@ -1,17 +1,16 @@
 ---
-type: how-to-guide
-title: component-packages.legacy-rows-complete — TypeScript sketch
-description: How a check for component-packages.legacy-rows-complete can be shaped with TypeScript tooling.
+type: lookup-reference
+title: 'component-packages.legacy-rows-complete in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# component-packages.legacy-rows-complete — TypeScript sketch
+# component-packages.legacy-rows-complete in TypeScript
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
-```js
-const rows = readFileSync('legacy/README.md', 'utf8').split('\n').filter((l) => l.startsWith('|')).map((l) => l.split('|').map((c) => c.trim()));
-for (const file of readFileSync('legacy/LIST.txt', 'utf8').split('\n').filter(Boolean)) {
-  const row = rows.find((c) => c[1].includes(file));
-  if (!row || !row[2] || !row[3]) { console.error('legacy row incomplete:', file); process.exitCode = 1; }   // file | why | what unblocks it
-}
-```
+The rule's own check, as the README says: Each listed file has a table row with a reason and an unblock condition, both non-empty.
+
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

@@ -1,21 +1,16 @@
 ---
-type: binding-rule
-title: data-minimization.scrub-by-allowlist — Laravel
-description: A sketch of the check for data-minimization.scrub-by-allowlist in Laravel; adapt names and paths to the project.
+type: lookup-reference
+title: 'data-minimization.scrub-by-allowlist in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# data-minimization.scrub-by-allowlist — Laravel
+# data-minimization.scrub-by-allowlist in Laravel
 
-```php
-it('scrambles a field it has never seen', function () {
-    $recorded = FixtureScrubber::scrub([
-        'id' => 17,                      // on the allowlist
-        'brand_new_upstream_field' => 'Jane Doe',
-    ]);
-
-    expect($recorded['id'])->toBe(17)
-        ->and($recorded['brand_new_upstream_field'])->not->toBe('Jane Doe');
-});
-```
+## The idea
 
 Run the same test against every scrubbing and filtering mechanism (fixture recorder, log processor, webhook trimmer).
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

@@ -1,16 +1,16 @@
 ---
-type: how-to-guide
-title: documentation-placement.elevated-doc-marked — Script sketch
-description: How a check for documentation-placement.elevated-doc-marked can be shaped with Script tooling.
+type: lookup-reference
+title: 'documentation-placement.elevated-doc-marked in Script: not written yet'
+description: 'No check of this rule has been built and proven in Script yet; the idea only.'
+status: not-written-yet
 ---
 
-# documentation-placement.elevated-doc-marked — Script sketch
+# documentation-placement.elevated-doc-marked in Script
 
-A suggestion for the shape of the check, not an implementation.
+## The idea
 
 A lint script over the markdown files (Node, Python or shell; the shape is the same).
 
-```js
-// elevated documents carry tags: [elevated-because-scattered] in frontmatter, in a known folder
-for (const f of globSync('docs/elevated/**/*.md')) if (!frontmatter(f)?.tags?.includes('elevated-because-scattered')) fail(f, 'not marked as elevated');
-```
+## Not written yet
+
+No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

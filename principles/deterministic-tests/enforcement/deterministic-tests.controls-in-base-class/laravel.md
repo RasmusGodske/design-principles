@@ -1,19 +1,16 @@
 ---
-type: how-to-guide
-title: deterministic-tests.controls-in-base-class — Laravel sketch
-description: How a check for deterministic-tests.controls-in-base-class can be shaped with Laravel tooling.
+type: lookup-reference
+title: 'deterministic-tests.controls-in-base-class in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# deterministic-tests.controls-in-base-class — Laravel sketch
+# deterministic-tests.controls-in-base-class in Laravel
 
-A suggestion for the shape of the check, not an implementation.
-
-```php
-arch('every test case gets the controls')
-    ->expect('Tests')
-    ->classes()
-    ->toExtend(Tests\TestCase::class)   // TestCase uses the ControlsInputs trait
-    ->ignoring(['Tests\\TestCase']);
-```
+## The idea
 
 For Pest files that use `uses(...)`, check the `uses` declaration in `tests/Pest.php` covers every directory.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).
