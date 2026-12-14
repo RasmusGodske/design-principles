@@ -24,6 +24,7 @@ The principles are **lenses**, not procedures: each one is a way of looking at a
 | Retire, Don't Erase | Don't drop columns or tables in a migration — retire them; back up data before changing it. Always keep a way back. |
 | Testing | A test's location says what it covers; its cost is declared inside it. |
 | Deterministic Tests | A test gives the same answer every run; clock, randomness and network are controlled by default. |
+| Watched Dependencies | Nothing you depend on goes unwatched: pinned exactly, updated on a schedule after a waiting period, scanned on every build and on a timer. |
 | Component Packages | Visual components live in pure packages, each a folder with an explicit public surface; what talks to the server stays in a thin connected layer. |
 | Working Agreements | What an agent decides alone and what it runs by a person, written next to the code it governs. |
 | Documentation Placement | Docs live at the altitude that matches them. |
