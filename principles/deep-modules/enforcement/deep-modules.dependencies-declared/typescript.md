@@ -1,16 +1,16 @@
 ---
 type: lookup-reference
-title: deep-modules.dependencies-declared in TypeScript
-description: "Generate dependency-cruiser rules from the README frontmatter, then run depcruise."
+title: 'deep-modules.dependencies-declared in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
 # deep-modules.dependencies-declared in TypeScript
 
+## The idea
+
 Generate dependency-cruiser rules from the README frontmatter, then run depcruise.
 
-```ts
-// build step: for each module, read depends_on and emit
-// { name: 'declared-deps', from: { path: '^src/modules/<m>/' },
-//   to: { path: '^src/modules/', pathNot: ['^src/modules/<m>/', ...declaredPaths] } }
-// into a generated config; npx depcruise src --config generated.cjs
-```
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

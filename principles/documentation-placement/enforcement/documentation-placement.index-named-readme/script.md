@@ -1,18 +1,18 @@
 ---
-type: how-to-guide
-title: documentation-placement.index-named-readme — Script sketch
-description: How a check for documentation-placement.index-named-readme can be shaped with Script tooling.
+type: lookup-reference
+title: 'documentation-placement.index-named-readme in Script: not written yet'
+description: 'No check of this rule has been built and proven in Script yet; the idea only.'
+status: not-written-yet
 ---
 
-# documentation-placement.index-named-readme — Script sketch
+# documentation-placement.index-named-readme in Script
+
+## The idea
 
 A suggestion for the shape of the check, not an implementation.
 
 A lint script over the markdown files (Node, Python or shell; the shape is the same).
 
-```js
-const toolRoots = ['site/'];   // subtrees where a tool forces its own index name
-for (const f of globSync('**/*.md', { exclude: ignored })) {
-  if (/(^|\/)(index|notes|status)\.md$/i.test(f) && !toolRoots.some((r) => f.startsWith(r))) fail(f, 'use README.md');
-}
-```
+## Not written yet
+
+No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

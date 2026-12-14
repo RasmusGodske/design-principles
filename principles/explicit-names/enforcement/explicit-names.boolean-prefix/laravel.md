@@ -1,19 +1,16 @@
 ---
-type: binding-rule
-title: explicit-names.boolean-prefix — Laravel
-description: A sketch of the check for explicit-names.boolean-prefix in Laravel; adapt names and paths to the project.
+type: lookup-reference
+title: 'explicit-names.boolean-prefix in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# explicit-names.boolean-prefix — Laravel
+# explicit-names.boolean-prefix in Laravel
 
-```php
-// A PHPStan rule on ClassMethod nodes with a bool return type
-public function processNode(Node $node, Scope $scope): array
-{
-    $returnsBool = $node->returnType instanceof Identifier && $node->returnType->name === 'bool';
-    if (! $returnsBool || preg_match('/^(is|has|may|can)[A-Z]/', $node->name->toString())) return [];
+## The idea
 
-    return [RuleErrorBuilder::message("Boolean method {$node->name}() should start with is, has, may or can.")
-        ->identifier('naming.booleanPrefix')->build()];
-}
-```
+The rule's own check, as the README says: A rule checks that methods returning a boolean, and variables of boolean type, start with is, has, may or can.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

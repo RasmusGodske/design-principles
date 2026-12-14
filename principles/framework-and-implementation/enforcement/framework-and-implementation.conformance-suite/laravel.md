@@ -1,19 +1,16 @@
 ---
 type: lookup-reference
-title: framework-and-implementation.conformance-suite in Laravel
-description: "A Pest dataset built from the registry."
+title: 'framework-and-implementation.conformance-suite in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # framework-and-implementation.conformance-suite in Laravel
 
-A Pest dataset built from the registry.
+## The idea
 
-```php
-dataset('implementations', fn () => array_keys(app(ImplementationRegistry::class)->all()));
+The rule's own check, as the README says: The suite is parameterised over the registry, so a new implementation is covered the day it is registered, and it contains no condition on which implementation it runs against.
 
-it('honours the contract', function (string $key) {
-    $impl = app(ImplementationRegistry::class)->resolve($key);
-    expect($impl->testConnection())->toBeInstanceOf(ConnectionResult::class);
-    // ...one assertion block per contract method; no if/switch on $key
-})->with('implementations');
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

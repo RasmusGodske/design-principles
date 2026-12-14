@@ -1,15 +1,16 @@
 ---
-type: how-to-guide
-title: component-packages.trees-mirror — TypeScript sketch
-description: How a check for component-packages.trees-mirror can be shaped with TypeScript tooling.
+type: lookup-reference
+title: 'component-packages.trees-mirror in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# component-packages.trees-mirror — TypeScript sketch
+# component-packages.trees-mirror in TypeScript
+
+## The idea
 
 A suggestion for the shape of the check, not an implementation.
 
-```js
-const front = readdirSync('resources/js/modules'); const back = new Set(readdirSync('app/Modules'));
-const missing = front.filter((m) => !back.has(m) && !exceptions.includes(m));   // exceptions: a file that only shrinks
-if (missing.length) { console.error(missing); process.exit(1); }
-```
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

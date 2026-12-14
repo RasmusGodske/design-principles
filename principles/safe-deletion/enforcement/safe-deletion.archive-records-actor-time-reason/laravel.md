@@ -1,18 +1,16 @@
 ---
-type: binding-rule
-title: safe-deletion.archive-records-actor-time-reason — Laravel
-description: A sketch of the check for safe-deletion.archive-records-actor-time-reason in Laravel; adapt names and paths to the project.
+type: lookup-reference
+title: 'safe-deletion.archive-records-actor-time-reason in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# safe-deletion.archive-records-actor-time-reason — Laravel
+# safe-deletion.archive-records-actor-time-reason in Laravel
 
-```php
-it('stores who, when and why on every archivable table', function () {
-    foreach (archivable_tables() as $table) {   // from a registry, or tables with archived_at
-        expect(Schema::hasColumns($table, ['archived_at', 'archived_by', 'archive_reason']))
-            ->toBeTrue("$table is missing archive columns");
-    }
-});
-```
+## The idea
 
 Pair it with the behavior test from the archive rule, asserting all three are filled after archiving.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

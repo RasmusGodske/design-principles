@@ -1,19 +1,18 @@
 ---
-type: how-to-guide
-title: explicit-events.baseline-only-shrinks — TypeScript sketch
-description: How a check for explicit-events.baseline-only-shrinks can be shaped with TypeScript tooling.
+type: lookup-reference
+title: 'explicit-events.baseline-only-shrinks in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# explicit-events.baseline-only-shrinks — TypeScript sketch
+# explicit-events.baseline-only-shrinks in TypeScript
+
+## The idea
 
 A suggestion for the shape of the check, not an implementation.
 
 ESLint 9.24+ can record bulk suppressions in `eslint-suppressions.json`. A CI step compares counts with the base branch:
 
-```bash
-git show origin/main:eslint-suppressions.json > /tmp/base.json
-node -e '
-  const n = (f) => Object.values(require(f)).reduce((a, v) => a + Object.values(v).reduce((b, r) => b + r.count, 0), 0);
-  if (n("./eslint-suppressions.json") > n("/tmp/base.json")) { console.error("baseline grew"); process.exit(1); }
-'
-```
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

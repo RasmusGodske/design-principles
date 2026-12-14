@@ -1,16 +1,16 @@
 ---
-type: binding-rule
-title: safe-deletion.archive-when-history-refers — Python
-description: A sketch of the check for safe-deletion.archive-when-history-refers in Python; adapt names and paths to the project.
+type: lookup-reference
+title: 'safe-deletion.archive-when-history-refers in Python: not written yet'
+description: 'No check of this rule has been built and proven in Python yet; the idea only.'
+status: not-written-yet
 ---
 
-# safe-deletion.archive-when-history-refers — Python
+# safe-deletion.archive-when-history-refers in Python
 
-```python
-def test_archives_product_with_invoices(session, user):
-    product = make_product(session)
-    invoice = make_invoice(session, lines=[product])
-    remove_product(session, product.id, actor=user, reason="no longer sold")
-    assert session.get(Product, product.id).archived_at is not None
-    assert invoice.lines[0].product_name == product.name
-```
+## The idea
+
+The rule's own check, as the README says: A test creates history (an invoice line, a payout, a stored value) that refers to the thing, removes it, and asserts the row still exists in an archived state and the history still resolves.
+
+## Not written yet
+
+No check of this shape has been built and proven in Python yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

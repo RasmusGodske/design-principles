@@ -1,19 +1,16 @@
 ---
-type: binding-rule
-title: concept-families.one-table-per-family — Laravel
-description: A sketch of the check for concept-families.one-table-per-family in Laravel; adapt names and paths to the project.
+type: lookup-reference
+title: 'concept-families.one-table-per-family in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# concept-families.one-table-per-family — Laravel
+# concept-families.one-table-per-family in Laravel
 
-```php
-it('documents each family once, in its home README', function () {
-    foreach (config('families.directories') as $dir) {          // e.g. app/Modules/Report/Export
-        $readme = File::get(base_path("$dir/README.md"));
-
-        expect(preg_match_all('/^\|\s*Member\s*\|/mi', $readme))->toBe(1, "$dir must have exactly one members table");
-    }
-});
-```
+## The idea
 
 Adding a family means adding its directory to the list, which is itself reviewed.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

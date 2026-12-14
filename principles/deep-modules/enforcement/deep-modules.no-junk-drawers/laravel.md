@@ -1,18 +1,16 @@
 ---
 type: lookup-reference
-title: deep-modules.no-junk-drawers in Laravel
-description: "Pest test over app/."
+title: 'deep-modules.no-junk-drawers in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # deep-modules.no-junk-drawers in Laravel
 
-Pest test over app/.
+## The idea
 
-```php
-it('has no junk-drawer folders', function () {
-    $bad = collect(iterator_to_array(Finder::create()->directories()->in(app_path()), false))   // Symfony Finder, recursive
-        ->filter(fn ($d) => in_array(strtolower($d->getFilename()), ['helpers', 'util', 'utils', 'common', 'shared', 'misc']))
-        ->map->getPathname();
-    expect($bad->all())->toBeEmpty();
-});
-```
+The rule's own check, as the README says: Fails on any directory whose name is one of helpers, util(s), common, shared, misc, at any depth.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

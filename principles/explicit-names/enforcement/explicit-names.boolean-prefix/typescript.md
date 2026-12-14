@@ -1,18 +1,16 @@
 ---
-type: binding-rule
-title: explicit-names.boolean-prefix — TypeScript
-description: A sketch of the check for explicit-names.boolean-prefix in TypeScript; adapt names and paths to the project.
+type: lookup-reference
+title: 'explicit-names.boolean-prefix in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# explicit-names.boolean-prefix — TypeScript
+# explicit-names.boolean-prefix in TypeScript
 
-```jsonc
-{
-  "@typescript-eslint/naming-convention": [
-    "error",
-    { selector: ["variable", "property", "parameter"], types: ["boolean"], format: ["PascalCase"], prefix: ["is", "has", "may", "can"] },
-  ],
-}
-```
+## The idea
 
 This covers boolean-typed names; a boolean-returning method needs a custom rule or a code review.
+
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

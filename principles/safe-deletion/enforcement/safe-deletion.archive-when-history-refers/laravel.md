@@ -1,19 +1,16 @@
 ---
-type: binding-rule
-title: safe-deletion.archive-when-history-refers — Laravel
-description: A sketch of the check for safe-deletion.archive-when-history-refers in Laravel; adapt names and paths to the project.
+type: lookup-reference
+title: 'safe-deletion.archive-when-history-refers in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# safe-deletion.archive-when-history-refers — Laravel
+# safe-deletion.archive-when-history-refers in Laravel
 
-```php
-it('archives a product that invoices refer to', function () {
-    $product = Product::factory()->create();
-    $invoice = Invoice::factory()->withLine($product)->create();
+## The idea
 
-    app(RemoveProduct::class)($product, actor: $user, reason: 'no longer sold');
+The rule's own check, as the README says: A test creates history (an invoice line, a payout, a stored value) that refers to the thing, removes it, and asserts the row still exists in an archived state and the history still resolves.
 
-    expect($product->fresh()->archived_at)->not->toBeNull();
-    expect($invoice->lines->first()->productName())->toBe($product->name);   // still resolves
-});
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

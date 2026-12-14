@@ -1,14 +1,16 @@
 ---
 type: lookup-reference
-title: pure-core-persistent-shell.core-writes-nothing in TypeScript
-description: "ESLint no-restricted-imports on the core folder."
+title: 'pure-core-persistent-shell.core-writes-nothing in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
 # pure-core-persistent-shell.core-writes-nothing in TypeScript
 
+## The idea
+
 ESLint no-restricted-imports on the core folder.
 
-```ts
-// override for src/**/core/**
-'no-restricted-imports': ['error', { patterns: ['**/db/**', '**/queue/**', 'node:fs', 'node:http'] }]
-```
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

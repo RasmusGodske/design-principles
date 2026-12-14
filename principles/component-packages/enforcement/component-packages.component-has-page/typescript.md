@@ -1,18 +1,18 @@
 ---
-type: how-to-guide
-title: component-packages.component-has-page — TypeScript sketch
-description: How a check for component-packages.component-has-page can be shaped with TypeScript tooling.
+type: lookup-reference
+title: 'component-packages.component-has-page in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
-# component-packages.component-has-page — TypeScript sketch
+# component-packages.component-has-page in TypeScript
+
+## The idea
 
 A suggestion for the shape of the check, not an implementation.
 
 A script for the page, plus a test that mounts every example (Vue Test Utils with Vitest).
 
-```js
-const examples = import.meta.glob('../**/page/examples/*.vue', { eager: true });
-it.each(Object.entries(examples))('%s renders', (path, mod) => {
-  expect(() => mount(mod.default)).not.toThrow();   // add an accessibility check here if the project has one
-});
-```
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

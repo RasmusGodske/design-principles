@@ -6,6 +6,66 @@ import { splitFrontmatter } from './frontmatter.mjs';
 import { ENFORCEMENT_SECTIONS, KEY_PATTERN, loadAll, parseEnforcementIndex, parseRules, principlesDir, readText, walk } from './model.mjs';
 import { LEVELS, isVersion, maxLevel } from './semver.mjs';
 
+/** A rule's README carries these once any stack has a written page for it (the idea and the why are "What it checks" and "Why"). */
+export const PROVEN_README_SECTIONS = ['A breach, and the known exceptions', 'The baseline', 'Proving the check works'];
+export const PAGE_STATUSES = ['written', 'carried-by-readme', 'not-written-yet'];
+const MAX_SKETCH_LINES = 30;
+
+/**
+ * The shape of a stack page `enforcement/<key>/<stack>.md`. It is written (a check was built and proven in that
+ * stack: `## Approaches` with one `### <name>` per way, each saying when to pick it, its trade-offs and a short
+ * sketch, then `## Pitfalls`), `carried-by-readme` (the rule is enforced the same way in every stack, so its README holds the
+ * whole check and the page only says `## In this stack`: where the folders are and what the names are), or an honest stub (`status: not-written-yet`: the idea and `## Not written yet`, no code).
+ * Returns the problems, and the page's status.
+ */
+export function checkStackPage(text) {
+  const { data, body, hasFrontmatter } = splitFrontmatter(text);
+  const problems = [];
+  const status = hasFrontmatter ? data.status : undefined;
+  if (!PAGE_STATUSES.includes(status)) return { status: null, problems: [`frontmatter \`status\` is ${PAGE_STATUSES.join(' or ')}`] };
+  const lines = body.split('\n');
+  const headings = lines.filter((l) => /^##\s/.test(l)).map((l) => l.replace(/^##\s+/, '').trim());
+  const fences = [];
+  let open = null;
+  for (const l of lines) {
+    if (/^```/.test(l)) {
+      if (open === null) open = 0;
+      else {
+        fences.push(open);
+        open = null;
+      }
+    } else if (open !== null) open += 1;
+  }
+  if (status === 'not-written-yet') {
+    if (!headings.includes('The idea')) problems.push('a stub says the idea: "## The idea"');
+    if (!headings.includes('Not written yet')) problems.push('a stub says "## Not written yet"');
+    if (fences.length) problems.push('a stub has no code: a snippet would pretend to be a guide');
+    return { status, problems };
+  }
+  if (status === 'carried-by-readme') {
+    if (!headings.includes('In this stack')) problems.push('a page carried by the README says "## In this stack"');
+    return { status, problems };
+  }
+  const a = headings.indexOf('Approaches');
+  const b = headings.indexOf('Pitfalls');
+  if (a === -1) problems.push('a written page has "## Approaches"');
+  if (b === -1) problems.push('a written page has "## Pitfalls"');
+  if (a !== -1 && b !== -1 && b < a) problems.push('"## Approaches" comes before "## Pitfalls"');
+  if (a !== -1) {
+    const section = body.split(/^##\s+Approaches\s*$/m)[1]?.split(/^##\s/m)[0] ?? '';
+    const approaches = section.split(/^###\s+/m).slice(1);
+    if (approaches.length === 0) problems.push('"## Approaches" has at least one "### <name of the approach>"');
+    for (const approach of approaches) {
+      const name = approach.split('\n')[0].trim();
+      if (!/\*\*When to pick it\.\*\*/.test(approach)) problems.push(`approach "${name}" says **When to pick it.**`);
+      if (!/\*\*Trade-offs\.\*\*/.test(approach)) problems.push(`approach "${name}" says **Trade-offs.**`);
+      if (!/^```/m.test(approach)) problems.push(`approach "${name}" has a short sketch in a code block`);
+    }
+  }
+  for (const n of fences) if (n > MAX_SKETCH_LINES) problems.push(`a sketch is short (at most ${MAX_SKETCH_LINES} lines), not a copy of a real check (${n} lines)`);
+  return { status, problems };
+}
+
 export const CHANGE_SECTIONS = ['What changed', 'Why', 'How to migrate', 'How to enforce'];
 
 
@@ -94,6 +154,24 @@ export function checkStructure(packageRoot, { changed = null } = {}) {
       for (const k of new Set(listed)) if (!live.includes(k)) fail(`${rel}/enforcement/index.md`, `"${k}" is not a live rule of ${p.name}`);
       for (const k of [...bySection.mechanical, ...bySection.review]) {
         if (!fs.existsSync(path.join(p.dir, 'enforcement', k, 'README.md'))) fail(`${rel}/enforcement/${k}`, 'README.md is missing (what it checks, and why)');
+      }
+      // The stack pages of each rule: written or an honest stub; a written one asks its README for the stack-free sections.
+      for (const k of live) {
+        const folder = path.join(p.dir, 'enforcement', k);
+        if (!fs.existsSync(folder)) continue;
+        let written = false;
+        for (const file of fs.readdirSync(folder).filter((f) => f.endsWith('.md') && f !== 'README.md').sort()) {
+          const { status, problems: pageProblems } = checkStackPage(fs.readFileSync(path.join(folder, file), 'utf8'));
+          for (const problem of pageProblems) fail(`${rel}/enforcement/${k}/${file}`, problem);
+          if (status === 'written' || status === 'carried-by-readme') written = true;
+        }
+        if (written) {
+          const readme = readText(path.join(folder, 'README.md')) ?? '';
+          const headings = [...readme.matchAll(/^##\s+(.*?)\s*$/gm)].map((m) => m[1]);
+          for (const section of PROVEN_README_SECTIONS) {
+            if (!headings.includes(section)) fail(`${rel}/enforcement/${k}/README.md`, `a rule with a written (or carried) stack page has "## ${section}" in its README`);
+          }
+        }
       }
       const enfDir = path.join(p.dir, 'enforcement');
       for (const entry of fs.readdirSync(enfDir, { withFileTypes: true })) {

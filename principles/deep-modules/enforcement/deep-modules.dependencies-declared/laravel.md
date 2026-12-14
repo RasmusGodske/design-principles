@@ -1,24 +1,16 @@
 ---
 type: lookup-reference
-title: deep-modules.dependencies-declared in Laravel
-description: "A framework-free script (reads directories and frontmatter, boots nothing) or a PHPStan rule over use statements."
+title: 'deep-modules.dependencies-declared in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # deep-modules.dependencies-declared in Laravel
 
+## The idea
+
 A framework-free script (reads directories and frontmatter, boots nothing) or a PHPStan rule over use statements.
 
-```php
-// PHPStan rule: getNodeType() returns PhpParser\Node\Stmt\Use_
-public function processNode(Node $node, Scope $scope): array
-{
-    $from = ModuleOf::file($scope->getFile());           // owning module of this file, nested-aware
-    foreach ($node->uses as $use) {
-        $to = ModuleOf::class($use->name->toString());
-        if ($to !== null && $to !== $from && ! $this->declared($from, $to, $use->name->toString())) {
-            return [RuleErrorBuilder::message("{$from} imports {$to} without declaring it in README.md")->build()];
-        }
-    }
-    return [];
-}
-```
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

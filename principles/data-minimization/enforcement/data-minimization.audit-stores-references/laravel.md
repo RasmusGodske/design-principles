@@ -1,26 +1,16 @@
 ---
-type: binding-rule
-title: data-minimization.audit-stores-references — Laravel
-description: A sketch of the check for data-minimization.audit-stores-references in Laravel; adapt names and paths to the project.
+type: lookup-reference
+title: 'data-minimization.audit-stores-references in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# data-minimization.audit-stores-references — Laravel
+# data-minimization.audit-stores-references in Laravel
+
+## The idea
 
 A schema test over the tables that hold history.
 
-```php
-it('keeps personal fields out of history tables', function () {
-    $personal = ['name', 'first_name', 'last_name', 'email', 'phone', 'address'];
-    $allowed  = ['audit_events.event_name'];   // deliberate exceptions, each with a reason
+## Not written yet
 
-    $offenders = collect(Schema::getTables())
-        ->pluck('name')
-        ->filter(fn ($t) => preg_match('/(audit|history|activity)/', $t))
-        ->flatMap(fn ($t) => collect(Schema::getColumnListing($t))
-            ->filter(fn ($c) => in_array($c, $personal, true))
-            ->map(fn ($c) => "$t.$c"))
-        ->reject(fn ($c) => in_array($c, $allowed, true));
-
-    expect($offenders->all())->toBeEmpty();
-});
-```
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

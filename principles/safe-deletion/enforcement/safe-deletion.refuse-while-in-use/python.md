@@ -1,16 +1,16 @@
 ---
-type: binding-rule
-title: safe-deletion.refuse-while-in-use — Python
-description: A sketch of the check for safe-deletion.refuse-while-in-use in Python; adapt names and paths to the project.
+type: lookup-reference
+title: 'safe-deletion.refuse-while-in-use in Python: not written yet'
+description: 'No check of this rule has been built and proven in Python yet; the idea only.'
+status: not-written-yet
 ---
 
-# safe-deletion.refuse-while-in-use — Python
+# safe-deletion.refuse-while-in-use in Python
 
-```python
-def test_refuses_to_remove_product_named_by_live_rule(session):
-    product = make_product(session)
-    make_discount_rule(session, active=True, names=product)
-    with pytest.raises(CannotRemove):
-        remove_product(session, product.id)
-    assert session.get(Product, product.id) is not None
-```
+## The idea
+
+The rule's own check, as the README says: For each kind of thing with a remove action, a test creates something live that refers to it and asserts the removal is refused and the thing is untouched.
+
+## Not written yet
+
+No check of this shape has been built and proven in Python yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

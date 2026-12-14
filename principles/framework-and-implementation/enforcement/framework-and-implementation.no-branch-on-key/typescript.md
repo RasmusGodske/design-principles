@@ -1,18 +1,16 @@
 ---
 type: lookup-reference
-title: framework-and-implementation.no-branch-on-key in TypeScript
-description: "ESLint no-restricted-syntax over the framework folder."
+title: 'framework-and-implementation.no-branch-on-key in TypeScript: not written yet'
+description: 'No check of this rule has been built and proven in TypeScript yet; the idea only.'
+status: not-written-yet
 ---
 
 # framework-and-implementation.no-branch-on-key in TypeScript
 
+## The idea
+
 ESLint no-restricted-syntax over the framework folder.
 
-```ts
-// eslint override for src/framework/**
-'no-restricted-syntax': ['error',
-  { selector: "SwitchStatement > MemberExpression.discriminant[property.name='key']",
-    message: 'Branching on an implementation key: declare a contract method instead.' },
-  { selector: "BinaryExpression[operator=/^[!=]==?$/] > MemberExpression[property.name='key']",
-    message: 'Comparing an implementation key.' }]
-```
+## Not written yet
+
+No check of this shape has been built and proven in TypeScript yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

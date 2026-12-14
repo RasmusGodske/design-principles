@@ -1,16 +1,16 @@
 ---
 type: lookup-reference
-title: 'url-paths-are-a-tree.no-middleware-opt-out in Laravel'
-description: 'A suggested shape for checking this rule in Laravel.'
+title: 'url-paths-are-a-tree.no-middleware-opt-out in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # url-paths-are-a-tree.no-middleware-opt-out in Laravel
 
-```php
-it('never opts out of a group\'s middleware', function () {
-    expect(grep('/withoutMiddleware\(/', app_path(), base_path('routes')))->toBeEmpty();
-    foreach (Route::getRoutes() as $route) {
-        expect($route->excludedMiddleware())->toBeEmpty($route->uri());
-    }
-});
-```
+## The idea
+
+The rule's own check, as the README says: The code never excludes a parent's middleware for a route or a sub-prefix.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

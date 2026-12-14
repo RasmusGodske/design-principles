@@ -1,20 +1,18 @@
 ---
-type: how-to-guide
-title: testing.runtime-guard — Laravel sketch
-description: How a check for testing.runtime-guard can be shaped with Laravel tooling.
+type: lookup-reference
+title: 'testing.runtime-guard in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# testing.runtime-guard — Laravel sketch
+# testing.runtime-guard in Laravel
+
+## The idea
 
 A suggestion for the shape of the check, not an implementation.
 
-```php
-// tests/TestCase.php, in setUp(): refuse the database unless the test is tagged for it
-$groups = (new ReflectionMethod($this, $this->name()))->getAttributes(Group::class);
-if (! collect($groups)->contains(fn ($a) => in_array($a->newInstance()->name(), ['database', 'full']))) {
-    $this->app->bind('db', fn () => throw new LogicException(
-        'This test touches the database: add #[Group(\'database\')] to it.'));
-}
-```
-
 Back it with one test that expects the exception from an untagged test.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

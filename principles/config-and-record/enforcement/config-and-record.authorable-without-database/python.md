@@ -1,19 +1,16 @@
 ---
-type: binding-rule
-title: config-and-record.authorable-without-database — Python
-description: A sketch of the check for config-and-record.authorable-without-database in Python; adapt names and paths to the project.
+type: lookup-reference
+title: 'config-and-record.authorable-without-database in Python: not written yet'
+description: 'No check of this rule has been built and proven in Python yet; the idea only.'
+status: not-written-yet
 ---
 
-# config-and-record.authorable-without-database — Python
+# config-and-record.authorable-without-database in Python
+
+## The idea
 
 Run the authoring tests with sockets disabled so a stray database call fails.
 
-```python
-# pytest -p no:cacheprovider --disable-socket tests/authoring   (pytest-socket plugin)
-def test_template_graph_validates_without_database():
-    graph = ReportTemplateGraph.of(
-        ReportTemplate(key="quarterly-summary", group_by="region", columns=["net-revenue", "order-count"]),
-        Column(key="net-revenue"), Column(key="order-count"), Column(key="region"),
-    )
-    assert graph.validate() == []
-```
+## Not written yet
+
+No check of this shape has been built and proven in Python yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

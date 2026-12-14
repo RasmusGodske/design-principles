@@ -1,13 +1,16 @@
 ---
 type: lookup-reference
-title: deep-modules.no-global-test-helpers in Laravel
-description: "Pest test over the tests directory."
+title: 'deep-modules.no-global-test-helpers in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
 # deep-modules.no-global-test-helpers in Laravel
 
-Pest test over the tests directory.
+## The idea
 
-```php
-expect(collect(['Helpers', 'Support', 'Common'])->filter(fn ($d) => is_dir(base_path("tests/$d")))->all())->toBeEmpty();
-```
+The rule's own check, as the README says: Fails on a helpers, support or common folder directly under the test root; one inside a module’s test subtree is allowed.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).

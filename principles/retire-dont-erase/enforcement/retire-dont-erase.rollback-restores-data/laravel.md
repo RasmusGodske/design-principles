@@ -1,22 +1,16 @@
 ---
-type: binding-rule
-title: retire-dont-erase.rollback-restores-data — Laravel
-description: A sketch of the check for retire-dont-erase.rollback-restores-data in Laravel; adapt names and paths to the project.
+type: lookup-reference
+title: 'retire-dont-erase.rollback-restores-data in Laravel: not written yet'
+description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
+status: not-written-yet
 ---
 
-# retire-dont-erase.rollback-restores-data — Laravel
+# retire-dont-erase.rollback-restores-data in Laravel
 
-```php
-it('restores order statuses on rollback', function () {
-    $this->artisan('migrate:rollback', ['--path' => 'database/migrations/2024_01_15_100000_normalize_order_status_spelling.php']);
-    DB::table('orders')->insert(['id' => 1, 'status' => 'canceled']);
-
-    $this->artisan('migrate', ['--path' => '...normalize_order_status_spelling.php']);
-    expect(DB::table('orders')->value('status'))->toBe('cancelled');
-
-    $this->artisan('migrate:rollback', ['--path' => '...normalize_order_status_spelling.php']);
-    expect(DB::table('orders')->value('status'))->toBe('canceled');
-});
-```
+## The idea
 
 Use a database-refreshing trait so the schema starts at the migration just before the one under test.
+
+## Not written yet
+
+No check of this shape has been built and proven in Laravel yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).
