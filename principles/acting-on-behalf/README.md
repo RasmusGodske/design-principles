@@ -146,6 +146,10 @@ The entry point then **receives the actor as a parameter**: a request handler de
 
 The actor is **never invented**. A scheduled job or a system task that nobody triggered has no actor, and says so; it does not borrow a made-up system user to fill the gap. A job that someone did trigger carries that person's actor and acts through the on-behalf services like any other entry point.
 
+A **verified external caller is a real actor**, not an invented one. A webhook whose signature checks out acts on behalf of the external system that signed it; the holder of a valid public link acts as the holder of that link, verified by the token in it. Such a caller has no logged-in person, but it is known and verified, so it enters through an on-behalf service like any other actor, and the services below it see a principal they can name and refuse.
+
+**Actors are stored as rows**, so that history is a plain reference to an actor and needs no relation that can point at several kinds of record. An actor that stands for one thing (one customer's connection to an external system) is created by the creation service of the thing that owns it, in the same transaction; actors for things that already exist get theirs from a one-time migration. A global actor (the holder of a public link) is inserted by a migration with an authored key, such as `public-link`, and found by that key, never by its row id. An actor is never created lazily on first use: that produces duplicates and surprises.
+
 ## The actor is passed, never looked up
 
 The on-behalf service takes the actor as an explicit argument. It never reads "the current user" from ambient request state.
