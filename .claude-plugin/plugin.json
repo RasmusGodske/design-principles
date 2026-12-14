@@ -1,6 +1,6 @@
 {
   "name": "design-principles",
-  "version": "7.1.0",
+  "version": "7.2.0",
   "description": "Design principles for maintainable, testable, decoupled code. Stack-agnostic lenses with per-stack bindings, loaded before planning a feature, adding a module, reviewing a diff, or placing code, tests, or docs.",
   "author": {
     "name": "RasmusGodske"
@@ -15,6 +15,7 @@
     "testing",
     "deterministic-tests",
     "watched-dependencies",
+    "versions-say-what-they-promise",
     "documentation",
     "skills"
   ]

@@ -1,5 +1,5 @@
 {
-  "version": "7.1.0",
+  "version": "7.2.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
@@ -22,15 +22,16 @@
     "single-chokepoint-per-fact": "1.0.2",
     "testing": "1.0.2",
     "url-paths-are-a-tree": "1.1.2",
+    "versions-say-what-they-promise": "1.0.0",
     "watched-dependencies": "1.0.0",
     "working-agreements": "2.0.0"
   },
   "changed": [
     {
-      "name": "watched-dependencies",
+      "name": "versions-say-what-they-promise",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle: nothing you depend on goes unwatched; dependencies are pinned exactly, updated by a bot on a schedule after a waiting period, scanned on every build and on a timer, excepted only with a reason and an end date, and recorded one by one."
+      "description": "A new principle: a version says what it promises and leads to the exact code; semantic versions for what others depend on, calendar versions for a deployed app, set by the pipeline, tagged, reported by the running app, only ever going up."
     }
   ]
 }
