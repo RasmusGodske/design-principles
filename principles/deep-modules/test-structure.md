@@ -56,6 +56,9 @@ whichever the stack resolves cleanly. Either is fine; pick one and apply it cons
 with both takes a lookup to answer "where is this model's factory?". The [framework examples](examples/)
 says which one applies.
 
+A factory belongs to the module that owns the entity, and only that module's own tests use it. A
+factory is a shortcut to the inside of the module (see [cross-module test reach](#cross-module-test-reach)).
+
 ## Fixtures and helpers belong to a module
 
 Test data builders and scenario helpers live with the tests that use them, scoped by module:
@@ -70,11 +73,23 @@ the source tree, and this scaffolding has a clear owner. A **global** `tests/hel
 `tests/support/`, or `tests/common/` is the junk drawer, and it has the same problem here that it has
 in source: everything lands there, nothing is ever removed, and no one owns it.
 
-## Cross-module test reach is a smell
+## Cross-module test reach
 
-A Billing test that imports an Analytics fixture is telling you something. Either Billing's test data
-should belong to Billing, or the two modules are more entangled than the boundary claims. Fix the
-ownership, not the import.
+A module offers how its data is made. A test of module A that needs a record of module B builds it the way
+the product does: through B's creation (and update) services, or through a fixture B offers on its public
+surface, for example one that builds a lot of data at once. It never uses B's factories, its model
+builders or its internal fixtures, and no exception is made for factories or other shared test-data builders.
+
+Why: a shared factory writes the rows directly and bypasses the logic the services hold (validation,
+defaults, derived fields, the events and audit trail), so a test built on it can run against data the
+product could never have produced. Going through the creation and update services builds data the
+product could really hold, and tests those services as a side effect, every time another module's test
+needs data.
+
+A test that cannot get the data it needs through what the other module offers is telling you something:
+either the module is missing a way to create it (add it to the public surface, where it is also useful to
+the product), or the two modules are more entangled than the boundary claims. Fix the ownership or the
+offer, not the import.
 
 This is the test-side echo of the module boundary itself: if a module's tests cannot be written
 without reaching into another module's internals, the module is not deep.

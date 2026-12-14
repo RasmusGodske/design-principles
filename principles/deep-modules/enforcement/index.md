@@ -45,7 +45,7 @@ These are suggestions, never implementations: each rule is sorted by how it can 
 - `deep-modules.listeners-in-consumer`: does this listener sit in the consumer module, and does only the owning module fire the event?
 - `deep-modules.legacy-not-half-converted`: is this module wholly on the explicit public surface, or wholly legacy, or a deliberate extraction?
 - `deep-modules.legacy-callers-move-with-code`: did every caller of the migrated code switch to the public surface in this change?
-- `deep-modules.no-cross-module-test-reach`: does this test import another module’s fixture or internals?
+- `deep-modules.no-cross-module-test-reach`: does this test import another module’s factory, fixture or internals, instead of building its data through that module’s creation services or a fixture it offers?
 - `deep-modules.data-class-buckets`: is each data class in the bucket for its role: an action’s input, a data view’s output, or a domain value?
 - `deep-modules.readme-promises-tested`: for each behaviour the README promises, which test proves it?
 
