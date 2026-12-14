@@ -30,6 +30,8 @@ jobs:
       - name: The versions are the ones the keys require (the release is part of the pull request)
         if: github.event_name == 'pull_request'
         run: node scripts/verify-release.mjs --base "origin/${{ github.base_ref }}"
+      - name: The standalone skill builds, the zip opens, SKILL.md is at the top and every link inside it resolves
+        run: node scripts/build-skill.mjs --check --out "$RUNNER_TEMP/design-principles.skill"
       - name: This repository's own coverage of the principles is complete and honest (docs/coverage-format.md)
         run: node cli/bin.mjs coverage --strict
 

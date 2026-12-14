@@ -1,6 +1,6 @@
 ---
 name: writing-design-principles
-description: How to add or change a design principle in this repository without breaking it — the structure of a principle (principle, framework examples, enforcement), how to word a rule and give it a stable key, when a change is a patch, minor or major, the change file, and the final pass that keeps every project's words out of the text. Read BEFORE touching anything under skills/design-principles/, and before reviewing a change to it.
+description: How to add or change a design principle in this repository without breaking it — the structure of a principle (principle, framework examples, enforcement), how to word a rule and give it a stable key, when a change is a patch, minor or major, the change file, and the final pass that keeps every project's words out of the text. Read BEFORE touching anything under principles/, and before reviewing a change to it.
 ---
 
 # Writing design principles
@@ -12,7 +12,7 @@ Everything below is checked by CI where it can be (`npm run check`); the rest is
 ## The three parts of a principle
 
 ```
-skills/design-principles/<principle>/
+principles/<principle>/
   README.md                       the principle itself: free of any project and any tech stack, easy to read
   <other pages>.md                deeper pages, read on demand; same rule
   examples/                       neutral worked examples (pseudocode), flat files
@@ -24,6 +24,8 @@ skills/design-principles/<principle>/
   changes/<version>/change.md     what changed in that version
   changes/<version>/snapshot/     a full copy of the principle (without changes/) at that version
 ```
+
+A new principle also gets its row in the tables of `principles/README.md` (which lens, when). `skills/design-principles/SKILL.md` is only the entry point that points there; the standalone skill is built from both at every release (`scripts/build-skill.mjs`), and CI refuses a build whose links do not resolve inside it.
 
 - **The principle** names no framework, no tool, no company, no product, and no path or word from the project it was written for. Its examples use invented, ordinary things (cars, invoices, orders, a library).
 - **Framework code lives only in `examples/<framework>/` and in `enforcement/`.** Never in the principle's own pages. If a rule needs a Laravel word to be understood, the rule is not yet stated generally enough.

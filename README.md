@@ -47,7 +47,7 @@ Coding agents are very good at producing code that works right now and noticeabl
 
 These principles do not make that wall disappear. What they do is move it: by giving the agent explicit rules about shape, ownership, purity, identity, and placement — rules it can check rather than intuit — a much larger amount of code can be written before the codebase stops being easy to extend. And because the rules are the same ones humans review against, the code the agent produces stays legible to the people who will maintain it.
 
-Start at [`skills/design-principles/SKILL.md`](skills/design-principles/SKILL.md) — the index that tells an agent (or a human) which lens applies when.
+Start at [`principles/README.md`](principles/README.md) — the index that tells an agent (or a human) which lens applies when. The principles are what this repository is for; the skill, the npm package, the command line and the plugin are ways to hand them out.
 
 ## The package and the command line
 
@@ -101,24 +101,29 @@ The repo is a Claude Code plugin marketplace containing one plugin. In Claude Co
 
 The skill then loads automatically when a task matches its description, or on demand as `/design-principles:design-principles`. Update with `/plugin marketplace update design-principles`.
 
-**Without the plugin system** (other agents, or a plain skills directory): clone and symlink the skill folder.
+**Without the plugin system** (other agents, or a plain skills directory): every release attaches the standalone skill, `design-principles.skill`, to its [GitHub release](https://github.com/RasmusGodske/design-principles/releases). It is a zip with `SKILL.md` at the top and the principles beside it as reference files; unzip it into a skills folder.
 
 ```sh
-git clone https://github.com/RasmusGodske/design-principles.git ~/.local/share/design-principles
-ln -s ~/.local/share/design-principles/skills/design-principles ~/.claude/skills/design-principles
+mkdir -p ~/.claude/skills/design-principles
+unzip design-principles.skill -d ~/.claude/skills/design-principles
 ```
 
-Update with `git -C ~/.local/share/design-principles pull`. Use one method or the other; both at once loads the skill twice.
+To build it yourself: `node scripts/build-skill.mjs` writes `dist/design-principles.skill` (a build output, never committed).
 
 ## Layout
 
 ```
-skills/design-principles/
-  SKILL.md                         index — which lens, when; how framework examples work
+principles/
+  README.md                        index: which lens, when; how framework examples work
   <principle>/README.md            the principle (stack-agnostic)
+  <principle>/rules.md             its rules, each with a stable key
   <principle>/*.md                 deeper sub-docs, read on demand
   <principle>/examples/            worked examples in neutral pseudocode
   <principle>/examples/<stack>/    the real names / wiring / enforcement for one stack
+  <principle>/enforcement/         how each rule can be checked
+  <principle>/changes/<version>/   what changed, with a frozen snapshot of the principle at that version
+skills/design-principles/SKILL.md  the plugin's skill: when to load the principles, pointing into principles/
+skills/writing-design-principles/  the guide for changing a principle
 ```
 
 Framework examples today: `laravel` (for `deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree` and `explicit-events`), `nestjs` (for `deep-modules` and `testing`), `rust` and `fastapi` (for `deep-modules`) and `vue` (for `explicit-events` and `component-packages`). To add a stack, copy the shape of an existing `examples/<stack>/` folder; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.

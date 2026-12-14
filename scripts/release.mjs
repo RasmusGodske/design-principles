@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { splitFrontmatter } from '../cli/lib/frontmatter.mjs';
 import { loadAll, parseRules, principlesDir, readText, walk } from '../cli/lib/model.mjs';
 import { LEVELS, bump, maxLevel } from '../cli/lib/semver.mjs';
-import { readChange, requiredLevel } from '../cli/lib/structure.mjs';
+import { CHANGE_SECTIONS, readChange, requiredLevel } from '../cli/lib/structure.mjs';
 
 const rank = (level) => LEVELS.indexOf(level);
 
@@ -46,14 +46,23 @@ export function plan(root, { cliChanged = false, baseVersion = null } = {}) {
     const level = maxLevel(required, proposed);
     principles.push({ name: p.name, from: p.version, to: bump(p.version, level), level, description });
   }
+  // A change to the package itself (its layout, say) that no principle's keys show: changes/next/change.md at the root.
+  const packageChange = readChange(root, 'next');
+  if (packageChange) {
+    for (const section of CHANGE_SECTIONS) if (!packageChange.headings.includes(section)) errors.push(`changes/next/change.md: missing section "## ${section}"`);
+    if (!packageChange.data.description || typeof packageChange.data.description !== 'string') errors.push('changes/next/change.md: frontmatter needs a one-line `description`');
+    if (!LEVELS.includes(packageChange.data.bump)) errors.push('changes/next/change.md: `bump` (patch, minor or major) says how much the package changes');
+  }
   let level = null;
   for (const x of principles) level = maxLevel(level, x.level === 'new' ? 'minor' : x.level);
+  if (packageChange && LEVELS.includes(packageChange.data.bump)) level = maxLevel(level, packageChange.data.bump);
   if (!level && cliChanged) level = 'patch';
   return {
     current: baseVersion ?? pkg.version,
     next: level ? bump((baseVersion ?? pkg.version).split('-')[0], level) : null,
     level,
     principles,
+    package: packageChange ? { description: packageChange.data.description, bump: packageChange.data.bump } : null,
     errors,
   };
 }
@@ -78,9 +87,15 @@ export function apply(root, options = {}) {
     fs.rmSync(path.join(dir, 'changes', 'next'), { recursive: true });
     copyTree(dir, path.join(target, 'snapshot'), ['changes']);
   }
+  if (result.package) {
+    const target = path.join(root, 'changes', result.next);
+    fs.mkdirSync(target, { recursive: true });
+    fs.renameSync(path.join(root, 'changes', 'next', 'change.md'), path.join(target, 'change.md'));
+    fs.rmSync(path.join(root, 'changes', 'next'), { recursive: true });
+  }
   const versions = Object.fromEntries(loadAll(root).map((p) => [p.name, p.version]));
   const changed = result.principles.map(({ name, from, to, description }) => ({ name, from, to, description }));
-  fs.writeFileSync(path.join(root, 'principles.json'), `${JSON.stringify({ version: result.next, principles: versions, changed }, null, 2)}\n`);
+  fs.writeFileSync(path.join(root, 'principles.json'), `${JSON.stringify({ version: result.next, ...(result.package ? { package: result.package.description } : {}), principles: versions, changed }, null, 2)}\n`);
   for (const file of ['package.json', path.join('.claude-plugin', 'plugin.json')]) {
     const full = path.join(root, file);
     const json = JSON.parse(fs.readFileSync(full, 'utf8'));
@@ -93,16 +108,18 @@ export function apply(root, options = {}) {
 export function notes(result) {
   const lines = [`Design principles ${result.next ?? result.version}`, ''];
   const list = result.principles ?? [];
+  if (result.package) lines.push(result.package, '');
   for (const x of list) lines.push(`- **${x.name}** ${x.from ?? 'new'} → ${x.to}: ${x.description}`);
-  if (list.length === 0) lines.push('- The command line tool and packaging changed; no principle changed.');
+  if (list.length === 0 && !result.package) lines.push('- The command line tool and packaging changed; no principle changed.');
   return lines.join('\n');
 }
 
 /** Has anything the package ships changed against the base ref (the pull request's base)? */
 export function shippedChangedSince(root, base) {
   try {
-    const out = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`, '--', 'cli', 'skills', '.claude-plugin', 'README.md', 'LICENSE'], { cwd: root, encoding: 'utf8' });
-    return out.split('\n').some((f) => f && f !== '.claude-plugin/plugin.json' && !/^skills\/design-principles\/[^/]+\/changes\//.test(f));
+    const out = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`, '--', 'cli', 'skills', 'principles', '.claude-plugin', 'README.md', 'LICENSE'], { cwd: root, encoding: 'utf8' });
+    // A file inside a principle's folder is that principle's change (it bumps its own version); the index beside the folders is the package's.
+    return out.split('\n').some((f) => f && f !== '.claude-plugin/plugin.json' && !/^principles\/[^/]+\//.test(f));
   } catch {
     return false; // no base to compare with: the keys alone decide
   }
@@ -130,7 +147,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       console.log(JSON.stringify(result, null, 2));
     } else if (command === 'notes') {
       const file = JSON.parse(fs.readFileSync(path.join(root, 'principles.json'), 'utf8'));
-      console.log(notes({ version: file.version, principles: file.changed }));
+      console.log(notes({ version: file.version, package: file.package, principles: file.changed }));
     } else {
       console.error('usage: release.mjs plan|apply|notes [--base <ref>]');
       process.exit(2);

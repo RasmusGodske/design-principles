@@ -12,7 +12,7 @@ export const ENFORCEMENT_SECTIONS = {
 
 /** Directory holding the principles, given the root of a checkout or of the installed package. */
 export function principlesDir(packageRoot) {
-  return path.join(packageRoot, 'skills', 'design-principles');
+  return path.join(packageRoot, 'principles');
 }
 
 export function listPrinciples(packageRoot) {

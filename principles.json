@@ -1,5 +1,6 @@
 {
-  "version": "1.6.8",
+  "version": "2.0.0",
+  "package": "The principles moved from skills/design-principles/ to principles/; the skill is a short entry point, and a standalone design-principles.skill is built and attached to every release.",
   "principles": {
     "acting-on-behalf": "1.0.2",
     "component-packages": "1.0.1",

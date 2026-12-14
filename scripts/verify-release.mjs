@@ -7,8 +7,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { splitFrontmatter } from '../cli/lib/frontmatter.mjs';
 import { loadAll, parseRules } from '../cli/lib/model.mjs';
-import { bump, compare, isVersion, maxLevel } from '../cli/lib/semver.mjs';
+import { LEVELS, bump, compare, isVersion, maxLevel } from '../cli/lib/semver.mjs';
 import { readChange, requiredLevel } from '../cli/lib/structure.mjs';
+import { baseLocation, changedFiles as principleFiles } from './principle-changes.mjs';
 
 const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const gitShow = (root, ref, file) => {
@@ -18,22 +19,22 @@ const gitShow = (root, ref, file) => {
     return null;
   }
 };
-const P = 'skills/design-principles';
 
 export function verifyRelease(root, base) {
   const errors = [];
   const changedFiles = git(root, ['diff', '--name-only', `${base}...HEAD`]).split('\n').filter(Boolean);
   const principles = loadAll(root);
   const levels = [];
+  const baseDir = baseLocation(root, base);
   for (const p of principles) {
     if (p.hasNext) errors.push(`${p.name}: changes/next is still there; run \`npm run release:apply\` and commit the result (the release is part of the pull request)`);
-    const mine = changedFiles.filter((f) => f.startsWith(`${P}/${p.name}/`));
-    const outside = mine.filter((f) => !f.startsWith(`${P}/${p.name}/changes/`));
-    const baseVersions = git(root, ['ls-tree', '-d', '--name-only', base, `${P}/${p.name}/changes/`])
+    const mine = principleFiles(root, base, p.name);
+    const outside = mine.filter((f) => !f.startsWith('changes/'));
+    const baseVersions = git(root, ['ls-tree', '-d', '--name-only', base, `${baseDir}/${p.name}/changes/`])
       .split('\n').filter(Boolean).map((x) => path.basename(x)).filter(isVersion).sort(compare);
     const baseVersion = baseVersions.length ? baseVersions[baseVersions.length - 1] : null;
     for (const v of baseVersions) {
-      const touched = mine.filter((f) => f.startsWith(`${P}/${p.name}/changes/${v}/`));
+      const touched = mine.filter((f) => f.startsWith(`changes/${v}/`));
       if (touched.length) errors.push(`${p.name}: released version ${v} is frozen but ${touched[0]} changed`);
     }
     if (outside.length === 0 && p.version === baseVersion) continue;
@@ -55,7 +56,7 @@ export function verifyRelease(root, base) {
       levels.push('minor');
       continue;
     }
-    const baseRules = gitShow(root, base, `${P}/${p.name}/rules.md`);
+    const baseRules = gitShow(root, base, `${baseDir}/${p.name}/rules.md`);
     const before = baseRules === null ? [] : parseRules(splitFrontmatter(baseRules).body).rules.map((r) => r.key);
     const required = requiredLevel(before, p.rules.map((r) => r.key));
     const proposed = change.data.bump;
@@ -66,10 +67,28 @@ export function verifyRelease(root, base) {
     levels.push(level);
   }
   // The package: the highest of the principle bumps; a patch for anything else it ships; unchanged otherwise.
-  const shipped = changedFiles.some((f) => /^(cli\/|skills\/|\.claude-plugin\/|README\.md$|LICENSE$)/.test(f) && f !== '.claude-plugin/plugin.json' && !new RegExp(`^${P}/[^/]+/changes/`).test(f));
+  const shipped = changedFiles.some((f) => /^(cli\/|skills\/|principles\/[^/]+$|\.claude-plugin\/|README\.md$|LICENSE$)/.test(f) && f !== '.claude-plugin/plugin.json');
   const basePkg = JSON.parse(gitShow(root, base, 'package.json') ?? '{"version":"0.0.0"}');
-  const pkgLevel = levels.length ? maxLevel(...levels) : shipped ? 'patch' : null;
+  // A change to the package itself, which no principle's keys show: changes/<version>/change.md at the root.
+  let packageLevel = null;
+  if (fs.existsSync(path.join(root, 'changes', 'next'))) errors.push('changes/next is still there; run `npm run release:apply` and commit the result (the release is part of the pull request)');
+  const addedPackageChanges = changedFiles.filter((f) => /^changes\/[^/]+\/change\.md$/.test(f));
+  const frozen = git(root, ['ls-tree', '-d', '--name-only', base, 'changes/']).split('\n').filter(Boolean).map((x) => path.basename(x)).filter(isVersion);
+  for (const v of frozen) if (changedFiles.some((f) => f.startsWith(`changes/${v}/`))) errors.push(`package change ${v} is frozen but a file under changes/${v}/ changed`);
+  for (const f of addedPackageChanges) {
+    const v = f.split('/')[1];
+    if (frozen.includes(v)) continue;
+    const change = readChange(root, v);
+    if (!isVersion(v)) errors.push(`${f}: a changes folder is a semantic version`);
+    else if (!LEVELS.includes(change?.data.bump)) errors.push(`${f}: \`bump\` (patch, minor or major) says how much the package changes`);
+    else packageLevel = maxLevel(packageLevel, change.data.bump);
+  }
+  const pkgLevel = levels.length || shipped || packageLevel ? maxLevel(...levels, shipped ? 'patch' : null, packageLevel) : null;
   const expectedPackage = pkgLevel ? bump(basePkg.version.split('-')[0], pkgLevel) : basePkg.version;
+  for (const f of addedPackageChanges) {
+    const v = f.split('/')[1];
+    if (!frozen.includes(v) && isVersion(v) && v !== expectedPackage) errors.push(`${f}: this change makes the package ${expectedPackage}, not ${v}; undo the release and run \`npm run release:apply\` once`);
+  }
   const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
   for (const file of ['package.json', '.claude-plugin/plugin.json', 'principles.json']) {
     const v = read(file).version;

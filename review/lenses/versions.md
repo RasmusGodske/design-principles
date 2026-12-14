@@ -3,7 +3,7 @@ type: binding-rule
 title: Lens - versions
 description: Checklist for the change file and the version rules - a change file with its sections, the right proposed bump, no hand-edited versions or snapshots.
 triggers:
-  - skills/design-principles/**
+  - principles/**
   - package.json
   - .claude-plugin/**
 ---

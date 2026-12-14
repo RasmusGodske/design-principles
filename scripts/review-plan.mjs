@@ -93,7 +93,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   console.log(JSON.stringify({ applies: result.applies, skipped: result.skipped }, null, 2));
   if (!process.argv.includes('--plan-only')) {
     fs.mkdirSync(out, { recursive: true });
-    const diff = git('diff', `${base}...HEAD`, '--', '.', ':(exclude)skills/design-principles/*/changes/*/snapshot');
+    const diff = git('diff', `${base}...HEAD`, '--', '.', ':(exclude)principles/*/changes/*/snapshot');
     fs.writeFileSync(path.join(out, 'diff.patch'), diff.length > 600_000 ? `${diff.slice(0, 600_000)}\n[diff cut at 600000 characters]\n` : diff);
     fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify({ applies: result.applies, skipped: result.skipped }, null, 2));
     fs.writeFileSync(path.join(out, 'brief.md'), brief(result));
