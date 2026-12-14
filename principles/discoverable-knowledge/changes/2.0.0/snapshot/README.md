@@ -45,7 +45,7 @@ So you write the description once, at the doc, and every reference to it inherit
 
 ## Prior art: the Open Knowledge Format
 
-This discipline is a close cousin of Google's **Open Knowledge Format (OKF)** — markdown files with YAML frontmatter, cross-linked into a graph, with `index.md` files providing progressive disclosure. A repository that follows Discoverable Knowledge is, in effect, a conformant OKF bundle.
+This discipline is a close cousin of Google's **Open Knowledge Format (OKF)** — markdown files with YAML frontmatter, cross-linked into a graph, with index files providing progressive disclosure. A repository that follows Discoverable Knowledge is, in effect, a conformant OKF bundle.
 
 The one deliberate divergence is the point of the whole thing. OKF's conformance rules *require consumers to tolerate broken cross-links* — it gives you a format but **no reachability guarantee**. Discoverable Knowledge adds exactly the guarantee OKF omits: every governed document must be reachable, and an orphan is a defect, not a tolerated edge case.
 

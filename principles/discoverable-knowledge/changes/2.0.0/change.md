@@ -1,6 +1,6 @@
 ---
 description: A link may carry one note, a "read when" line; index nodes are `README.md` files, as documentation placement says.
-bump: patch
+bump: major
 ---
 
 ## What changed
@@ -13,7 +13,7 @@ Two principles contradicted each other; a project could not satisfy both. Docume
 
 ## How to migrate
 
-Nothing, unless a project deleted its read-when lines to satisfy the old wording: they may come back.
+Rename each `index.md` that serves as a directory's index node, outside a tool's own subtree, to `README.md`, and update the links to it so the trail goes through the `README.md`. A project that deleted its read-when lines to satisfy the old wording may bring them back.
 
 ## How to enforce
 

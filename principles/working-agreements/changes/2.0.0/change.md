@@ -13,7 +13,7 @@ A reader who opens a directory expects its `README.md`. A principle that asks fo
 
 ## How to migrate
 
-Rename `working-agreements/index.md` to `working-agreements/README.md` in each repository and fix the links to it (the module READMEs, `CLAUDE.md`, any check that reads the old name). The content stays as it is.
+Rename `working-agreements/index.md` to `working-agreements/README.md` in each repository and fix the links to it (the module READMEs, the coding agent's configuration file if the project has one, any check that reads the old name). The content stays as it is.
 
 ## How to enforce
 

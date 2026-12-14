@@ -10,7 +10,7 @@
     "deep-modules": "2.0.1",
     "detachable-domain": "1.0.2",
     "deterministic-tests": "1.0.2",
-    "discoverable-knowledge": "1.0.3",
+    "discoverable-knowledge": "2.0.0",
     "documentation-placement": "1.1.2",
     "every-action-through-a-service": "1.1.2",
     "explicit-events": "1.0.2",
@@ -34,7 +34,7 @@
     {
       "name": "discoverable-knowledge",
       "from": "1.0.2",
-      "to": "1.0.3",
+      "to": "2.0.0",
       "description": "A link may carry one note, a \"read when\" line; index nodes are `README.md` files, as documentation placement says."
     },
     {
