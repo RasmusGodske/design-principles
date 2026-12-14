@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COVERAGE_DIR, checkCoverage, coverageFile, initCoverage } from './lib/coverage.mjs';
+import { COVERAGE_DIR, checkCoverage, coverageFile, initCoverage, moveCoverage } from './lib/coverage.mjs';
 import { loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
 import { splitFrontmatter } from './lib/frontmatter.mjs';
 import { findRefs } from './lib/refs.mjs';
@@ -29,7 +29,7 @@ const HELP = `design-principles ${pkg.version}
 
   show <key|principle> [--enforcement]   a rule by key (statement, how it is checked) or a principle (its page and rules)
   list [--retired]                       every principle with its version and rule keys
-  whatsnew [--major] [--paths] [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at, majors first; --major leaves out patches that touch no rule; --paths adds each change file's path
+  whatsnew [--major] [--paths] [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at, majors first; --major shows majors, minors and patches that touch a rule (leaves out the rest); --paths adds each change file's path
                                          (--latest: against the newest published version, fetched with npm)
   coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules; lists what is out of date
   coverage init [--dir <dir>] [--flat]   write a not-yet file (placeholder reason) for every rule that has none, and an empty
@@ -45,6 +45,7 @@ const COVERAGE_HELP = `design-principles coverage: how this repository follows t
   coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists what is out of date (--strict: fails on it)
   coverage init [--dir <dir>] [--flat] write a not-yet file with a placeholder reason for every rule that has none, and an empty
                                       sources.json if there is none; never overwrites a file
+  coverage move --flat|--folders      move the existing files to the flat layout, or into one folder per principle; never overwrites
   coverage --all                      also list, rule by rule, those whose text is unchanged since the file was written
   coverage --review                   the rules marked "review", with their lens
 
@@ -180,6 +181,18 @@ function coverage() {
     out(`${created.length} file(s) written, ${kept} already there and left alone. Each new rule file is not-yet with a placeholder reason: replace it.`);
     return 0;
   }
+  if (args[0] === 'move') {
+    const flat = flag('--flat');
+    const folders = flag('--folders');
+    if (Boolean(flat) === Boolean(folders)) {
+      console.error('Say which layout: design-principles coverage move --flat  or  --folders');
+      return 2;
+    }
+    const { moved, kept, problems } = moveCoverage(packageRoot, process.cwd(), { dir, flat: Boolean(flat) });
+    for (const p of problems) console.error(`  - ${p}`);
+    out(`${moved.length} file(s) moved ${flat ? 'flat into' : 'into principle folders under'} ${dir}/, ${kept} already there.`);
+    return problems.length ? 1 : 0;
+  }
   if (flag('--review')) return reviewList(dir);
   if (args.length) {
     console.error(`Unknown coverage argument "${args[0]}". Try: design-principles coverage --help`);
@@ -196,8 +209,8 @@ function coverage() {
     const needs = outdated.filter((o) => o.what !== 'same');
     const same = outdated.filter((o) => o.what === 'same');
     out(`${outdated.length} rule(s) last looked at against an older version (an upgrade to-do list):`);
-    if (needs.length) out(`${needs.length} whose text changed or that are new since then (read these):`);
-    for (const o of needs) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}${o.what === 'changed' ? '  (text changed)' : o.what === 'new' ? '  (new text)' : ''}`);
+    if (needs.length) out(`${needs.length} whose text changed, that are new, or that cannot be compared since then (read these):`);
+    for (const o of needs) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}${o.what === 'changed' ? '  (text changed)' : o.what === 'new' ? '  (new text)' : o.what === 'unknown' ? '  (no snapshot of the version you looked at to compare with)' : ''}`);
     if (same.length) {
       out(`${same.length} whose text is the same as when you looked; the principle changed around them (\`design-principles whatsnew --major\` says what), so a look is only for a major:`);
       if (all) for (const o of same) out(`  ${o.key}  looked at ${o.looked}, installed ${o.installed}`);

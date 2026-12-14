@@ -29,6 +29,40 @@ export function coverageFile(base, principle, key) {
   for (const file of [path.join(base, principle, `${key}.md`), path.join(base, `${key}.md`)]) if (fs.existsSync(file)) return file;
   return null;
 }
+/**
+ * Move every coverage file to the other layout: into its principle's folder (`flat: false`) or flat into the coverage folder.
+ * Never overwrites; empty principle folders are removed. Returns { moved, kept }.
+ */
+export function moveCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR, flat = false } = {}) {
+  const base = path.join(repoRoot, dir);
+  const moved = [];
+  let kept = 0;
+  const problems = [];
+  const principles = loadAll(packageRoot);
+  const owner = new Map(principles.flatMap((p) => [...p.rules, ...p.retired].map((r) => [r.key, p.name])));
+  const files = [];
+  for (const entry of fs.existsSync(base) ? fs.readdirSync(base, { withFileTypes: true }) : []) {
+    if (entry.isDirectory()) for (const f of fs.readdirSync(path.join(base, entry.name)).filter((n) => n.endsWith('.md'))) files.push(path.join(base, entry.name, f));
+    else if (entry.name.endsWith('.md') && KEY_PATTERN.test(entry.name.slice(0, -3))) files.push(path.join(base, entry.name));
+  }
+  for (const file of files) {
+    const key = path.basename(file, '.md');
+    const principle = owner.get(key);
+    if (!principle) { problems.push(`${path.relative(repoRoot, file)}: "${key}" is not a rule of the installed version, left where it is`); continue; }
+    const target = flat ? path.join(base, `${key}.md`) : path.join(base, principle, `${key}.md`);
+    if (target === file) { kept += 1; continue; }
+    if (fs.existsSync(target)) { problems.push(`${path.relative(repoRoot, file)}: ${path.relative(repoRoot, target)} exists already, left alone`); continue; }
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.renameSync(file, target);
+    moved.push(path.relative(repoRoot, target));
+  }
+  for (const entry of fs.existsSync(base) ? fs.readdirSync(base, { withFileTypes: true }) : []) {
+    const folder = path.join(base, entry.name);
+    if (entry.isDirectory() && fs.readdirSync(folder).length === 0) fs.rmdirSync(folder);
+  }
+  return { moved, kept, problems };
+}
+
 export const PLACEHOLDER = 'Not looked at yet. Replace this with why it is not yet, and what would close it.';
 
 /**
@@ -150,13 +184,13 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
       const named = (field, table, label) => {
         const names = [data[field]].flat().filter(Boolean);
         for (const written of names) {
-          // A lens may name one point of its checklist: `structure#3`. The point must be a numbered item of the lens file.
+          // A lens may name one point of its checklist: `structure#3` or `structure#DM17`. The point must be a numbered or labelled item of the lens file.
           const [name, point, ...rest] = field === 'lens' ? String(written).split('#') : [written, undefined];
           if (rest.length) fail(where, `${label} "${written}": one point only, like \`${name}#${point}\``);
           const entry = name in table ? sourcePaths(table[name]) : null;
           if (point !== undefined && entry) {
             const text = entry.map((file) => readText(path.join(repoRoot, file)) ?? '').join('\n');
-            if (!/^\d+$/.test(point) || !new RegExp(`^\\s*(?:[-*]\\s+)?(?:\\*\\*)?${point}[.)](?:\\*\\*)?\\s`, 'm').test(text)) fail(where, `${label} "${name}" has no point ${point} (a numbered item of ${entry[0]})`);
+            if (!/^[A-Za-z]*\d+$/.test(point) || !new RegExp(`^\\s*(?:[-*]\\s+)?(?:\\*\\*)?${point}[.)](?:\\*\\*)?\\s`, 'm').test(text)) fail(where, `${label} "${name}" has no point ${point} (a numbered item of ${entry[0]})`);
           }
           if (!(name in table)) fail(where, `${label} "${name}" is not in sources.json`);
           else if (!entry) fail(where, `${label} "${name}" has no path in sources.json (a path, a list of paths, or { "path": ..., "note": ... })`);

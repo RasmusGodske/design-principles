@@ -364,9 +364,36 @@ test('coverage: the to-do says which rules changed their text since the file was
   coverage(repo, { 'alpha.one': file('review', 'lens: structure\n', undefined, '1.0.0'), 'alpha.two': file('review', 'lens: structure\n', undefined, '1.0.0') });
   write(repo, 'lenses/structure.md', '# S\n');
   const r = run(['coverage'], { root, cwd: repo });
-  assert.match(r.out, /1 whose text changed or that are new since then \(read these\):\n {2}alpha\.one {2}looked at 1\.0\.0, installed 1\.1\.0 {2}\(text changed\)/);
+  assert.match(r.out, /1 whose text changed, that are new, or that cannot be compared since then \(read these\):\n {2}alpha\.one {2}looked at 1\.0\.0, installed 1\.1\.0 {2}\(text changed\)/);
   assert.match(r.out, /1 whose text is the same as when you looked.*\n {2}alpha: 1/);
   assert.doesNotMatch(r.out, /alpha\.two {2}looked/);
+});
+
+test('coverage: a lens point may carry a label, like DM17', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure#DM17\n'), 'alpha.two': file('review', 'lens: structure#DM2\n') });
+  write(repo, 'lenses/structure.md', '# S\n\n- **DM17.** First.\n- **DM3.** Second.\n');
+  const r = run(['coverage'], { root, cwd: repo });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /no point DM2/);
+  assert.doesNotMatch(r.err, /no point DM17/);
+});
+
+test('coverage move: to the flat layout and back, never over a file, empty folders removed', () => {
+  const { root } = released();
+  const repo = tmp();
+  coverage(repo, { 'alpha.one': file('not-yet', '', 'Not guarded yet: nothing checks it.'), 'alpha.two': file('not-yet', '', 'Not guarded yet: nothing checks it.') });
+  let r = run(['coverage', 'move', '--flat'], { root, cwd: repo });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /2 file\(s\) moved flat/);
+  assert.ok(fs.existsSync(path.join(repo, 'design-principle-coverage/alpha.one.md')));
+  assert.ok(!fs.existsSync(path.join(repo, 'design-principle-coverage/alpha')));
+  assert.equal(run(['coverage'], { root, cwd: repo }).code, 0);
+  r = run(['coverage', 'move', '--folders'], { root, cwd: repo });
+  assert.match(r.out, /2 file\(s\) moved into principle folders/);
+  assert.ok(fs.existsSync(path.join(repo, 'design-principle-coverage/alpha/alpha.two.md')));
+  assert.equal(run(['coverage', 'move'], { root, cwd: repo }).code, 2);
 });
 
 test('coverage: a stale reviewed version is an upgrade to-do, and fails only with --strict', () => {
