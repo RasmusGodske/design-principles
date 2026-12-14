@@ -1,6 +1,5 @@
 {
-  "version": "5.0.2",
-  "package": "The upgrade to-do says which rules changed their text; whatsnew puts majors first, names the rules each change touches and has --major.",
+  "version": "5.0.3",
   "principles": {
     "acting-on-behalf": "1.0.3",
     "component-packages": "1.0.3",
