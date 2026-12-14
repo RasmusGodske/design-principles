@@ -20,7 +20,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 ## Needs review
 
 - `discoverable-knowledge.description-answers-a-question`: ask whether a reader could decide to open the document from the description alone.
-- `discoverable-knowledge.link-adds-no-gloss`: ask whether the text beside a link copies or paraphrases the target's description.
+- `discoverable-knowledge.link-adds-no-gloss`: ask whether the text beside a link copies or paraphrases the target's description (a "read when" line is the one allowed note).
 - `discoverable-knowledge.lateral-links-say-why`: ask what the sentence next to a lateral link tells the reader about the relationship.
 - `discoverable-knowledge.index-routes-only`: ask whether anyone would open the index for its own content.
 - `discoverable-knowledge.one-pointer-to-ecosystem`: ask whether the trail says the ecosystem exists and how it is discovered.

@@ -59,7 +59,7 @@ The principle does not say *how* to ask: not every project has the same tools. *
 
 ## The root index
 
-`working-agreements/index.md` (`type: index`) has one list. **Every agreement in the repository is on it**, root-level and module-level, one line each, in this shape:
+`working-agreements/README.md` (`type: index`) has one list. **Every agreement in the repository is on it**, root-level and module-level, one line each, in this shape:
 
 ```markdown
 - [Scope of changes](./scope-of-changes.md): read always, before you change anything.

@@ -8,7 +8,7 @@ description: 'What a builder (an agent or a person) does with working agreements
 
 > The idea is in the [README](./README.md). This page is what to do with it while you work.
 
-1. **Open the root index first** (`working-agreements/index.md`), every time you start. It is short on purpose. When you work inside a module, its `README.md` also lists every agreement under it, so reading that is enough for that part.
+1. **Open the root index first** (`working-agreements/README.md`), every time you start. It is short on purpose. When you work inside a module, its `README.md` also lists every agreement under it, so reading that is enough for that part.
 2. **Read the ones marked read always.** They hold what applies to every change: what you may decide alone, and who approves and merges.
 3. **For each other link, compare its read-when with the files you will touch.** Open the ones that match. Skip the rest: that is what the read-when is for, and reading everything to be safe is a failure of the index, not a virtue.
 4. **When you open an agreement, do what it says before you change the code:** run its listed checks in order, and note what each one found.

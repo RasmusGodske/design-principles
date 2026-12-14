@@ -129,7 +129,7 @@ Outside callers may not import directly. Routing here goes through the module's 
 
 - **Purpose:** The module's working agreements: what an agent may decide alone in this module and what it must run by a person (see [Working Agreements](../working-agreements/README.md)). They live inside the module because they are knowledge about this part of the code, and move and are deleted with it.
 - **Contents:** One markdown file per agreement, each opening with its own *Read when* line and, for a module, listing the concrete checks to run before changing the module.
-- **Listed in:** the module's own `README.md`, with a read-when line for each agreement **inside the module and inside every nested sub-module**, so reading one module's README shows every agreement underneath it. The same agreement is also listed in the repository's root `working-agreements/index.md`, and in the README of every module above it.
+- **Listed in:** the module's own `README.md`, with a read-when line for each agreement **inside the module and inside every nested sub-module**, so reading one module's README shows every agreement underneath it. The same agreement is also listed in the repository's root `working-agreements/README.md`, and in the README of every module above it.
 - **When to add:** When the agreement governs this module and nothing outside it. One that governs two sibling modules lives in their nearest common parent, never in both; one that governs no particular part lives in the repository's root `working-agreements/`. See [where an agreement lives](../working-agreements/README.md#where-an-agreement-lives).
 
 ## Wiring

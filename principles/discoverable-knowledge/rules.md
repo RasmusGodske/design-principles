@@ -14,7 +14,7 @@ description: Every rule of Discoverable Knowledge, each as one statement with it
 - `discoverable-knowledge.title-matches-heading`: A document's first heading equals its frontmatter title.
 - `discoverable-knowledge.type-from-vocabulary`: A document's type is one of the project's canonical type list.
 - `discoverable-knowledge.description-answers-a-question`: A document's description is one sentence that answers the question the document answers and stands alone.
-- `discoverable-knowledge.link-adds-no-gloss`: A link does not repeat the target's description in a hand-written gloss.
+- `discoverable-knowledge.link-adds-no-gloss`: A link carries no hand-written copy of the target's description; the one note it may carry is a "read when" line.
 - `discoverable-knowledge.lateral-links-say-why`: A cross-reference between two content documents carries a sentence saying how they relate.
 - `discoverable-knowledge.index-routes-only`: An index node routes the reader onward and holds no content that belongs in a document of its own.
 - `discoverable-knowledge.one-pointer-to-ecosystem`: A self-discovering ecosystem is mentioned by one reachable document and not wired file by file.
