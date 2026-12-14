@@ -239,6 +239,13 @@ test('coverage: files may sit flat in the coverage folder, not in both places; i
   assert.equal(run(['coverage'], { root, cwd: repo }).code, 0);
   write(repo, 'design-principle-coverage/alpha/alpha.two.md', file('not-yet', '', 'Not guarded yet: nothing checks it.'));
   assert.match(run(['coverage'], { root, cwd: repo }).err, /a second file for "alpha\.two"/);
+  // loose files that are no key (a README, a dotfile) are ignored, as before; a key that is not a rule fails
+  fs.rmSync(path.join(repo, 'design-principle-coverage/alpha/alpha.two.md'));
+  write(repo, 'design-principle-coverage/README.md', '# About\n');
+  write(repo, 'design-principle-coverage/.gitkeep', '');
+  assert.equal(run(['coverage'], { root, cwd: repo }).code, 0);
+  write(repo, 'design-principle-coverage/alpha.typo.md', file('not-yet', '', 'Not guarded yet: nothing checks it.'));
+  assert.match(run(['coverage'], { root, cwd: repo }).err, /"alpha\.typo" is not a rule of the installed version/);
   const empty = tmp();
   assert.match(run(['coverage', 'init', '--flat'], { root, cwd: empty }).out, /3 file\(s\) written/);
   assert.ok(fs.existsSync(path.join(empty, 'design-principle-coverage/alpha.one.md')));

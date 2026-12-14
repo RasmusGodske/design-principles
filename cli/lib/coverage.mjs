@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
-import { loadAll, readText } from './model.mjs';
+import { KEY_PATTERN, loadAll, readText } from './model.mjs';
 import { compare, isVersion } from './semver.mjs';
 
 export const STATUSES = ['checked', 'review', 'not-yet', 'not-applicable'];
@@ -110,7 +110,7 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
     if (e.isDirectory()) {
       if (!principles.some((p) => p.name === e.name)) fail(e.name, 'not a principle of the installed version');
       for (const file of fs.readdirSync(path.join(base, e.name))) entries.push({ folder: e.name, file, where: `${e.name}/${file}` });
-    } else if (e.name !== 'sources.json') entries.push({ folder: null, file: e.name, where: e.name });
+    } else if (e.name.endsWith('.md') && KEY_PATTERN.test(e.name.slice(0, -3))) entries.push({ folder: null, file: e.name, where: e.name });
   }
   for (const { folder, file, where } of entries) {
     {
