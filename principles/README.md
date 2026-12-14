@@ -34,6 +34,7 @@ These are **lenses** — ways of looking at a design or a diff that sharpen the 
 | **Deterministic Tests** | A test gives the same answer every time it runs; every input it doesn't own — clock, randomness, network, shared state — is controlled by default in the base test case, and opting out is written down. | Whether a test's *answer* can be trusted | [deterministic-tests/](./deterministic-tests/README.md) |
 | **Component Packages** | Visual components live in pure packages (a generic one and a domain one); a component is a folder whose index is its public surface and whose page describes it; whatever talks to the server stays in a thin connected layer. | Frontend component *placement and boundaries* | [component-packages/](./component-packages/README.md) |
 | **Working Agreements** | Design principles are the contract for writing code; working agreements are the contract for collaboration: what an agent decides alone and what it runs by a person, kept next to the code they govern, each saying when to read it. | Who *decides* what, per repository and per part of the code | [working-agreements/](./working-agreements/README.md) |
+| **Watched Dependencies** | Nothing you depend on goes unwatched: libraries, base images, pipeline steps and pinned tools are pinned exactly, updated by a bot on a schedule after a waiting period, scanned on every build and on a timer, excepted only with a reason and an end date, and recorded one by one. | Whether what you *depend on* is kept safe over time | [watched-dependencies/](./watched-dependencies/README.md) |
 | **Documentation Placement** | Documentation lives at the altitude that matches it — code-describing docs beside the code, cross-cutting concepts centralized, a directory earning structure only as it grows. | Where documentation *lives* | [documentation-placement/](./documentation-placement/README.md) |
 | **Discoverable Knowledge** | Knowledge no one can find might as well not exist — every document reachable from a known root and every reference self-describing. | The documentation *graph* | [discoverable-knowledge/](./discoverable-knowledge/README.md) |
 
@@ -63,6 +64,7 @@ These are **lenses** — ways of looking at a design or a diff that sharpen the 
 | Writing a migration that drops a column or table, deletes rows, or changes existing data | Retire, Don't Erase |
 | Adding or moving a test, or choosing what a test targets | Testing, then Deep Modules → `testing.md` |
 | Writing a test that touches time, generated data or another service — or chasing a test that fails "for no reason" | Deterministic Tests |
+| Adding a dependency, a base image or a pipeline step, or setting up update and vulnerability tooling | Watched Dependencies |
 | Writing or relocating a doc | Documentation Placement, then Discoverable Knowledge |
 | Reviewing a diff | Walk the table top to bottom; name the lenses that apply and one finding each |
 

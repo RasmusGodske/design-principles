@@ -1,6 +1,5 @@
 {
-  "version": "7.0.0",
-  "package": "The upgrade to-do and --strict ask only about rules whose text changed, new rules and rules a change file names in touches; sources.json entries become keyed objects with a baseline that legacy names; a lens point cites a rule key and the CLI supplies the words.",
+  "version": "7.1.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
@@ -23,7 +22,15 @@
     "single-chokepoint-per-fact": "1.0.2",
     "testing": "1.0.2",
     "url-paths-are-a-tree": "1.1.2",
+    "watched-dependencies": "1.0.0",
     "working-agreements": "2.0.0"
   },
-  "changed": []
+  "changed": [
+    {
+      "name": "watched-dependencies",
+      "from": null,
+      "to": "1.0.0",
+      "description": "A new principle: nothing you depend on goes unwatched; dependencies are pinned exactly, updated by a bot on a schedule after a waiting period, scanned on every build and on a timer, excepted only with a reason and an end date, and recorded one by one."
+    }
+  ]
 }
