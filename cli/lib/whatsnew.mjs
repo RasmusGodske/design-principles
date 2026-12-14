@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
 import { COVERAGE_DIR } from './coverage.mjs';
-import { loadAll } from './model.mjs';
+import { KEY_PATTERN, loadAll } from './model.mjs';
 import { compare, isVersion } from './semver.mjs';
 
 /** The principle versions a repository last looked at, from its coverage files: the oldest per principle. */
@@ -11,12 +11,17 @@ export function recordedVersions(repoRoot) {
   const base = path.join(repoRoot, COVERAGE_DIR);
   const recorded = {};
   if (!fs.existsSync(base)) return recorded;
-  for (const folder of fs.readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory())) {
-    for (const file of fs.readdirSync(path.join(base, folder.name)).filter((f) => f.endsWith('.md'))) {
-      const { data } = splitFrontmatter(fs.readFileSync(path.join(base, folder.name, file), 'utf8'));
-      if (!isVersion(data.version ?? '')) continue;
-      if (!recorded[folder.name] || compare(data.version, recorded[folder.name]) < 0) recorded[folder.name] = data.version;
-    }
+  // A file sits in its principle's folder, or flat in the coverage folder (then the key's first word is the principle).
+  const files = [];
+  for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      for (const file of fs.readdirSync(path.join(base, entry.name)).filter((f) => f.endsWith('.md'))) files.push({ principle: entry.name, full: path.join(base, entry.name, file) });
+    } else if (entry.name.endsWith('.md') && KEY_PATTERN.test(entry.name.slice(0, -3))) files.push({ principle: entry.name.split('.')[0], full: path.join(base, entry.name) });
+  }
+  for (const { principle, full } of files) {
+    const { data } = splitFrontmatter(fs.readFileSync(full, 'utf8'));
+    if (!isVersion(data.version ?? '')) continue;
+    if (!recorded[principle] || compare(data.version, recorded[principle]) < 0) recorded[principle] = data.version;
   }
   return recorded;
 }

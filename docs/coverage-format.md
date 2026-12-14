@@ -1,6 +1,6 @@
 # Coverage: how a repository says how it follows the principles
 
-Like an audit form. A repository that follows these principles keeps a folder at its root, `design-principle-coverage/`: one folder per principle, one markdown file per rule, named by the rule's key.
+Like an audit form. A repository that follows these principles keeps a folder at its root, `design-principle-coverage/`: one markdown file per rule, named by the rule's key, in one folder per principle (or flat, see below).
 
 ```
 design-principle-coverage/
@@ -42,6 +42,10 @@ import of anything else. Two legacy modules are on the test's baseline, which on
 }
 ```
 
+**Old code that still breaks a rule.** The four statuses stay. A `checked` or `review` file may carry `legacy: <where>`, for example `legacy: baseline in module-boundaries`: the rule holds for new code and is guarded, and old code still breaks it, the known breaches listed in the baseline named there. It tells "all good" apart from "guarded, old breaches remain". The summary counts them (`2 with legacy breaches, baselined`), and `coverage --review` shows it. Remove the line when the baseline is empty. It is not allowed on `not-yet`: a rule nobody guards has no baseline to point at.
+
+**A lens may name one point.** `lens: structure#3` says point 3 of that lens file; the CLI checks that the file has a numbered item `3.`. Write it without a space before the `#` (`structure#3`): the frontmatter reads ` #` as the start of a comment. The point numbers live in your lens file, so renumbering it fails the check instead of silently pointing at another point.
+
 A file may name several sources: `check: [module-boundaries, import-lint]`, or a block list under `lens:`. A `sources.json` entry is a path, a list of paths (a check that is one step over several files), or an object with a `note` for people, when the source is one case in a mixed file:
 
 ```json
@@ -58,7 +62,7 @@ Every path must exist; each name in a file must be in `sources.json`.
 
 A check or lens that has no file of its own (a compiler flag, a scanner run by a CI step) still needs one path in `sources.json`: point at the file that configures it (a config file, the workflow step's file) and say what it covers in the `note`.
 
-**Rule keys are file names.** `deep-modules.public-surface-only` becomes `design-principle-coverage/deep-modules/deep-modules.public-surface-only.md`, so a repository's own checks over file names (a banned-word scan, a naming lint) see the key. A key can contain a word that check bans (a rule about legacy code has `legacy` in its key); exclude `design-principle-coverage/` from such a scan rather than rename the file, because the file name must be the key. The folder is named after the principle for the same reason; a lint that treats a folder of that name as something of its own (an agreements folder, say) needs the same exclusion.
+**Rule keys are file names.** `deep-modules.public-surface-only` becomes `design-principle-coverage/deep-modules/deep-modules.public-surface-only.md`, so a repository's own checks over file names (a banned-word scan, a naming lint) see the key. A key can contain a word that check bans (a rule about legacy code has `legacy` in its key); exclude `design-principle-coverage/` from such a scan rather than rename the file, because the file name must be the key. The folder is named after the principle, and a lint that treats a folder of that name as something of its own (an agreements folder, say) would take it for one. Either exclude `design-principle-coverage/` from that lint, or keep the files flat: a file may sit directly in `design-principle-coverage/` instead of in its principle's folder (`design-principle-coverage/working-agreements.module-agreement-has-checks.md`), and `coverage init --flat` writes them that way. A rule has one file, in one place. Other loose files in the folder (a README, a dotfile) are ignored; a loose `.md` file whose name looks like a rule key (`word.word`) is read as a rule file, so a mistyped key fails.
 
 ## Starting
 

@@ -7,25 +7,35 @@
 // A file's frontmatter:  status: checked | review | not yet | not applicable
 //                        check: <name>        (status checked)
 //                        lens: <name> or claude_rule: <name>   (status review)
+//                        legacy: <where the baseline of old breaches is>   (optional, with checked or review: old code still breaks the rule)
 //                        version: <principle version it was last looked at against>
 // and its body says how the repository complies, or why it does not yet.
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
-import { loadAll, readText } from './model.mjs';
+import { KEY_PATTERN, loadAll, readText } from './model.mjs';
 import { compare, isVersion } from './semver.mjs';
 
 export const STATUSES = ['checked', 'review', 'not-yet', 'not-applicable'];
 // The spelling with a space was the tool's first; it is still read, with a warning, so repositories that wrote it keep passing.
 const SPACED = { 'not yet': 'not-yet', 'not applicable': 'not-applicable' };
 export const COVERAGE_DIR = 'design-principle-coverage';
+
+/**
+ * The file of a rule: in its principle's folder, or flat in the coverage folder (a repository whose own tools take a
+ * folder named like a principle for something else keeps the files flat). Returns null when there is none.
+ */
+export function coverageFile(base, principle, key) {
+  for (const file of [path.join(base, principle, `${key}.md`), path.join(base, `${key}.md`)]) if (fs.existsSync(file)) return file;
+  return null;
+}
 export const PLACEHOLDER = 'Not looked at yet. Replace this with why it is not yet, and what would close it.';
 
 /**
  * Write a coverage file for every rule of the installed version that has none, as `not-yet` with the placeholder
  * reason, and an empty sources.json if there is none. Never overwrites a file. Returns { created, kept }.
  */
-export function initCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}) {
+export function initCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR, flat = false } = {}) {
   const base = path.join(repoRoot, dir);
   const created = [];
   let kept = 0;
@@ -37,14 +47,14 @@ export function initCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {})
   }
   for (const p of loadAll(packageRoot)) {
     for (const r of p.rules) {
-      const file = path.join(base, p.name, `${r.key}.md`);
-      if (fs.existsSync(file)) {
+      if (coverageFile(base, p.name, r.key)) {
         kept += 1;
         continue;
       }
+      const file = flat ? path.join(base, `${r.key}.md`) : path.join(base, p.name, `${r.key}.md`);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, `---\nstatus: not-yet\nversion: ${p.version ?? '1.0.0'}\n---\n\n${PLACEHOLDER}\n`, { flag: 'wx' });
-      created.push(path.join(dir, p.name, `${r.key}.md`));
+      created.push(path.relative(repoRoot, file));
     }
   }
   return { created, kept };
@@ -91,14 +101,19 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
     for (const r of p.rules) liveKeys.set(r.key, p);
     for (const r of p.retired) retiredKeys.add(r.key);
   }
-  const summary = { checked: 0, review: 0, 'not-yet': 0, 'not-applicable': 0 };
+  const summary = { checked: 0, review: 0, 'not-yet': 0, 'not-applicable': 0, legacy: 0 };
   const seen = new Set();
 
-  const folders = fs.readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory());
-  for (const folder of folders) {
-    if (!principles.some((p) => p.name === folder.name)) fail(folder.name, 'not a principle of the installed version');
-    for (const file of fs.readdirSync(path.join(base, folder.name))) {
-      const where = `${folder.name}/${file}`;
+  // Files sit in their principle's folder, or flat in the coverage folder.
+  const entries = [];
+  for (const e of fs.readdirSync(base, { withFileTypes: true })) {
+    if (e.isDirectory()) {
+      if (!principles.some((p) => p.name === e.name)) fail(e.name, 'not a principle of the installed version');
+      for (const file of fs.readdirSync(path.join(base, e.name))) entries.push({ folder: e.name, file, where: `${e.name}/${file}` });
+    } else if (e.name.endsWith('.md') && KEY_PATTERN.test(e.name.slice(0, -3))) entries.push({ folder: null, file: e.name, where: e.name });
+  }
+  for (const { folder, file, where } of entries) {
+    {
       if (!file.endsWith('.md')) {
         fail(where, 'only markdown files, one per rule key');
         continue;
@@ -113,7 +128,8 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
         fail(where, `"${key}" is not a rule of the installed version`);
         continue;
       }
-      if (principle.name !== folder.name) fail(where, `belongs in ${principle.name}/`);
+      if (folder !== null && principle.name !== folder) fail(where, `belongs in ${principle.name}/`);
+      if (seen.has(key)) fail(where, `a second file for "${key}": a rule has one file, in its principle's folder or flat, not both`);
       seen.add(key);
       const { data, body, hasFrontmatter } = splitFrontmatter(fs.readFileSync(path.join(base, where), 'utf8'));
       if (!hasFrontmatter) {
@@ -132,14 +148,27 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
       // A field names one source or several (`check: a` or `check: [a, b]`); each must be in sources.json with files that exist.
       const named = (field, table, label) => {
         const names = [data[field]].flat().filter(Boolean);
-        for (const name of names) {
+        for (const written of names) {
+          // A lens may name one point of its checklist: `structure#3`. The point must be a numbered item of the lens file.
+          const [name, point, ...rest] = field === 'lens' ? String(written).split('#') : [written, undefined];
+          if (rest.length) fail(where, `${label} "${written}": one point only, like \`${name}#${point}\``);
           const entry = name in table ? sourcePaths(table[name]) : null;
+          if (point !== undefined && entry) {
+            const text = entry.map((file) => readText(path.join(repoRoot, file)) ?? '').join('\n');
+            if (!/^\d+$/.test(point) || !new RegExp(`^\\s*(?:[-*]\\s+)?(?:\\*\\*)?${point}[.)](?:\\*\\*)?\\s`, 'm').test(text)) fail(where, `${label} "${name}" has no point ${point} (a numbered item of ${entry[0]})`);
+          }
           if (!(name in table)) fail(where, `${label} "${name}" is not in sources.json`);
           else if (!entry) fail(where, `${label} "${name}" has no path in sources.json (a path, a list of paths, or { "path": ..., "note": ... })`);
           else for (const file of entry) if (!fs.existsSync(path.join(repoRoot, file))) fail(where, `${label} "${name}" points at ${file}, which does not exist`);
         }
         return names.length > 0;
       };
+      if (data.legacy !== undefined) {
+        // Old code still breaks the rule, and says where the baseline of the known breaches is.
+        if (typeof data.legacy !== 'string' || data.legacy.trim().length < 3) fail(where, '`legacy:` says where the old breaches are listed, like `baseline in module-boundaries`');
+        else if (data.status !== 'checked' && data.status !== 'review') fail(where, '`legacy:` goes with `checked` or `review`: a rule not looked at yet has nothing guarding it');
+        else summary.legacy += 1;
+      }
       if (data.status === 'checked') {
         if (!named('check', sources.checks, 'check')) fail(where, '`check:` names the check that covers it');
       } else if (data.status === 'review') {
