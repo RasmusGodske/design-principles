@@ -70,6 +70,7 @@ function show(target) {
     const { principle: p, rule, retired } = hit;
     out(`${rule.key}${retired ? '  (retired)' : ''}`);
     out(`  ${rule.statement}`);
+    if (rule.appliesWhen) out(`  applies when: ${rule.appliesWhen} (otherwise mark it not-applicable)`);
     out(`  principle: ${p.name} ${p.version}`);
     const index = readText(path.join(p.dir, 'enforcement', 'index.md'));
     if (index && !retired) {
@@ -96,7 +97,7 @@ function show(target) {
     return 1;
   }
   out(`${p.name} ${p.version ?? 'unreleased'}   ${path.relative(process.cwd(), path.join(p.dir, 'README.md'))}`);
-  for (const r of p.rules) out(`  ${r.key}: ${r.statement}`);
+  for (const r of p.rules) out(`  ${r.key}: ${r.statement}${r.appliesWhen ? `  [applies when ${r.appliesWhen}]` : ''}`);
   return 0;
 }
 

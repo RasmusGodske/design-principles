@@ -42,6 +42,8 @@ import of anything else. Two legacy modules are on the test's baseline, which on
 }
 ```
 
+**A rule that applies only in some projects.** A rule may carry an `Applies when:` line in the principle's `rules.md` (`design-principles show <key>` prints it). A project the condition does not describe marks the rule `not-applicable` and says so in the reason, for example "no frontend built from component packages". The line is a hint, not a gate: the CLI never skips a rule for you, and the file is still needed.
+
 **Old code that still breaks a rule.** The four statuses stay. A `checked` or `review` file may carry `legacy: <where>`, for example `legacy: baseline in module-boundaries`: the rule holds for new code and is guarded, and old code still breaks it, the known breaches listed in the baseline named there. It tells "all good" apart from "guarded, old breaches remain". The summary counts them (`2 with legacy breaches, baselined`), and `coverage --review` shows it. Remove the line when the baseline is empty. It is not allowed on `not-yet`: a rule nobody guards has no baseline to point at.
 
 **A lens may name one point.** `lens: structure#3` says point 3 of that lens file; the CLI checks that the file has a numbered item `3.`. Write it without a space before the `#` (`structure#3`): the frontmatter reads ` #` as the start of a comment. The point numbers live in your lens file, so renumbering it fails the check instead of silently pointing at another point.
