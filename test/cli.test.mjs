@@ -252,11 +252,21 @@ test('coverage: files may sit flat in the coverage folder, not in both places; i
   assert.equal(run(['coverage'], { root, cwd: empty }).code, 0);
 });
 
+test('whatsnew: flat coverage files record the versions too, so older changes are not listed as new', () => {
+  const { root, dir } = released();
+  write(dir, 'changes/1.1.0/change.md', CHANGE().replace('Initial keyed version.', 'A new rule about modules.'));
+  const repo = tmp();
+  write(repo, 'design-principle-coverage/alpha.one.md', file('not-yet', '', 'Not guarded yet: nothing checks it.'));
+  const r = run(['whatsnew'], { root, cwd: repo });
+  assert.match(r.out, /alpha 1\.1\.0: A new rule about modules\./);
+  assert.doesNotMatch(r.out, /alpha 1\.0\.0/);
+});
+
 test('coverage: a lens may name one point of its checklist, which must exist', () => {
   const { root } = released();
   const repo = tmp();
   coverage(repo, { 'alpha.one': file('review', 'lens: structure#2\n'), 'alpha.two': file('review', 'lens: [structure#1, structure]\n') });
-  write(repo, 'lenses/structure.md', '# Structure\n\n1. First point.\n2. **Second point.**\n');
+  write(repo, 'lenses/structure.md', '# Structure\n\n1. First point.\n2. **Second point.**\n3. **Third.** text\n');
   assert.equal(run(['coverage'], { root, cwd: repo }).code, 0);
   coverage(repo, { 'alpha.one': file('review', 'lens: structure#7\n'), 'alpha.two': file('review', 'lens: structure#x\n') });
   write(repo, 'lenses/structure.md', '# Structure\n\n1. First point.\n2. **Second point.**\n');
@@ -264,6 +274,8 @@ test('coverage: a lens may name one point of its checklist, which must exist', (
   assert.equal(r.code, 1);
   assert.match(r.err, /review lens "structure" has no point 7/);
   assert.match(r.err, /review lens "structure" has no point x/);
+  coverage(repo, { 'alpha.one': file('review', 'lens: structure#1#2\n'), 'alpha.two': file('review', 'lens: structure#1\n') });
+  assert.match(run(['coverage'], { root, cwd: repo }).err, /one point only/);
 });
 
 test('coverage: no folder, a missing file, an unknown key, a retired key all fail', () => {

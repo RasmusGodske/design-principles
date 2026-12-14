@@ -150,11 +150,12 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
         const names = [data[field]].flat().filter(Boolean);
         for (const written of names) {
           // A lens may name one point of its checklist: `structure#3`. The point must be a numbered item of the lens file.
-          const [name, point] = field === 'lens' ? String(written).split('#') : [written, undefined];
+          const [name, point, ...rest] = field === 'lens' ? String(written).split('#') : [written, undefined];
+          if (rest.length) fail(where, `${label} "${written}": one point only, like \`${name}#${point}\``);
           const entry = name in table ? sourcePaths(table[name]) : null;
           if (point !== undefined && entry) {
             const text = entry.map((file) => readText(path.join(repoRoot, file)) ?? '').join('\n');
-            if (!/^\d+$/.test(point) || !new RegExp(`^\\s*(?:[-*]\\s+)?(?:\\*\\*)?${point}[.)]\\s`, 'm').test(text)) fail(where, `${label} "${name}" has no point ${point} (a numbered item of ${entry[0]})`);
+            if (!/^\d+$/.test(point) || !new RegExp(`^\\s*(?:[-*]\\s+)?(?:\\*\\*)?${point}[.)](?:\\*\\*)?\\s`, 'm').test(text)) fail(where, `${label} "${name}" has no point ${point} (a numbered item of ${entry[0]})`);
           }
           if (!(name in table)) fail(where, `${label} "${name}" is not in sources.json`);
           else if (!entry) fail(where, `${label} "${name}" has no path in sources.json (a path, a list of paths, or { "path": ..., "note": ... })`);

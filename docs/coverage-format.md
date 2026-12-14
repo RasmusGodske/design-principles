@@ -1,6 +1,6 @@
 # Coverage: how a repository says how it follows the principles
 
-Like an audit form. A repository that follows these principles keeps a folder at its root, `design-principle-coverage/`: one folder per principle, one markdown file per rule, named by the rule's key.
+Like an audit form. A repository that follows these principles keeps a folder at its root, `design-principle-coverage/`: one markdown file per rule, named by the rule's key, in one folder per principle (or flat, see below).
 
 ```
 design-principle-coverage/
