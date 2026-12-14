@@ -1,5 +1,5 @@
 {
-  "version": "2.0.2",
+  "version": "3.0.0",
   "principles": {
     "acting-on-behalf": "1.0.3",
     "component-packages": "1.0.2",
@@ -7,7 +7,7 @@
     "config-and-record": "1.0.2",
     "data-minimization": "1.0.3",
     "data-view": "1.1.2",
-    "deep-modules": "1.0.3",
+    "deep-modules": "2.0.0",
     "detachable-domain": "1.0.2",
     "deterministic-tests": "1.0.2",
     "discoverable-knowledge": "1.0.2",
@@ -28,7 +28,7 @@
     {
       "name": "deep-modules",
       "from": "1.0.2",
-      "to": "1.0.3",
+      "to": "2.0.0",
       "description": "Another module's data in a test is built through that module's creation services or a fixture it offers, never through its factories; no exception for shared test-data builders."
     }
   ]

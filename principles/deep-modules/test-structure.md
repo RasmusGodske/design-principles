@@ -86,6 +86,8 @@ product could never have produced. Going through the creation and update service
 product could really hold, and tests those services as a side effect, every time another module's test
 needs data.
 
+For example, a Billing test that needs an Analytics report creates it through Analytics' creation service (or a fixture Analytics offers), not by importing an Analytics factory or fixture.
+
 A test that cannot get the data it needs through what the other module offers is telling you something:
 either the module is missing a way to create it (add it to the public surface, where it is also useful to
 the product), or the two modules are more entangled than the boundary claims. Fix the ownership or the
