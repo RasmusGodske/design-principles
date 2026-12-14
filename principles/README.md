@@ -36,6 +36,7 @@ These are **lenses** — ways of looking at a design or a diff that sharpen the 
 | **Working Agreements** | Design principles are the contract for writing code; working agreements are the contract for collaboration: what an agent decides alone and what it runs by a person, kept next to the code they govern, each saying when to read it. | Who *decides* what, per repository and per part of the code | [working-agreements/](./working-agreements/README.md) |
 | **Watched Dependencies** | Nothing you depend on goes unwatched: libraries, base images, pipeline steps and pinned tools are pinned exactly, updated by a bot on a schedule after a waiting period, scanned on every build and on a timer, excepted only with a reason and an end date, and recorded one by one. | Whether what you *depend on* is kept safe over time | [watched-dependencies/](./watched-dependencies/README.md) |
 | **Versions Say What They Promise** | A version says what it promises and leads to the exact code: semantic for what others depend on, calendar for a deployed app, set by the pipeline, tagged, reported by the running app, only ever going up. | What a *version number* means, and how to find the code behind it | [versions-say-what-they-promise/](./versions-say-what-they-promise/README.md) |
+| **Self-Describing Secrets** | Anyone who finds a secret or a setup value can understand it, find where it is used and replace it, without asking: one home chosen by the cost of losing it, a name that says what it is, notes on origin, use and rotation, a list in the repository without values, and a scanner that keeps secrets out of code and logs. | Whether a *secret or setup value* explains itself | [self-describing-secrets/](./self-describing-secrets/README.md) |
 | **Documentation Placement** | Documentation lives at the altitude that matches it — code-describing docs beside the code, cross-cutting concepts centralized, a directory earning structure only as it grows. | Where documentation *lives* | [documentation-placement/](./documentation-placement/README.md) |
 | **Discoverable Knowledge** | Knowledge no one can find might as well not exist — every document reachable from a known root and every reference self-describing. | The documentation *graph* | [discoverable-knowledge/](./discoverable-knowledge/README.md) |
 
@@ -67,6 +68,7 @@ These are **lenses** — ways of looking at a design or a diff that sharpen the 
 | Writing a test that touches time, generated data or another service — or chasing a test that fails "for no reason" | Deterministic Tests |
 | Adding a dependency, a base image or a pipeline step, or setting up update and vulnerability tooling | Watched Dependencies |
 | Setting up a release, publishing a library, or chasing "which version is this?" in a bug report | Versions Say What They Promise |
+| Adding, naming, storing or rotating a secret or a setup value, or finding one nobody can explain | Self-Describing Secrets |
 | Writing or relocating a doc | Documentation Placement, then Discoverable Knowledge |
 | Reviewing a diff | Walk the table top to bottom; name the lenses that apply and one finding each |
 

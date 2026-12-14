@@ -1,5 +1,5 @@
 {
-  "version": "7.2.0",
+  "version": "7.3.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
@@ -19,6 +19,7 @@
     "pure-core-persistent-shell": "1.0.2",
     "retire-dont-erase": "1.0.2",
     "safe-deletion": "1.0.2",
+    "self-describing-secrets": "1.0.0",
     "single-chokepoint-per-fact": "1.0.2",
     "testing": "1.0.2",
     "url-paths-are-a-tree": "1.1.2",
@@ -28,10 +29,10 @@
   },
   "changed": [
     {
-      "name": "versions-say-what-they-promise",
+      "name": "self-describing-secrets",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle: a version says what it promises and leads to the exact code; semantic versions for what others depend on, calendar versions for a deployed app, set by the pipeline, tagged, reported by the running app, only ever going up."
+      "description": "A new principle: a secret and the setup values with it explain themselves; one home by the cost of losing it, a name that says what it is, notes, a list in the repository, and a scanner."
     }
   ]
 }
