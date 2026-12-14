@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
 import { COVERAGE_DIR } from './coverage.mjs';
-import { KEY_PATTERN, loadAll } from './model.mjs';
-import { compare, isVersion } from './semver.mjs';
+import { KEY_PATTERN, loadAll, ruleDiff, snapshotRules } from './model.mjs';
+import { compare, isVersion, parse } from './semver.mjs';
 
 /** The principle versions a repository last looked at, from its coverage files: the oldest per principle. */
 export function recordedVersions(repoRoot) {
@@ -31,12 +31,24 @@ export function changesSince(packageRoot, since = {}) {
   const out = [];
   for (const p of loadAll(packageRoot)) {
     const from = since[p.name];
-    for (const v of p.versions) {
+    for (const [i, v] of p.versions.entries()) {
       if (from && compare(v, from) <= 0) continue;
+      const previous = i > 0 ? p.versions[i - 1] : null;
+      const level = levelOf(previous, v);
+      const after = snapshotRules(p, v);
+      const before = previous ? snapshotRules(p, previous) : new Map();
+      const rules = after && before ? ruleDiff(before, after) : null;
       const text = fs.readFileSync(path.join(p.dir, 'changes', v, 'change.md'), 'utf8');
       const { data, body } = splitFrontmatter(text);
-      out.push({ principle: p.name, version: v, description: data.description ?? '', bump: data.bump ?? null, body, file: path.join(p.dir, 'changes', v, 'change.md'), isNew: !from });
+      out.push({ principle: p.name, version: v, description: data.description ?? '', bump: data.bump ?? null, level, rules, body, file: path.join(p.dir, 'changes', v, 'change.md'), isNew: !from });
     }
   }
   return out;
+}
+
+/** The level a version stands at against the one before it: from the numbers, so it never depends on a field. */
+function levelOf(previous, version) {
+  if (!previous) return 'major';
+  const [a, b] = [parse(previous), parse(version)];
+  return b[0] > a[0] ? 'major' : b[1] > a[1] ? 'minor' : 'patch';
 }

@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
-import { KEY_PATTERN, loadAll, readText } from './model.mjs';
+import { KEY_PATTERN, loadAll, readText, ruleTexts, snapshotRules } from './model.mjs';
 import { compare, isVersion } from './semver.mjs';
 
 export const STATUSES = ['checked', 'review', 'not-yet', 'not-applicable'];
@@ -78,6 +78,7 @@ export function sourcePaths(entry) {
 export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}) {
   const errors = [];
   const warnings = [];
+  const spaced = [];
   const outdated = [];
   const base = path.join(repoRoot, dir);
   const fail = (where, message) => errors.push(`${path.join(dir, where)}: ${message}`);
@@ -137,14 +138,14 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
         continue;
       }
       if (data.status in SPACED) {
-        warnings.push(`${path.join(dir, where)}: status "${data.status}" is spelled "${SPACED[data.status]}" now; the spaced spelling will stop being read`);
+        spaced.push(path.join(dir, where));
         data.status = SPACED[data.status];
       }
       if (!STATUSES.includes(data.status)) fail(where, `status is one of: ${STATUSES.join(', ')} (got "${data.status ?? ''}")`);
       else summary[data.status] += 1;
       if (!data.version || !isVersion(data.version)) fail(where, '`version` is the principle version this was last looked at against, like 1.0.0');
       else if (compare(data.version, principle.version ?? '0.0.0') > 0) fail(where, `version ${data.version} is newer than the installed ${principle.name} ${principle.version}`);
-      else if (principle.version && compare(data.version, principle.version) < 0) outdated.push({ key, looked: data.version, installed: principle.version });
+      else if (principle.version && compare(data.version, principle.version) < 0) outdated.push({ key, principle: principle.name, looked: data.version, installed: principle.version, what: ruleSince(principle, key, data.version) });
       // A field names one source or several (`check: a` or `check: [a, b]`); each must be in sources.json with files that exist.
       const named = (field, table, label) => {
         const names = [data[field]].flat().filter(Boolean);
@@ -185,5 +186,14 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
   for (const [key, principle] of liveKeys) {
     if (!seen.has(key)) fail(`${principle.name}/${key}.md`, 'missing: every rule of the installed version has a file');
   }
+  if (spaced.length) warnings.push(`${spaced.length} file(s) spell a status with a space ("not yet", "not applicable"); the spelling is "not-yet" and "not-applicable" now, and the spaced one will stop being read: ${spaced.slice(0, 3).join(', ')}${spaced.length > 3 ? ', ...' : ''}. A sed over the files does it.`);
   return { errors, warnings, outdated, summary };
+}
+
+/** Whether a rule's text changed since the version a file last looked at: 'new', 'changed' or 'same' ('unknown' with no snapshot). */
+function ruleSince(principle, key, looked) {
+  const then = snapshotRules(principle, looked);
+  if (!then) return 'unknown';
+  const now = ruleTexts(principle.rules);
+  return !then.has(key) ? 'new' : then.get(key) !== now.get(key) ? 'changed' : 'same';
 }

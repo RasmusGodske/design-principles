@@ -1,6 +1,6 @@
 {
-  "version": "5.0.1",
-  "package": "A rule may carry an \"Applies when\" line; the CLI prints it, and the writing guide and coverage format say how it is used.",
+  "version": "5.0.2",
+  "package": "The upgrade to-do says which rules changed their text; whatsnew puts majors first, names the rules each change touches and has --major.",
   "principles": {
     "acting-on-behalf": "1.0.3",
     "component-packages": "1.0.3",
@@ -25,12 +25,5 @@
     "url-paths-are-a-tree": "1.1.2",
     "working-agreements": "2.0.0"
   },
-  "changed": [
-    {
-      "name": "component-packages",
-      "from": "1.0.2",
-      "to": "1.0.3",
-      "description": "Every rule says when it applies: only where the project has a frontend built from component packages."
-    }
-  ]
+  "changed": []
 }
