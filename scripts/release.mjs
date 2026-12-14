@@ -110,7 +110,7 @@ export function notes(result) {
   const list = result.principles ?? [];
   if (result.package) lines.push(result.package, '');
   for (const x of list) lines.push(`- **${x.name}** ${x.from ?? 'new'} → ${x.to}: ${x.description}`);
-  if (list.length === 0) lines.push('- The command line tool and packaging changed; no principle changed.');
+  if (list.length === 0 && !result.package) lines.push('- The command line tool and packaging changed; no principle changed.');
   return lines.join('\n');
 }
 
