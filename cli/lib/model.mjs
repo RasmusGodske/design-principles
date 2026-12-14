@@ -28,7 +28,10 @@ export function readText(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
-/** The rules of a principle: `- \`key\`: statement` lines under "## Rules" and "## Retired". */
+/**
+ * The rules of a principle: `- \`key\`: statement` lines under "## Rules" and "## Retired".
+ * A rule may be followed by an indented `Applies when: <condition>` line, kept as `appliesWhen`.
+ */
 export function parseRules(text) {
   const rules = [];
   const retired = [];
@@ -38,6 +41,11 @@ export function parseRules(text) {
     const heading = /^##\s+(.*?)\s*$/.exec(line);
     if (heading) {
       section = heading[1].toLowerCase() === 'rules' ? rules : heading[1].toLowerCase() === 'retired' ? retired : null;
+      continue;
+    }
+    const applies = /^\s+Applies when:\s*(\S.*)$/.exec(line);
+    if (applies && section && section.length) {
+      section[section.length - 1].appliesWhen = applies[1].trim();
       continue;
     }
     if (!section || !/^\s*-\s/.test(line)) continue;

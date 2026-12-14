@@ -51,6 +51,17 @@ test('show: lists the guides of a rule and marks a stub as the idea only', () =>
   assert.doesNotMatch(r.out, /laravel\.md \(not written/);
 });
 
+test('show: an "Applies when" line under a rule is printed, and an indented line elsewhere is ignored', () => {
+  const { root, dir } = fixture({ version: '1.0.0', next: false });
+  const rules = fs.readFileSync(path.join(dir, 'rules.md'), 'utf8')
+    .replace(/(- `alpha\.one`: .*)\n/, '$1\n  Applies when: the project has a frontend.\n');
+  write(dir, 'rules.md', rules);
+  const one = run(['show', 'alpha.one'], { root }).out;
+  assert.match(one, /applies when: the project has a frontend\. \(otherwise mark it not-applicable\)/);
+  assert.doesNotMatch(run(['show', 'alpha.two'], { root }).out, /applies when/);
+  assert.match(run(['show', 'alpha'], { root }).out, /alpha\.one: .*\[applies when the project has a frontend\.\]/);
+});
+
 test('show: an unknown key fails with a hint; a retired key says so; a principle lists its rules', () => {
   const { root } = fixture({ version: '1.0.0', next: false, retired: ['alpha.old'] });
   const unknown = run(['show', 'alpha.nope'], { root });
