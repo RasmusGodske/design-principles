@@ -1,5 +1,5 @@
 {
-  "version": "7.3.0",
+  "version": "7.4.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
@@ -16,6 +16,7 @@
     "explicit-events": "1.0.2",
     "explicit-names": "1.0.2",
     "framework-and-implementation": "1.0.2",
+    "nothing-fails-silently": "1.0.0",
     "pure-core-persistent-shell": "1.0.2",
     "retire-dont-erase": "1.0.2",
     "safe-deletion": "1.0.2",
@@ -29,10 +30,10 @@
   },
   "changed": [
     {
-      "name": "self-describing-secrets",
+      "name": "nothing-fails-silently",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle: a secret and the setup values with it explain themselves; one home by the cost of losing it, a name that says what it is, notes, a list in the repository, and a scanner."
+      "description": "A new principle: a failure in production reaches you before a user tells you, with context, and every alert is worth acting on; errors tracked, new ones announced once, known ones dated, an errors page, an outside check, scheduled jobs watched or decided."
     }
   ]
 }
