@@ -26,6 +26,7 @@ The principles are **lenses**, not procedures: each one is a way of looking at a
 | Deterministic Tests | A test gives the same answer every run; clock, randomness and network are controlled by default. |
 | Versions Say What They Promise | A version says what it promises and leads to the exact code: semantic for what others depend on, calendar for a deployed app, set by the pipeline. |
 | Self-Describing Secrets | Anyone who finds a secret can understand it, find where it is used and replace it: one home by the cost of losing it, a name that says what it is, notes, a list without values, a scanner. |
+| Nothing Fails Silently | A failure in production reaches you before a user does, with context, and every alert is worth acting on: errors tracked, new ones announced once, known ones dated, an outside check, scheduled jobs watched or decided. |
 | Watched Dependencies | Nothing you depend on goes unwatched: pinned exactly, updated on a schedule after a waiting period, scanned on every build and on a timer. |
 | Component Packages | Visual components live in pure packages, each a folder with an explicit public surface; what talks to the server stays in a thin connected layer. |
 | Working Agreements | What an agent decides alone and what it runs by a person, written next to the code it governs. |
