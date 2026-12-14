@@ -1,5 +1,6 @@
 {
-  "version": "6.0.0",
+  "version": "7.0.0",
+  "package": "The upgrade to-do and --strict ask only about rules whose text changed, new rules and rules a change file names in touches; sources.json entries become keyed objects with a baseline that legacy names; a lens point cites a rule key and the CLI supplies the words.",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
@@ -24,18 +25,5 @@
     "url-paths-are-a-tree": "1.1.2",
     "working-agreements": "2.0.0"
   },
-  "changed": [
-    {
-      "name": "acting-on-behalf",
-      "from": "1.0.3",
-      "to": "2.0.0",
-      "description": "A verified external caller (a signed webhook, the holder of a valid public link) is a real actor of its own; actors that are not people are stored rows, never created on first use."
-    },
-    {
-      "name": "every-action-through-a-service",
-      "from": "2.0.0",
-      "to": "3.0.0",
-      "description": "The rule for on-behalf services says one per entity and action, not one per action across entities."
-    }
-  ]
+  "changed": []
 }

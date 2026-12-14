@@ -7,13 +7,13 @@
 // A file's frontmatter:  status: checked | review | not yet | not applicable
 //                        check: <name>        (status checked)
 //                        lens: <name> or claude_rule: <name>   (status review)
-//                        legacy: <where the baseline of old breaches is>   (optional, with checked or review: old code still breaks the rule)
+//                        legacy: <name of the sources.json entry whose baseline lists the old breaches>   (optional, with checked or review)
 //                        version: <principle version it was last looked at against>
 // and its body says how the repository complies, or why it does not yet.
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
-import { KEY_PATTERN, loadAll, readText, ruleTexts, snapshotRules } from './model.mjs';
+import { KEY_PATTERN, loadAll, readText, ruleTexts, snapshotRules, touchedSince } from './model.mjs';
 import { compare, isVersion } from './semver.mjs';
 
 export const STATUSES = ['checked', 'review', 'not-yet', 'not-applicable'];
@@ -97,14 +97,41 @@ export function initCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR, flat =
 }
 
 /**
- * The files a `sources.json` entry points at. An entry is a path, a list of paths, or `{ "path": <path or list>, "note": "..." }`
- * (the note says what the source covers when it is one case in a mixed file or one step over several; it is for people).
- * Returns null for an entry of another shape.
+ * What a `sources.json` entry says. An entry is a small keyed object:
+ *   { "files": { "<what the file is>": "<path>", ... }, "baseline": "<path>", "note": "<prose>" }
+ * `files` says where the check or lens lives (several files, each under a key of its own: no lists); `baseline` is the
+ * file listing the known old breaches, which a coverage file's `legacy:` names the entry for; `note` is free text for people.
+ * The earlier forms (a path, a list of paths, `{ "path": ..., "note": ... }`) are still read, and reported as old.
+ * Returns { files: [paths], baseline, note, old } or null for an entry of another shape.
  */
-export function sourcePaths(entry) {
-  const value = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry.path : entry;
-  const list = [value].flat();
-  return list.length > 0 && list.every((p) => typeof p === 'string' && p !== '') ? list : null;
+export function sourceInfo(entry) {
+  const filled = (list) => list.length > 0 && list.every((p) => typeof p === 'string' && p !== '');
+  if (typeof entry === 'string' || Array.isArray(entry)) {
+    const files = [entry].flat();
+    return filled(files) ? { files, baseline: null, note: null, old: true } : null;
+  }
+  if (!entry || typeof entry !== 'object') return null;
+  const note = typeof entry.note === 'string' ? entry.note : null;
+  const baseline = typeof entry.baseline === 'string' && entry.baseline !== '' ? entry.baseline : null;
+  if ('path' in entry) {
+    const files = [entry.path].flat();
+    return filled(files) ? { files, baseline, note, old: true } : null;
+  }
+  if (!entry.files || typeof entry.files !== 'object' || Array.isArray(entry.files)) return null;
+  const files = Object.values(entry.files);
+  return filled(files) ? { files, baseline, note, old: false } : null;
+}
+
+/** Whether a baseline file lists no breach: nothing in it, an empty JSON list or object, or only comments and blank lines. */
+export function baselineIsEmpty(text) {
+  const t = text.trim();
+  if (t === '') return true;
+  try {
+    const empty = (v) => (Array.isArray(v) ? v.every(empty) : v && typeof v === 'object' ? Object.values(v).every(empty) : v === null || v === '');
+    return empty(JSON.parse(t));
+  } catch {
+    return t.split(/\r?\n/).every((line) => /^\s*(#.*|\/\/.*)?$/.test(line));
+  }
 }
 
 /**
@@ -115,10 +142,12 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
   const errors = [];
   const warnings = [];
   const spaced = [];
+  const oldForm = new Set();
   const outdated = [];
+  const unchanged = [];
   const base = path.join(repoRoot, dir);
   const fail = (where, message) => errors.push(`${path.join(dir, where)}: ${message}`);
-  if (!fs.existsSync(base)) return { errors: [`${dir}/ does not exist: a repository keeps one folder per principle with one file per rule`], warnings, outdated, summary: {} };
+  if (!fs.existsSync(base)) return { errors: [`${dir}/ does not exist: a repository keeps one folder per principle with one file per rule`], warnings, outdated, unchanged, summary: {} };
 
   let sources = { checks: {}, lenses: {}, claude_rules: {} };
   const sourcesText = readText(path.join(base, 'sources.json'));
@@ -181,7 +210,11 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
       else summary[data.status] += 1;
       if (!data.version || !isVersion(data.version)) fail(where, '`version` is the principle version this was last looked at against, like 1.0.0');
       else if (compare(data.version, principle.version ?? '0.0.0') > 0) fail(where, `version ${data.version} is newer than the installed ${principle.name} ${principle.version}`);
-      else if (principle.version && compare(data.version, principle.version) < 0) outdated.push({ key, principle: principle.name, looked: data.version, installed: principle.version, what: ruleSince(principle, key, data.version) });
+      else if (principle.version && compare(data.version, principle.version) < 0) {
+        // Only a rule whose text changed, a new one, or one a change file names in `touches:` asks for a look; the rest may be moved forward.
+        const entry = { key, principle: principle.name, looked: data.version, installed: principle.version, what: ruleSince(principle, key, data.version), file: path.join(base, where) };
+        (entry.what === 'same' ? unchanged : outdated).push(entry);
+      }
       // A field names one source or several (`check: a` or `check: [a, b]`); each must be in sources.json with files that exist.
       const named = (field, table, label) => {
         const names = [data[field]].flat().filter(Boolean);
@@ -189,22 +222,35 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
           // A lens may name one point of its checklist: `structure#3` or `structure#DM17`. The point must be a numbered or labelled item of the lens file.
           const [name, point, ...rest] = field === 'lens' ? String(written).split('#') : [written, undefined];
           if (rest.length) fail(where, `${label} "${written}": one point only, like \`${name}#${point}\``);
-          const entry = name in table ? sourcePaths(table[name]) : null;
+          const info = name in table ? sourceInfo(table[name]) : null;
+          if (info?.old) oldForm.add(`${label} ${name}`);
+          const entry = info?.files ?? null;
           if (point !== undefined && entry) {
             const text = entry.map((file) => readText(path.join(repoRoot, file)) ?? '').join('\n');
             if (!/^[A-Za-z]*\d+$/.test(point) || !new RegExp(`^\\s*(?:[-*]\\s+)?(?:\\*\\*)?${point}[.)](?:\\*\\*)?\\s`, 'm').test(text)) fail(where, `${label} "${name}" has no point ${point} (a numbered item of ${entry[0]})`);
           }
           if (!(name in table)) fail(where, `${label} "${name}" is not in sources.json`);
-          else if (!entry) fail(where, `${label} "${name}" has no path in sources.json (a path, a list of paths, or { "path": ..., "note": ... })`);
+          else if (!entry) fail(where, `${label} "${name}" has no files in sources.json (an object with \`files\`: { "<what it is>": "<path>" })`);
           else for (const file of entry) if (!fs.existsSync(path.join(repoRoot, file))) fail(where, `${label} "${name}" points at ${file}, which does not exist`);
         }
         return names.length > 0;
       };
       if (data.legacy !== undefined) {
-        // Old code still breaks the rule, and says where the baseline of the known breaches is.
-        if (typeof data.legacy !== 'string' || data.legacy.trim().length < 3) fail(where, '`legacy:` says where the old breaches are listed, like `baseline in module-boundaries`');
-        else if (data.status !== 'checked' && data.status !== 'review') fail(where, '`legacy:` goes with `checked` or `review`: a rule not looked at yet has nothing guarding it');
-        else summary.legacy += 1;
+        // Old code still breaks the rule; `legacy:` names the entry of sources.json whose baseline lists the known breaches.
+        const names = [data.check, data.lens, data.claude_rule].flat().filter(Boolean).map((n) => String(n).split('#')[0]);
+        const find = (name) => ['checks', 'lenses', 'claude_rules'].map((t) => sources[t]?.[name]).find((e) => e !== undefined);
+        const name = typeof data.legacy === 'string' ? data.legacy.trim() : '';
+        if (data.status !== 'checked' && data.status !== 'review') fail(where, '`legacy:` goes with `checked` or `review`: a rule not looked at yet has nothing guarding it');
+        else if (name === '' || find(name) === undefined) fail(where, `\`legacy:\` names an entry of sources.json (the check or lens whose baseline lists the old breaches), not "${name}"`);
+        else {
+          const baseline = sourceInfo(find(name))?.baseline ?? null;
+          const text = baseline === null ? null : readText(path.join(repoRoot, baseline));
+          if (!names.includes(name)) warnings.push(`${path.join(dir, where)}: \`legacy: ${name}\` is not one of the sources this file names (${names.join(', ') || 'none'})`);
+          if (baseline === null) fail(where, `\`legacy: ${name}\`: the entry has no \`baseline\` in sources.json (the file listing the old breaches)`);
+          else if (text === null) fail(where, `\`legacy: ${name}\`: the baseline ${baseline} does not exist`);
+          else if (baselineIsEmpty(text)) warnings.push(`${path.join(dir, where)}: the baseline ${baseline} of "${name}" is empty: remove \`legacy:\``);
+          else summary.legacy += 1;
+        }
       }
       if (data.status === 'checked') {
         if (!named('check', sources.checks, 'check')) fail(where, '`check:` names the check that covers it');
@@ -222,14 +268,35 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
   for (const [key, principle] of liveKeys) {
     if (!seen.has(key)) fail(`${principle.name}/${key}.md`, 'missing: every rule of the installed version has a file');
   }
+  if (oldForm.size) warnings.push(`${oldForm.size} source(s) in sources.json are in the earlier form (a path or a list): write each as { "files": { "<what it is>": "<path>" } }, with a \`baseline\` where old breaches remain: ${[...oldForm].slice(0, 3).join(', ')}${oldForm.size > 3 ? ', ...' : ''}.`);
   if (spaced.length) warnings.push(`${spaced.length} file(s) spell a status with a space ("not yet", "not applicable"); the spelling is "not-yet" and "not-applicable" now, and the spaced one will stop being read: ${spaced.slice(0, 3).join(', ')}${spaced.length > 3 ? ', ...' : ''}. A sed over the files does it.`);
-  return { errors, warnings, outdated, summary };
+  return { errors, warnings, outdated, unchanged, summary };
 }
 
-/** Whether a rule's text changed since the version a file last looked at: 'new', 'changed' or 'same' ('unknown' with no snapshot). */
+/** What a rule needs since the version a file last looked at: 'new', 'changed', 'touched' (a change file names it), 'same', or 'unknown' with no snapshot to compare. */
 function ruleSince(principle, key, looked) {
   const then = snapshotRules(principle, looked);
   if (!then) return 'unknown';
   const now = ruleTexts(principle.rules);
-  return !then.has(key) ? 'new' : then.get(key) !== now.get(key) ? 'changed' : 'same';
+  if (!then.has(key)) return 'new';
+  if (then.get(key) !== now.get(key)) return 'changed';
+  return touchedSince(principle, looked).has(key) ? 'touched' : 'same';
+}
+
+/**
+ * Move forward the version of every coverage file whose rule asks nothing new: its text is the same and no change file
+ * names it. A file for a rule that changed, is new or is touched is left for a person to look at. Rewrites only the
+ * `version:` line. Returns { moved: [file, ...], left: n }.
+ */
+export function bumpUnchanged(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}) {
+  const { unchanged, outdated } = checkCoverage(packageRoot, repoRoot, { dir });
+  const moved = [];
+  for (const entry of unchanged) {
+    const text = fs.readFileSync(entry.file, 'utf8');
+    const next = text.replace(/^(version:[ \t]*).*$/m, `$1${entry.installed}`);
+    if (next === text) continue;
+    fs.writeFileSync(entry.file, next);
+    moved.push(path.relative(repoRoot, entry.file));
+  }
+  return { moved, left: outdated.length };
 }

@@ -192,6 +192,13 @@ export function checkStructure(packageRoot, { changed = null } = {}) {
       else if (/\n/.test(change.data.description)) fail(`${where}/change.md`, '`description` is one line');
       for (const s of CHANGE_SECTIONS) if (!change.headings.includes(s)) fail(`${where}/change.md`, `missing section "## ${s}"`);
       if (change.data.bump !== undefined && !LEVELS.includes(change.data.bump)) fail(`${where}/change.md`, '`bump` is patch, minor or major');
+      // `touches:` lists rules whose meaning the change moved without moving their text; each must be a rule (or a retired rule) of this principle.
+      if (change.data.touches !== undefined) {
+        const known = new Set([...p.rules, ...p.retired].map((r) => r.key));
+        const touched = [change.data.touches].flat();
+        if (touched.length === 0) fail(`${where}/change.md`, '`touches:` lists rule keys (or leave it out)');
+        for (const key of touched) if (!known.has(key)) fail(`${where}/change.md`, `\`touches:\` names "${key}", which is not a rule of ${p.name}`);
+      }
       if (folder !== 'next') {
         const snap = path.join(p.dir, 'changes', folder, 'snapshot');
         if (!fs.existsSync(path.join(snap, 'README.md'))) fail(where, 'snapshot/ is missing (a full copy of the principle at this version)');
