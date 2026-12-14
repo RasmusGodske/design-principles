@@ -15,9 +15,7 @@ These are suggestions, never implementations: the shape of a check, in the stack
 - `every-action-through-a-service.four-base-services`: every entity folder has the four named services in separate files.
 - `every-action-through-a-service.reading-and-writing-never-merged`: query services import no writing calls and writing services expose no reads.
 - `every-action-through-a-service.base-services-do-not-authorize`: base services do not use authorization services.
-- `every-action-through-a-service.actor-actions-through-on-behalf`: entry points serving an actor may not import base or action services directly.
 - `every-action-through-a-service.on-behalf-mirrors-the-service`: every on-behalf class has a guarded service of the matching name.
-- `every-action-through-a-service.on-behalf-checks-then-delegates`: on-behalf services import only the guarded service, authorization and the action check type.
 - `every-action-through-a-service.one-authorization-service-per-module`: each module folder has exactly one authorization service.
 - `every-action-through-a-service.scope-in-the-name`: function names in authorization services are matched against the scope pattern.
 - `every-action-through-a-service.checks-return-action-check`: return types of may and can functions must be the action check type.

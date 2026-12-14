@@ -1,15 +1,15 @@
 ---
 type: lookup-reference
-title: 'every-action-through-a-service.actor-actions-through-on-behalf in Laravel: not written yet'
+title: 'every-action-through-a-service.entry-points-call-services in Laravel: not written yet'
 description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
 status: not-written-yet
 ---
 
-# every-action-through-a-service.actor-actions-through-on-behalf in Laravel
+# every-action-through-a-service.entry-points-call-services in Laravel
 
 ## The idea
 
-The rule's own check, as the README says: Entry points that act for someone call on-behalf services, for entity actions and for others such as sending a mail or starting an import.
+The rule's own check, as the README says: Entry-point code depends on services only; it imports no stored-record class, database access or outbound client.
 
 ## Not written yet
 

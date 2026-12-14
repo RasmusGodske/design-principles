@@ -1,15 +1,15 @@
 ---
 type: lookup-reference
-title: 'every-action-through-a-service.actor-actions-through-on-behalf in Rust: not written yet'
+title: 'every-action-through-a-service.names-say-what-service-provides in Rust: not written yet'
 description: 'No check of this rule has been built and proven in Rust yet; the idea only.'
 status: not-written-yet
 ---
 
-# every-action-through-a-service.actor-actions-through-on-behalf in Rust
+# every-action-through-a-service.names-say-what-service-provides in Rust
 
 ## The idea
 
-A text check over handler and tool endpoint files: imports from `services/` are allowed only from the `on_behalf` folders; jobs that nobody triggered are listed as exceptions with a reason.
+A file-name check over the services folder: names must match `*_creation`, `*_update`, `*_deletion`, `*_query`, `*_on_behalf` or an action word; `manager`, `helper`, `util` and a bare `<entity>` fail.
 
 ## Not written yet
 

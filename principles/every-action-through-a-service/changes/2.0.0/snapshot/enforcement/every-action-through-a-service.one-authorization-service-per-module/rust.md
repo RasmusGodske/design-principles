@@ -1,15 +1,15 @@
 ---
 type: lookup-reference
-title: 'every-action-through-a-service.on-behalf-checks-then-delegates in Rust: not written yet'
+title: 'every-action-through-a-service.one-authorization-service-per-module in Rust: not written yet'
 description: 'No check of this rule has been built and proven in Rust yet; the idea only.'
 status: not-written-yet
 ---
 
-# every-action-through-a-service.on-behalf-checks-then-delegates in Rust
+# every-action-through-a-service.one-authorization-service-per-module in Rust
 
 ## The idea
 
-A text check over the on-behalf folder: allowed imports are the guarded service, the module's authorization module and the action-check type; any other import fails with file:line.
+A folder-listing check: each module has one authorization file, and no other file defines a function whose name starts with `may_`.
 
 ## Not written yet
 

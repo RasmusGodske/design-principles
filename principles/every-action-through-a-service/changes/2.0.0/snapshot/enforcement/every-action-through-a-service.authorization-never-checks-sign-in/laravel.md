@@ -1,15 +1,15 @@
 ---
 type: lookup-reference
-title: 'every-action-through-a-service.on-behalf-checks-then-delegates in Laravel: not written yet'
+title: 'every-action-through-a-service.authorization-never-checks-sign-in in Laravel: not written yet'
 description: 'No check of this rule has been built and proven in Laravel yet; the idea only.'
 status: not-written-yet
 ---
 
-# every-action-through-a-service.on-behalf-checks-then-delegates in Laravel
+# every-action-through-a-service.authorization-never-checks-sign-in in Laravel
 
 ## The idea
 
-The rule's own check, as the README says: On-behalf services depend on the authorization service, the guarded service and the action check type, and nothing that reads, writes or sends.
+The rule's own check, as the README says: Authorization services contain no check for whether a session or user exists.
 
 ## Not written yet
 
