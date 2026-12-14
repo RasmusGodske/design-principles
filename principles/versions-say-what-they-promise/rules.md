@@ -8,7 +8,7 @@ description: Every rule of Versions Say What They Promise, each as one statement
 
 ## Rules
 
-- `versions-say-what-they-promise.one-version-per-build`: Every build gets exactly one version, set by the pipeline and never typed by hand.
+- `versions-say-what-they-promise.one-version-per-build`: Every build gets exactly one version, set by the pipeline, not typed by hand.
 - `versions-say-what-they-promise.version-leads-to-code`: Each version leads back to its exact code through a tag or a commit.
 - `versions-say-what-they-promise.running-app-reports-version`: The running app reports its version in its logs, its error reports and a version endpoint.
   Applies when: the project has something that runs and can be asked, not only a library.

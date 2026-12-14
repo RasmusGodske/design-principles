@@ -10,7 +10,7 @@ A deployed app that nothing depends on carries a calendar version, year, month, 
 
 ## What it checks
 
-Does the version of a deployed app match year, month, day and a counter (a pattern check on the tag), and does the counter restart each day?
+Does the version of a deployed app match year, month, day and a counter (a pattern check on the tag), and is the counter one more than the highest of the same day?
 
 ## Why
 

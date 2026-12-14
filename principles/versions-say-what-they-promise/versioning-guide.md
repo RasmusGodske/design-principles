@@ -39,4 +39,4 @@ An app that already uses `1.2.3`-style numbers meets the other rules (the pipeli
 
 ## An example
 
-[A release pipeline in GitHub Actions](examples/github-actions/README.md): the next calendar version from the tags, one release at a time, the version compiled in.
+[A release pipeline example](examples/github-actions/README.md): the next calendar version from the tags, one release at a time, the version compiled in.
