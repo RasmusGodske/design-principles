@@ -12,7 +12,7 @@
     "deterministic-tests": "1.0.2",
     "discoverable-knowledge": "2.0.0",
     "documentation-placement": "1.1.2",
-    "every-action-through-a-service": "2.0.1",
+    "every-action-through-a-service": "3.0.0",
     "explicit-events": "1.0.2",
     "explicit-names": "1.0.2",
     "framework-and-implementation": "1.0.2",
@@ -29,13 +29,13 @@
       "name": "acting-on-behalf",
       "from": "1.0.3",
       "to": "2.0.0",
-      "description": "A verified external caller (a signed webhook, the holder of a valid public link) is a real actor stored as a row, never an invented system user and never created on first use."
+      "description": "A verified external caller (a signed webhook, the holder of a valid public link) is a real actor of its own, and actors that are not people are stored rows, never created on first use."
     },
     {
       "name": "every-action-through-a-service",
       "from": "2.0.0",
-      "to": "2.0.1",
-      "description": "The rule for on-behalf services says one per entity and action, matching the page and the principle it belongs to."
+      "to": "3.0.0",
+      "description": "The rule for on-behalf services says one per entity and action, not one per action across entities."
     }
   ]
 }

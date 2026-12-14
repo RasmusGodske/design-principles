@@ -18,7 +18,7 @@ description: 'Every rule of every action through a service as one checkable stat
 - `every-action-through-a-service.query-functions-named-for-the-question`: Query service functions are named after the question they answer, never a generic "find with filters".
 - `every-action-through-a-service.deletion-checks-can-delete-first`: The deletion service holds its "may this go" check as an action check that the deletion always runs first.
 - `every-action-through-a-service.base-services-do-not-authorize`: A base service does not decide whether the caller may act.
-- `every-action-through-a-service.on-behalf-mirrors-the-service`: There is one on-behalf service per entity and action, named after both, such as CarCreationOnBehalfService in front of CarCreationService.
+- `every-action-through-a-service.on-behalf-mirrors-the-service`: There is one on-behalf service per entity and action, named after both (an action on no entity, one per action), such as CarCreationOnBehalfService in front of CarCreationService.
 - `every-action-through-a-service.on-behalf-only-where-an-actor-acts`: An on-behalf service exists exactly when a handler, tool or job acting for someone needs that action.
 - `every-action-through-a-service.actor-type-defined-once`: Every on-behalf service receives the one type the codebase defines for an actor.
 - `every-action-through-a-service.one-authorization-service-per-module`: Each module has one authorization service, named after the module and called explicitly.
