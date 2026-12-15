@@ -27,6 +27,8 @@ The principles are **lenses**, not procedures: each one is a way of looking at a
 | Versions Say What They Promise | A version says what it promises and leads to the exact code: semantic for what others depend on, calendar for a deployed app, set by the pipeline. |
 | Self-Describing Secrets | Anyone who finds a secret can understand it, find where it is used and replace it: one home by the cost of losing it, a name that says what it is, notes, a list without values, a scanner. |
 | Nothing Fails Silently | A failure in production reaches you before a user does, with context, and every alert is worth acting on: errors tracked, new ones announced once, known ones dated, an outside check, scheduled jobs watched or decided. |
+| Personal Data Has a Purpose | Every piece of personal data is kept for a written reason and time, in a place a register names, checked against the database, with written deletion and export plans. |
+| Protected Sensitive Data | Hash what is only compared, encrypt what must be read back, decide it for every column, and keep the key rotatable, away from the data and recoverable. |
 | Watched Dependencies | Nothing you depend on goes unwatched: pinned exactly, updated on a schedule after a waiting period, scanned on every build and on a timer. |
 | Component Packages | Visual components live in pure packages, each a folder with an explicit public surface; what talks to the server stays in a thin connected layer. |
 | Working Agreements | What an agent decides alone and what it runs by a person, written next to the code it governs. |
