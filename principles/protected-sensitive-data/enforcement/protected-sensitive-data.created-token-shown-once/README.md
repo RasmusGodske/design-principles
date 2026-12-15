@@ -6,7 +6,7 @@ description: The question a reviewer asks about the rule protected-sensitive-dat
 
 # protected-sensitive-data.created-token-shown-once
 
-A token that people create is shown once, and only its hash is kept.
+A token that people create is shown only once, when it is created.
 
 ## What it checks
 

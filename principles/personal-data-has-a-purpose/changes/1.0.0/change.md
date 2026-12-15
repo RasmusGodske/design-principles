@@ -20,4 +20,4 @@ Personal data is easy to collect by accident and hard to find afterwards. If not
 
 ## How to enforce
 
-Six rules can be checked mechanically (the register, the column test both ways, the two plans, the backup lifetimes, the retention fields); seven need review. The enforcement pages give the idea, none built yet.
+Seven rules can be checked mechanically (the register, the column test both ways, the two plans, the backup lifetimes, the retention fields); six need review. The enforcement pages give the idea, none built yet.

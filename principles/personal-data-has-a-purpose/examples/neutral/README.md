@@ -45,6 +45,7 @@ not personal:
 
 ## Backups
   nightly snapshot: kept 30 days; a deletion is complete when the last snapshot with the member expires
+    deletion step: D6 (wait for expiry, re-apply the deleted-ids list on restore)    export step: E5 (not exported: only copies of what the other entries export)
 ```
 
-The deletion plan then has steps D1 to D5, and the check compares them with the register's entries in both directions. A list of ids deleted on request sits next to the plan, and the restore procedure ends with "re-apply that list".
+The deletion plan then has steps D1 to D6, and the check compares them with the register's entries in both directions. A list of ids deleted on request sits next to the plan, and the restore procedure ends with "re-apply that list".

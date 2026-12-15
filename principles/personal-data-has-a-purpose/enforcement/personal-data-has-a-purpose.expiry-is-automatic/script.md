@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A reviewer takes one entry with a period, finds the job that expires it and the test that sets the clock past the period and sees the data gone.
+A reviewer takes one entry with a period and finds the job that expires it; a test that sets the clock past the period and sees the data gone shows it works.
 
 ## Not written yet
 

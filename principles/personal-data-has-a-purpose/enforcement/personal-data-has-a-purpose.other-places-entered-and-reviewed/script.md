@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A reviewer lists the file stores, outside services, log destinations and backups in the project and asks of each: where is its entry?
+A reviewer lists the file stores, outside services, log destinations and backups in the project and asks of each: where is its entry? Whenever one is added or changed, the register is read again.
 
 ## Not written yet
 

@@ -10,7 +10,7 @@ How to meet the [rules](README.md). The rules fix what must be true; the choice 
 
 ## The litmus test, asked when a column is added
 
-1. **Would it hurt someone if this leaked in a database dump?** Health details, notes about a person, private messages: yes. A course title: no.
+1. **Would it hurt someone if this leaked in a database dump?** Health details, notes about a person, private messages: yes. A book title: no.
 2. **Do we search, sort, filter or check uniqueness on it in the database?** If yes, encrypting breaks that, so the answer is "not encrypted", with that reason written down.
 3. **Is it a secret?** Compare-only (our own tokens): hash. Must be used again (a key for an outside service): encrypt.
 

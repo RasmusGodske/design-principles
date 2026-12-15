@@ -6,7 +6,7 @@ description: The question a reviewer asks about the rule personal-data-has-a-pur
 
 # personal-data-has-a-purpose.register-in-repository
 
-The repository holds a personal data register with one keyed entry per place personal data lives, and no personal data in it.
+The repository holds a personal data register with one keyed entry per place personal data lives.
 
 ## What it checks
 

@@ -21,8 +21,7 @@ The rules cover **sensitive personal data** (health, private messages, notes abo
 ### Hash or encrypt
 
 1. **A value that is only ever compared is stored as a hash.** Passwords, session tokens, remember-this-device tokens, one-time codes, and the links sent for sign-in, invitation and reset are compared with what arrives and never read back. Passwords are hashed, never encrypted.
-2. **A token that people create is shown once, and only its hash is kept.**
-   Applies when: the app lets people create tokens for themselves.
+2. **A token that people create is shown only once, when it is created.** Afterwards only its hash is kept, by the first rule.
 3. **A value the app must use again is stored encrypted.** A customer's key for an outside service must be sent to it, so it cannot be hashed.
 4. **A sensitive value that is only ever shown back to people is stored encrypted**, such as notes about a person.
 
@@ -41,7 +40,6 @@ The rules cover **sensitive personal data** (health, private messages, notes abo
 12. **The app reads the key when it starts**, and does not start without it.
 13. **The key's home has a second way in.** Losing the key loses the data, so the home of the key has two owners, or a sealed offline copy is held by whoever owns the data.
 14. **The key is on the project's list of secrets and setup values.**
-    Applies when: the project keeps a list of its secrets and setup values.
 
 ### Keeping decrypted values in
 
@@ -60,7 +58,7 @@ How to decide, how to rotate and where to keep a key are in [the protection guid
 
 **Don't overdo it:**
 
-- **Most columns need nothing.** A course title, a due date or a status is not sensitive, and the mark "not sensitive" is the whole decision.
+- **Most columns need nothing.** A book title, a due date or a status is not sensitive, and the mark "not sensitive" is the whole decision.
 - **Do not encrypt what you must search.** If a column is searched, sorted or filtered, either leave it clear and say why, or search on something else, such as a separate hash of the value (see the guide).
 - **Do not invent a cipher.** Use the standard tools of the stack, with a key from outside the database.
 

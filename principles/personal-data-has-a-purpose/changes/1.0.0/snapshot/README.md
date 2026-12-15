@@ -29,11 +29,11 @@ Other principles cover the neighbouring questions: [data minimization](../data-m
 
 ### The register
 
-3. **The repository holds a personal data register**: one keyed entry per place personal data lives, with sections for each kind of place (database columns, files, outside services, logs and error reports, backups). It describes places and kinds of data, and holds no actual personal data.
+3. **The repository holds a personal data register**: one keyed entry per place personal data lives, with sections for each kind of place (database columns, files, outside services, logs and error reports, backups).
 4. **Every database column is sorted in the register** as personal data, may contain personal data, or not personal data. A test lists the columns of the real schema and fails on any column that is not sorted, naming it: "this column is not sorted: is it personal data?"
 5. **Everything the register names as a column exists.** A column that was dropped or renamed leaves the register, so the register never describes a database that is gone.
 6. **The sorting lives in the register, not in comments on the columns**, which are for other notes.
-7. **Every file store, outside service, log and error report, and backup that holds personal data has an entry in the register**, reviewed when one is added or changed. These are written down and read by people; no test can list them.
+7. **Every file store, outside service, log and error report, and backup that holds personal data has an entry in the register**. These are written down and read by people, again whenever one is added or changed; no test can list them.
 8. **A free-text field is marked as possibly holding personal data, with how it is likely used** ("staff notes, may mention other people by name"), so that whoever answers a request for data knows to look there.
 
 ### Finding, exporting and deleting
@@ -43,7 +43,7 @@ Other principles cover the neighbouring questions: [data minimization](../data-m
 
 ### Backups
 
-11. **A backup is never edited to remove a person.** It is kept short-lived instead.
+11. **A backup is never edited to remove a person.** It is kept short-lived instead, which is what the next rule writes down.
 12. **The lifetime of each backup is written in the register**, so a deletion is complete when the last backup holding the person has expired, and that date can be said aloud.
 13. **A list of ids deleted on request is kept, and re-applied after any restore**, so restoring a backup does not bring a deleted person back.
 
@@ -60,7 +60,7 @@ How to build the register, the column test and the plans is in [the register gui
 
 **Don't overdo it:**
 
-- **The register is not a list of people.** It describes kinds of data and places. A register holding real names is itself a leak.
+- **The register is not a list of people.** It describes kinds of data and places, and holds no actual personal data. A register holding real names is itself a leak.
 - **Free text is marked, not purged.** Rule 8 asks that it is known to be there, not that every mention of a person in a note can be found and removed by id.
 - **A plan can be a page of prose.** The check is that it covers every place, not that it runs by itself.
 - **A column that is not personal needs only a section.** Sorting is one line per column.

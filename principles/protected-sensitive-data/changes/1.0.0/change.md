@@ -4,7 +4,7 @@ description: A new principle: what is only compared is hashed, what must be read
 
 ## What changed
 
-A new principle, Protected Sensitive Data, with fifteen rules. A value that is only compared (passwords, session tokens, one-time codes, sign-in links) is hashed; a token people create is shown once and only its hash kept; a value the app must use again, or a sensitive value only shown back to people, is encrypted. Every column is marked sensitive or not, and a sensitive column says hashed, encrypted, or why neither, through the same column test as the personal data principle. The key can always be rotated: the new key is added, the old one kept for reading, values re-encrypted by a resumable background job, the old key retired only when a check shows nothing uses it, and kept until the last backup made with it expires. The key is never kept in the database, its backups or the image; the app reads it at start; its home has a second way in; and decrypted values never reach logs, error reports or caches. A guide covers the litmus test for a new column, the costs of encryption, rotation and where the key lives.
+A new principle, Protected Sensitive Data, with fifteen rules. A value that is only compared (passwords, session tokens, one-time codes, sign-in links) is hashed; a token people create is shown only once; a value the app must use again, or a sensitive value only shown back to people, is encrypted. Every column is marked sensitive or not, and a sensitive column says hashed, encrypted, or why neither, through the same column test as the personal data principle. The key can always be rotated: the new key is added, the old one kept for reading, values re-encrypted by a resumable background job, the old key retired only when a check shows nothing uses it, and kept until the last backup made with it expires. The key is never kept in the database, its backups or the image; the app reads it at start; its home has a second way in; and decrypted values never reach logs, error reports or caches. A guide covers the litmus test for a new column, the costs of encryption, rotation and where the key lives.
 
 ## Why
 
@@ -20,4 +20,4 @@ Disk encryption covers a stolen drive; protecting the value itself also covers a
 
 ## How to enforce
 
-Ten rules can be checked mechanically (the column test, the protection tests, the rotation test, the key's location, the start check, the logs test); five need review. The enforcement pages give the idea, none built yet.
+Eleven rules can be checked mechanically (the column test, the protection tests, the rotation test, the key's location, the start check, the logs test); four need review. The enforcement pages give the idea, none built yet.

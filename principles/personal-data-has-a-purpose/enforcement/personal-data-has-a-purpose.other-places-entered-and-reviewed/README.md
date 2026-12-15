@@ -6,11 +6,11 @@ description: The question a reviewer asks about the rule personal-data-has-a-pur
 
 # personal-data-has-a-purpose.other-places-entered-and-reviewed
 
-Every file store, outside service, log and error report, and backup that holds personal data has an entry in the register, reviewed when one is added or changed.
+Every file store, outside service, log and error report, and backup that holds personal data has an entry in the register.
 
 ## What it checks
 
-A reviewer lists the file stores, outside services, log destinations and backups in the project and asks of each: where is its entry?
+A reviewer lists the file stores, outside services, log destinations and backups in the project and asks of each: where is its entry? Whenever one is added or changed, the register is read again.
 
 ## Why
 

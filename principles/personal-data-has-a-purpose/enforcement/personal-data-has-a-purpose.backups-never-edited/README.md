@@ -6,7 +6,7 @@ description: The question a reviewer asks about the rule personal-data-has-a-pur
 
 # personal-data-has-a-purpose.backups-never-edited
 
-A backup is never edited to remove a person; backups are kept short-lived instead.
+A backup is never edited to remove a person.
 
 ## What it checks
 

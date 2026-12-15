@@ -20,9 +20,9 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 ## Needs review
 
-- `personal-data-has-a-purpose.expiry-is-automatic`: a reviewer takes one entry with a period, finds the job that expires it and the test that sets the clock past the period and sees the data gone.
+- `personal-data-has-a-purpose.expiry-is-automatic`: a reviewer takes one entry with a period and finds the job that expires it; a test that sets the clock past the period and sees the data gone shows it works.
 - `personal-data-has-a-purpose.sorting-lives-in-register`: a reviewer looks for a sorting marker in a column comment or a migration; the test reads only the register.
-- `personal-data-has-a-purpose.other-places-entered-and-reviewed`: a reviewer lists the file stores, outside services, log destinations and backups in the project and asks of each: where is its entry?
+- `personal-data-has-a-purpose.other-places-entered-and-reviewed`: a reviewer lists the file stores, outside services, log destinations and backups in the project and asks of each: where is its entry? Whenever one is added or changed, the register is read again.
 - `personal-data-has-a-purpose.free-text-marked-with-use`: a reviewer reads the free-text fields in the column list and checks each says how people use it.
 - `personal-data-has-a-purpose.backups-never-edited`: a reviewer reads the restore and deletion procedures for a step that edits a backup.
 - `personal-data-has-a-purpose.deleted-ids-reapplied-after-restore`: a reviewer reads the restore procedure for the step that re-applies the list, and checks the list holds ids, not names.
