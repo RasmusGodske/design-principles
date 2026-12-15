@@ -1,10 +1,10 @@
 ---
 type: lookup-reference
-title: personal-data-has-a-purpose.other-places-entered-and-reviewed
-description: The question a reviewer asks about the rule personal-data-has-a-purpose.other-places-entered-and-reviewed, and why it exists.
+title: personal-data-has-a-purpose.other-places-have-entries
+description: The question a reviewer asks about the rule personal-data-has-a-purpose.other-places-have-entries, and why it exists.
 ---
 
-# personal-data-has-a-purpose.other-places-entered-and-reviewed
+# personal-data-has-a-purpose.other-places-have-entries
 
 Every file store, outside service, log and error report, and backup that holds personal data has an entry in the register.
 

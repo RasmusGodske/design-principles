@@ -19,7 +19,7 @@ description: Every rule of Protected Sensitive Data, each as one statement with 
 - `protected-sensitive-data.old-key-retired-only-when-unused`: An old key is retired only after a check shows that no stored value uses it.
 - `protected-sensitive-data.retired-key-kept-for-backups`: A retired key is kept until the last backup made with it has expired.
 - `protected-sensitive-data.key-not-next-to-data`: The key is never kept in the database, in its backups or in the image the app runs from.
-- `protected-sensitive-data.key-read-at-start-required`: The app reads the key when it starts and does not start without it.
+- `protected-sensitive-data.app-does-not-start-without-key`: The app does not start without the key.
 - `protected-sensitive-data.key-home-has-second-way-in`: The key has a home with a second way in: a second owner of the secret store, or a sealed offline copy held by whoever owns the data.
 - `protected-sensitive-data.key-on-secrets-list`: The key is on the project's list of secrets and setup values.
 - `protected-sensitive-data.decrypted-value-stays-out-of-logs`: A decrypted value never appears in logs, error reports or caches.

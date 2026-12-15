@@ -18,7 +18,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 - `protected-sensitive-data.key-can-be-rotated`: a test that encrypts with one key, adds a second, and reads everything with both; it must pass before the project ships.
 - `protected-sensitive-data.old-key-retired-only-when-unused`: a query or scan counting stored values still written with the old key, and a retire step that refuses while the count is above zero.
 - `protected-sensitive-data.key-not-next-to-data`: a scan of the schema, a dump, and the built image for the key (or a recognisable fake in its place), failing if found.
-- `protected-sensitive-data.key-read-at-start-required`: a test that starts the app without the key and expects it to refuse.
+- `protected-sensitive-data.app-does-not-start-without-key`: a test that starts the app without the key and expects it to refuse; the app reads the key when it starts.
 - `protected-sensitive-data.key-on-secrets-list`: the list check of the secrets principle, run over the name of the encryption key the app is configured with.
 - `protected-sensitive-data.decrypted-value-stays-out-of-logs`: a test that stores a recognisable fake value, reads it, forces an error, and searches the log output, the captured error report and the cache for it.
 

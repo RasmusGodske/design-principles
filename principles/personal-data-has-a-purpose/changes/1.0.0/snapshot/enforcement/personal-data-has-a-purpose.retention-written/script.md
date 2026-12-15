@@ -1,15 +1,15 @@
 ---
 type: lookup-reference
-title: 'personal-data-has-a-purpose.purpose-and-retention-written in Script: not written yet'
+title: 'personal-data-has-a-purpose.retention-written in Script: not written yet'
 description: 'No check of this rule has been built and proven in Script yet; the idea only.'
 status: not-written-yet
 ---
 
-# personal-data-has-a-purpose.purpose-and-retention-written in Script
+# personal-data-has-a-purpose.retention-written in Script
 
 ## The idea
 
-A check over the register: every entry has a purpose and a retention period, both non-empty, the period a length of time or "while X lasts".
+A check over the register: every entry has a retention period, a length of time or "while X lasts", and says whether the end deletes or anonymises.
 
 ## Not written yet
 

@@ -24,28 +24,29 @@ Other principles cover the neighbouring questions: [data minimization](../data-m
 
 ### Why it is kept, and for how long
 
-1. **Every kind of personal data has a written purpose and a retention period.** "Sign-in records with IP addresses, kept ninety days, to investigate account takeovers" is a fine entry. Keeping data for security or for debugging is a valid purpose, once it is written down.
-2. **Expiry is automatic.** When the period is up, the data is deleted or anonymised by a job, and a test proves the job does it.
+1. **Every kind of personal data has a written purpose.** "Sign-in records with IP addresses, kept ninety days, to investigate account takeovers" is a fine entry. Keeping data for security or for debugging is a valid purpose, once it is written down.
+2. **Every kind of personal data has a written retention period**, a length of time or "while the account lasts", and what happens at the end: deleted or anonymised.
+3. **Expiry is automatic.** When the period is up, the data is deleted or anonymised by a job, and a test proves the job does it.
 
 ### The register
 
-3. **The repository holds a personal data register**: one keyed entry per place personal data lives, with sections for each kind of place (database columns, files, outside services, logs and error reports, backups).
-4. **Every database column is sorted in the register** as personal data, may contain personal data, or not personal data. A test lists the columns of the real schema and fails on any column that is not sorted, naming it: "this column is not sorted: is it personal data?"
-5. **Everything the register names as a column exists.** A column that was dropped or renamed leaves the register, so the register never describes a database that is gone.
-6. **The sorting lives in the register, not in comments on the columns**, which are for other notes.
-7. **Every file store, outside service, log and error report, and backup that holds personal data has an entry in the register**. These are written down and read by people, again whenever one is added or changed; no test can list them.
-8. **A free-text field is marked as possibly holding personal data, with how it is likely used** ("staff notes, may mention other people by name"), so that whoever answers a request for data knows to look there.
+4. **The repository holds a personal data register**: one keyed entry per place personal data lives, with sections for each kind of place (database columns, files, outside services, logs and error reports, backups).
+5. **Every database column is sorted in the register** as personal data, may contain personal data, or not personal data. A test lists the columns of the real schema and fails on any column that is not sorted, naming it: "this column is not sorted: is it personal data?"
+6. **Everything the register names as a column exists.** A column that was dropped or renamed leaves the register, so the register never describes a database that is gone.
+7. **The sorting lives in the register, not in comments on the columns**, which are for other notes.
+8. **Every file store, outside service, log and error report, and backup that holds personal data has an entry in the register**. These are written down and read by people, again whenever one is added or changed; no test can list them.
+9. **A free-text field is marked as possibly holding personal data, with how it is likely used** ("staff notes, may mention other people by name"), so that whoever answers a request for data knows to look there.
 
 ### Finding, exporting and deleting
 
-9. **Every place in the register has a step in a written deletion plan.** The plan can be a page of prose; automating it is an upgrade. A new kind of personal data cannot be added without a step, because the check compares the plan with the register.
-10. **Every place in the register has a step in a written export plan** for the question "what do you have about me?", checked in the same way.
+10. **Every place in the register has a step in a written deletion plan.** The plan can be a page of prose; automating it is an upgrade. A new kind of personal data cannot be added without a step, because the check compares the plan with the register.
+11. **Every place in the register has a step in a written export plan** for the question "what do you have about me?", checked in the same way.
 
 ### Backups
 
-11. **A backup is never edited to remove a person.** It is kept short-lived instead, which is what the next rule writes down.
-12. **The lifetime of each backup is written in the register**, so a deletion is complete when the last backup holding the person has expired, and that date can be said aloud.
-13. **A list of ids deleted on request is kept, and re-applied after any restore**, so restoring a backup does not bring a deleted person back.
+12. **A backup is never edited to remove a person.** It is kept short-lived instead, which is what the next rule writes down.
+13. **The lifetime of each backup is written in the register**, so a deletion is complete when the last backup holding the person has expired, and that date can be said aloud.
+14. **A list of ids deleted on request is kept, and re-applied after any restore**, so restoring a backup does not bring a deleted person back.
 
 How to build the register, the column test and the plans is in [the register guide](register-guide.md).
 

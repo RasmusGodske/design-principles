@@ -1,11 +1,11 @@
 ---
 type: lookup-reference
-title: 'personal-data-has-a-purpose.other-places-entered-and-reviewed in Script: not written yet'
+title: 'personal-data-has-a-purpose.other-places-have-entries in Script: not written yet'
 description: 'No check of this rule has been built and proven in Script yet; the idea only.'
 status: not-written-yet
 ---
 
-# personal-data-has-a-purpose.other-places-entered-and-reviewed in Script
+# personal-data-has-a-purpose.other-places-have-entries in Script
 
 ## The idea
 

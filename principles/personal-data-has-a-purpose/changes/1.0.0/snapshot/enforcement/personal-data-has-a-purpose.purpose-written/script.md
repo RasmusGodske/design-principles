@@ -1,15 +1,15 @@
 ---
 type: lookup-reference
-title: 'protected-sensitive-data.key-read-at-start-required in Script: not written yet'
+title: 'personal-data-has-a-purpose.purpose-written in Script: not written yet'
 description: 'No check of this rule has been built and proven in Script yet; the idea only.'
 status: not-written-yet
 ---
 
-# protected-sensitive-data.key-read-at-start-required in Script
+# personal-data-has-a-purpose.purpose-written in Script
 
 ## The idea
 
-A test that starts the app without the key and expects it to refuse.
+A check over the register: every entry has a purpose, non-empty.
 
 ## Not written yet
 
