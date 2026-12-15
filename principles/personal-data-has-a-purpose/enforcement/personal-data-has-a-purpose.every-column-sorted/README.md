@@ -18,7 +18,7 @@ A column nobody sorted is a decision nobody made.
 
 ## A breach, and the known exceptions
 
-A breach is a column the check cannot place, or an entry that no column matches. Allowed to pass: columns the framework creates for its own housekeeping, listed once in a section of their own so the decision is still written down.
+A breach is a column the check cannot place. Allowed to pass: columns the framework creates for its own housekeeping, listed once in a section of their own so the decision is still written down.
 
 ## The baseline
 

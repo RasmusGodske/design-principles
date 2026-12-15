@@ -34,7 +34,7 @@ Use the current standard tools of the stack. For passwords, a slow hash made for
 
 - **No searching, sorting, filtering or uniqueness checks** on the stored value. Where a lookup is needed ("find the account by this email"), store a separate keyed hash of the value for the lookup, and treat that as one more sensitive column.
 - **The key must be kept safe and be rotatable.** Lose it and the data is gone; leak it and the encryption is gone.
-- **Every read and write goes through the encrypting layer.** A path that skips it stores clear text silently, so the test below matters.
+- **Every read and write goes through the encrypting layer.** A path that skips it stores clear text silently, so a test of the stored bytes matters.
 
 ## Rotating a key
 

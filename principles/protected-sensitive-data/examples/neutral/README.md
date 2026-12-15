@@ -10,8 +10,7 @@ The same sheet that sorts columns as personal or not records the second answer. 
 
 ```
 members.name:          personal    sensitive: no
-members.email:         personal    sensitive: no   (searched on sign-in; a lookup hash is separate)
-members.email_lookup:  personal    sensitive: yes  hashed (keyed hash, for finding a member by email)
+members.email:         personal    sensitive: no   (searched on sign-in, so left clear)
 members.password:      personal    sensitive: yes  hashed (compare-only)
 sessions.token:        not personal sensitive: yes hashed (compare-only)
 api_tokens.token:      not personal sensitive: yes hashed (shown once when created)

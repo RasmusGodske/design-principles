@@ -62,7 +62,7 @@ How to build the register, the column test and the plans is in [the register gui
 **Don't overdo it:**
 
 - **The register is not a list of people.** It describes kinds of data and places, and holds no actual personal data. A register holding real names is itself a leak.
-- **Free text is marked, not purged.** Rule 8 asks that it is known to be there, not that every mention of a person in a note can be found and removed by id.
+- **Free text is marked, not purged.** Rule 9 asks that it is known to be there, not that every mention of a person in a note can be found and removed by id.
 - **A plan can be a page of prose.** The check is that it covers every place, not that it runs by itself.
 - **A column that is not personal needs only a section.** Sorting is one line per column.
 
