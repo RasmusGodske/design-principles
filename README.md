@@ -35,6 +35,7 @@ The principles are **lenses**, not procedures: each one is a way of looking at a
 | Group by Meaning | What belongs together is seen together, every section is named for what it holds, and groups go no more than two deep. |
 | Every State Is Designed | Loading, empty, blocked, failed and crowded are designed on purpose, and each tells the reader what is going on and what to do next. |
 | Every Action Answers | While an action runs it shows it is running; when it ends the person sees what happened, where they did it. |
+| Mistakes Are Hard to Make | Make the right value easy and the wrong one hard; the effort to confirm grows with the damage. |
 | Working Agreements | What an agent decides alone and what it runs by a person, written next to the code it governs. |
 | Documentation Placement | Docs live at the altitude that matches them. |
 | Discoverable Knowledge | Every document reachable from a known root; every reference self-describing. |
