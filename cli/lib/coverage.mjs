@@ -188,7 +188,7 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
   const everything = loadAll(packageRoot);
   const principles = loadAll(packageRoot, { families: adopted.families });
   // Principles of a family the repository does not adopt: known, so their files are not "unknown", but not asked for.
-  const notAdopted = new Map(everything.filter((p) => !principles.includes(p) && !principles.some((q) => q.name === p.name)).flatMap((p) => [...p.rules, ...p.retired].map((r) => [r.key, p])));
+  const notAdopted = new Map(everything.filter((p) => !principles.some((q) => q.name === p.name)).flatMap((p) => [...p.rules, ...p.retired].map((r) => [r.key, p])));
   const skipped = new Set();
   const liveKeys = new Map(); // key -> principle
   const retiredKeys = new Set();

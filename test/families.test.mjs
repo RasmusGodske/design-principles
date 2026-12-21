@@ -94,3 +94,23 @@ test('structure: a principle outside a family, a family without an index, and on
   write(root, 'principles/shared/README.md', '# Shared\n');
   assert.match(checkStructure(root).join('\n'), /a principle name is used in two families/);
 });
+
+test('whatsnew and coverage --review list the adopted families only', () => {
+  const root = twoFamilies();
+  const cwd = repo([], { families: ['code', 'shared'], lenses: { l: { files: { checklist: 'l.md' } } } });
+  write(cwd, 'l.md', '# lens');
+  const news = run(['whatsnew'], { cwd, root }).out;
+  assert.match(news, /alpha 1\.0\.0/);
+  assert.doesNotMatch(news, /beta 1\.0\.0/);
+  const review = `---\nstatus: review\nlens: l\nversion: 1.0.0\n---\n\nA reviewer reads it.\n`;
+  write(cwd, 'design-principle-coverage/alpha/alpha.one.md', review);
+  write(cwd, 'design-principle-coverage/beta/beta.one.md', review);
+  const listed = run(['coverage', '--review'], { cwd, root }).out;
+  assert.match(listed, /alpha\.one/);
+  assert.doesNotMatch(listed, /beta\.one/);
+  const all = repo([], { families: ['code', 'ux', 'shared'] });
+  write(all, 'design-principle-coverage/beta/beta.one.md', review);
+  write(all, 'design-principle-coverage/sources.json', JSON.stringify({ families: ['code', 'ux'], lenses: { l: { files: { checklist: 'l.md' } } } }));
+  write(all, 'l.md', '# lens');
+  assert.match(run(['coverage', '--review'], { cwd: all, root }).out, /beta\.one/);
+});
