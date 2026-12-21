@@ -3,7 +3,7 @@
 // carries changes/next/change.md.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listPrinciples } from '../cli/lib/model.mjs';
+import { locatePrinciples } from '../cli/lib/model.mjs';
 import { checkStructure } from '../cli/lib/structure.mjs';
 import { changedFiles } from './principle-changes.mjs';
 
@@ -12,7 +12,7 @@ const baseIndex = process.argv.indexOf('--base');
 let changed = null;
 if (baseIndex > -1) {
   const base = process.argv[baseIndex + 1];
-  changed = listPrinciples(root).filter((name) => changedFiles(root, base, name).some((f) => !f.startsWith('changes/')));
+  changed = locatePrinciples(root).filter(({ name, family }) => changedFiles(root, base, name, family).some((f) => !f.startsWith('changes/'))).map((p) => p.name);
 }
 const errors = checkStructure(root, { changed });
 if (errors.length) {

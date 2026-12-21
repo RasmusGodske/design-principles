@@ -3,8 +3,8 @@ type: binding-rule
 title: Lens - rule keys
 description: Checklist for changes to a principle's rules and enforcement - clear statements, stable keys, enforcement sorted.
 triggers:
-  - principles/*/rules.md
-  - principles/*/enforcement/**
+  - principles/*/*/rules.md
+  - principles/*/*/enforcement/**
 ---
 
 # Lens: rule keys

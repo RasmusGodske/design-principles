@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COVERAGE_DIR, planBump, checkCoverage, coverageFile, initCoverage, planMove, sourceInfo } from './lib/coverage.mjs';
-import { KEY_PATTERN, loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
+import { COVERAGE_DIR, adoptedFamilies, planBump, checkCoverage, coverageFile, initCoverage, planMove, sourceInfo } from './lib/coverage.mjs';
+import { FAMILIES, KEY_PATTERN, loadAll, loadPrinciple, parseEnforcementIndex, principlesDir, readText, walk } from './lib/model.mjs';
 import { splitFrontmatter } from './lib/frontmatter.mjs';
 import { findRefs } from './lib/refs.mjs';
 import { checkStructure } from './lib/structure.mjs';
@@ -31,9 +31,9 @@ const HELP = `design-principles ${pkg.version}
   list [--retired]                       every principle with its version and rule keys
   whatsnew [--major] [--paths] [--latest] [--since <p>=<v>]  the change files newer than what this repository last looked at, majors first; --major shows majors, minors and patches that touch a rule (leaves out the rest); --paths adds each change file's path
                                          (--latest: against the newest published version, fetched with npm)
-  coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules; lists what is out of date
-  coverage init [--dir <dir>] [--flat]   write a not-yet file (placeholder reason) for every rule that has none, and an empty
-                                         sources.json if there is none; never overwrites a file
+  coverage [--dir <dir>] [--strict]      check ${COVERAGE_DIR}/ against the installed rules of the adopted families ("families" in sources.json; default code, ux, shared); lists what is out of date
+  coverage init [--dir <dir>] [--flat] [--families <list>]  write a not-yet file (placeholder reason) for every rule of the adopted families that has none,
+                                         and a sources.json naming them if there is none; never overwrites a file
   coverage --review                      the rules marked "review", with their lens: what a review agent focuses on
   lens <name|path>                       a review lens with the words of each rule its points cite (a point cites a key; the CLI supplies the statement)
   refs                                   where this repository refers to each rule key; fails on a key that no longer exists
@@ -44,8 +44,8 @@ Run it from the root of the repository you are checking.`;
 const COVERAGE_HELP = `design-principles coverage: how this repository follows the principles, one file per rule in ${COVERAGE_DIR}/
 
   coverage [--dir <dir>] [--strict]   check the files against the installed rules; lists the rules to look at again: text changed, new, or named by a change file (--strict: fails on those only)
-  coverage init [--dir <dir>] [--flat] write a not-yet file with a placeholder reason for every rule that has none, and an empty
-                                      sources.json if there is none; never overwrites a file
+  coverage init [--dir <dir>] [--flat] [--families <list>]  write a not-yet file with a placeholder reason for every rule of the adopted families that has none,
+                                      and a sources.json naming the families if there is none (default code,ux,shared); never overwrites a file
   coverage bump                       print the commands that move the version of every file whose rule is unchanged (and named by no change file) to the installed one (changes nothing)
   coverage move --flat|--folders      print the git mv commands that take the files to the flat layout, or into one folder per principle (changes nothing)
   coverage --all                      also list, rule by rule, those whose text is unchanged since the file was written (nothing to do for them)
@@ -75,7 +75,7 @@ function show(target) {
     out(`${rule.key}${retired ? '  (retired)' : ''}`);
     out(`  ${rule.statement}`);
     if (rule.appliesWhen) out(`  applies when: ${rule.appliesWhen} (otherwise mark it not-applicable)`);
-    out(`  principle: ${p.name} ${p.version}`);
+    out(`  principle: ${p.name} ${p.version}${p.family ? ` (${p.family})` : ''}`);
     const index = readText(path.join(p.dir, 'enforcement', 'index.md'));
     if (index && !retired) {
       const { bySection } = parseEnforcementIndex(splitFrontmatter(index).body);
@@ -100,7 +100,7 @@ function show(target) {
     console.error(`No rule or principle "${target}" in design-principles ${pkg.version}. Try: design-principles list`);
     return 1;
   }
-  out(`${p.name} ${p.version ?? 'unreleased'}   ${path.relative(process.cwd(), path.join(p.dir, 'README.md'))}`);
+  out(`${p.name} ${p.version ?? 'unreleased'}${p.family ? ` (${p.family})` : ''}   ${path.relative(process.cwd(), path.join(p.dir, 'README.md'))}`);
   for (const r of p.rules) out(`  ${r.key}: ${r.statement}${r.appliesWhen ? `  [applies when ${r.appliesWhen}]` : ''}`);
   return 0;
 }
@@ -132,8 +132,9 @@ function whatsnew() {
     since[p] = v;
   }
   const root = latest ? (process.env.DESIGN_PRINCIPLES_LATEST_ROOT ?? latestRoot()) : packageRoot;
+  const adopted = adoptedFamilies(process.cwd()).families;
   const baseline = Object.keys(since).length ? since : latest ? Object.fromEntries(loadAll(packageRoot).map((p) => [p.name, p.version])) : recordedVersions(process.cwd());
-  const changes = changesSince(root, baseline);
+  const changes = changesSince(root, baseline, { families: adopted });
   if (latest) {
     const latestPkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
     out(`installed ${pkg.version}, latest ${latestPkg.version}${compare(latestPkg.version.split('-')[0], pkg.version.split('-')[0]) > 0 ? '  (update the dependency to get it)' : ''}`);
@@ -156,7 +157,7 @@ function whatsnew() {
 }
 
 function reviewList(dir) {
-  const principles = loadAll(packageRoot);
+  const principles = loadAll(packageRoot, { families: adoptedFamilies(process.cwd(), dir).families });
   const base = path.join(process.cwd(), dir);
   for (const p of principles) {
     for (const r of p.rules) {
@@ -179,7 +180,15 @@ function coverage() {
   const strict = flag('--strict');
   const all = flag('--all');
   if (args[0] === 'init') {
-    const { created, kept } = initCoverage(packageRoot, process.cwd(), { dir, flat: Boolean(flag('--flat')) });
+    const askedFamilies = flag('--families');
+    const families = typeof askedFamilies === 'string' ? askedFamilies.split(',').map((f) => f.trim()).filter(Boolean) : null;
+    const unknown = (families ?? []).filter((f) => !FAMILIES.includes(f));
+    if (unknown.length || askedFamilies === true) {
+      console.error(`--families takes a comma-separated list of: ${FAMILIES.join(', ')}${unknown.length ? ` (not ${unknown.join(', ')})` : ''}`);
+      return 2;
+    }
+    if (families && readText(path.join(process.cwd(), dir, 'sources.json')) !== null) console.error(`${dir}/sources.json exists, so --families is ignored: its \`families\` (or the default, code, ux and shared) decides which rules get a file.`);
+    const { created, kept } = initCoverage(packageRoot, process.cwd(), { dir, flat: Boolean(flag('--flat')), families });
     out(`${created.length} file(s) written, ${kept} already there and left alone. Each new rule file is not-yet with a placeholder reason: replace it.`);
     return 0;
   }

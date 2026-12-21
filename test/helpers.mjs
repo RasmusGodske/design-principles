@@ -23,7 +23,8 @@ export const INDEX = (mechanical = [], review = [], skip = []) =>
 /** A package root with one principle `alpha` carrying the given keys, unreleased (changes/next) unless `version` is given. */
 export function fixture({ keys = ['alpha.one', 'alpha.two'], retired = [], version = null, next = true, pkgVersion = '1.0.0' } = {}) {
   const root = tmp();
-  const dir = 'principles/alpha';
+  const dir = 'principles/code/alpha';
+  write(root, 'principles/code/README.md', '# Code\n');
   write(root, 'package.json', JSON.stringify({ name: '@x/design-principles', version: pkgVersion }));
   write(root, '.claude-plugin/plugin.json', JSON.stringify({ name: 'x', version: pkgVersion }));
   write(root, `${dir}/README.md`, '# Alpha\n\nThe principle.\n');

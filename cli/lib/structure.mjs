@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
-import { ENFORCEMENT_SECTIONS, KEY_PATTERN, loadAll, parseEnforcementIndex, parseRules, principlesDir, readText, walk } from './model.mjs';
+import { ENFORCEMENT_SECTIONS, FAMILIES, KEY_PATTERN, loadAll, parseEnforcementIndex, parseRules, principlesDir, readText, walk } from './model.mjs';
 import { LEVELS, isVersion, maxLevel } from './semver.mjs';
 
 /** A rule's README carries these once any stack has a written page for it (the idea and the why are "What it checks" and "Why"). */
@@ -115,6 +115,22 @@ export function checkStructure(packageRoot, { changed = null } = {}) {
   const names = principles.map((p) => p.name);
   const root = principlesDir(packageRoot);
   const seenKeys = new Map();
+
+  // 0. Families: principles/<family>/<principle>/, each family with an index, no principle outside a family, no name twice.
+  if (fs.existsSync(root)) {
+    for (const e of fs.readdirSync(root, { withFileTypes: true })) {
+      if (e.isDirectory() && !FAMILIES.includes(e.name)) fail(`principles/${e.name}`, `a folder under principles/ is a family (${FAMILIES.join(', ')}); a principle lives in principles/<family>/<principle>/`);
+    }
+  }
+  for (const family of FAMILIES) {
+    const dir = path.join(root, family);
+    if (!fs.existsSync(dir)) continue;
+    if (!fs.existsSync(path.join(dir, 'README.md'))) fail(`principles/${family}`, 'README.md is missing (the family index: its table, which lens when, how they relate)');
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory() && !fs.existsSync(path.join(dir, e.name, 'README.md'))) fail(`principles/${family}/${e.name}`, 'README.md is missing: a folder in a family is a principle');
+    }
+  }
+  for (const name of new Set(names)) if (names.filter((n) => n === name).length > 1) fail(`principles/*/${name}`, 'a principle name is used in two families; a key names the principle only, so the name is unique');
 
   for (const p of principles) {
     const rel = path.relative(packageRoot, p.dir);

@@ -59,7 +59,7 @@ Coding agents are very good at producing code that works right now and noticeabl
 
 These principles do not make that wall disappear. What they do is move it: by giving the agent explicit rules about shape, ownership, purity, identity, and placement — rules it can check rather than intuit — a much larger amount of code can be written before the codebase stops being easy to extend. And because the rules are the same ones humans review against, the code the agent produces stays legible to the people who will maintain it.
 
-Start at [`principles/README.md`](principles/README.md) — the index that tells an agent (or a human) which lens applies when. The principles are what this repository is for; the skill, the npm package, the command line and the plugin are ways to hand them out.
+Start at [`principles/README.md`](principles/README.md) — the map of the families (`code`, `ux`, `shared`, and `operations`, which holds no principle yet), each with an index that tells an agent (or a human) which lens applies when. A repository adopts the families that apply to it, and always `shared`; one that says nothing adopts `code`, `ux` and `shared`. The principles are what this repository is for; the skill, the npm package, the command line and the plugin are ways to hand them out.
 
 ## The package and the command line
 
@@ -73,7 +73,7 @@ npx design-principles show deep-modules --enforcement          # a principle, or
 npx design-principles whatsnew                # the change files newer than what the repository last looked at
 npx design-principles whatsnew --latest       # ... against the newest published version
 npx design-principles whatsnew --major        # majors first; leaves out patches that touch no rule text
-npx design-principles coverage init           # a not-yet file for every rule that has none, to start from
+npx design-principles coverage init           # a not-yet file for every rule of the adopted families that has none, to start from
 npx design-principles coverage                # check design-principle-coverage/ (the format: docs/coverage-format.md)
 npx design-principles refs                    # where the repository refers to each key; fails on one that no longer exists
 ```
@@ -86,14 +86,14 @@ A package manager with a release-age cooldown (npm's `min-release-age`, pnpm's `
 
 A repository keeps `design-principle-coverage/`: one markdown file per rule, named by the rule's key (so the key is also a file name, and a word check over file names sees it), each with a status (`checked`, `review`, `not-yet` or `not-applicable`), what covers it and the principle version it was last looked at against, and a `sources.json` that names the checks and review lenses the files point at. `coverage init` writes the files to start from; [`docs/coverage-format.md`](docs/coverage-format.md) is the whole format.
 
-### Each principle has three parts
+### Each principle has three parts, in a family folder
 
 ```
-<principle>/README.md              the principle: free of any project and any tech stack
-<principle>/examples/<framework>/  the same thing in Laravel, Vue, FastAPI ... like docs show it in Vue and React
-<principle>/rules.md               every rule as one statement with a stable key  (`deep-modules.public-surface-only`)
-<principle>/enforcement/           how to check each rule per stack: suggestions, never implementations
-<principle>/changes/<version>/     change.md and a full snapshot of the principle at that version
+<family>/<principle>/README.md              the principle: free of any project and any tech stack
+<family>/<principle>/examples/<framework>/  the same thing in Laravel, Vue, FastAPI ... like docs show it in Vue and React
+<family>/<principle>/rules.md               every rule as one statement with a stable key  (`deep-modules.public-surface-only`)
+<family>/<principle>/enforcement/           how to check each rule per stack: suggestions, never implementations
+<family>/<principle>/changes/<version>/     change.md and a full snapshot of the principle at that version
 ```
 
 Each principle has its own version; the package has one release version for the whole set. Versions are decided mechanically from the keys: a new principle starts at 1.0.0, a new rule key is a minor bump, a removed or renamed key is major; a change to the text alone proposes patch or major in its change file and the review confirms it.
@@ -127,14 +127,16 @@ To build it yourself: `node scripts/build-skill.mjs` writes `dist/design-princip
 
 ```
 principles/
-  README.md                        index: which lens, when; how framework examples work
-  <principle>/README.md            the principle (stack-agnostic)
-  <principle>/rules.md             its rules, each with a stable key
-  <principle>/*.md                 deeper sub-docs, read on demand
-  <principle>/examples/            worked examples in neutral pseudocode
-  <principle>/examples/<stack>/    the real names / wiring / enforcement for one stack
-  <principle>/enforcement/         how each rule can be checked
-  <principle>/changes/<version>/   what changed, with a frozen snapshot of the principle at that version
+  README.md                                the map of the families; how to pick one; how framework examples work
+  <family>/README.md                       the family's index: its principles, which lens when, how they relate
+                                           families: code, ux, shared, operations (no principle yet)
+  <family>/<principle>/README.md           the principle (stack-agnostic)
+  <family>/<principle>/rules.md            its rules, each with a stable key
+  <family>/<principle>/*.md                deeper sub-docs, read on demand
+  <family>/<principle>/examples/           worked examples in neutral pseudocode
+  <family>/<principle>/examples/<stack>/   the real names / wiring / enforcement for one stack
+  <family>/<principle>/enforcement/        how each rule can be checked
+  <family>/<principle>/changes/<version>/  what changed, with a frozen snapshot of the principle at that version
 skills/design-principles/SKILL.md  the plugin's skill: when to load the principles, pointing into principles/
 skills/writing-design-principles/  the guide for changing a principle
 ```

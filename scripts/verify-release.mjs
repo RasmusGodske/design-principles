@@ -9,7 +9,7 @@ import { splitFrontmatter } from '../cli/lib/frontmatter.mjs';
 import { loadAll, parseRules } from '../cli/lib/model.mjs';
 import { LEVELS, bump, compare, isVersion, maxLevel } from '../cli/lib/semver.mjs';
 import { readChange, requiredLevel } from '../cli/lib/structure.mjs';
-import { baseLocation, changedFiles as principleFiles } from './principle-changes.mjs';
+import { changedFiles as principleFiles, principleAt } from './principle-changes.mjs';
 
 const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const gitShow = (root, ref, file) => {
@@ -25,12 +25,12 @@ export function verifyRelease(root, base) {
   const changedFiles = git(root, ['diff', '--name-only', `${base}...HEAD`]).split('\n').filter(Boolean);
   const principles = loadAll(root);
   const levels = [];
-  const baseDir = baseLocation(root, base);
   for (const p of principles) {
     if (p.hasNext) errors.push(`${p.name}: changes/next is still there; run \`npm run release:apply\` and commit the result (the release is part of the pull request)`);
-    const mine = principleFiles(root, base, p.name);
+    const mine = principleFiles(root, base, p.name, p.family);
+    const baseDir = principleAt(root, base, p.name, p.family);
     const outside = mine.filter((f) => !f.startsWith('changes/'));
-    const baseVersions = git(root, ['ls-tree', '-d', '--name-only', base, `${baseDir}/${p.name}/changes/`])
+    const baseVersions = (baseDir === null ? '' : git(root, ['ls-tree', '-d', '--name-only', base, `${baseDir}/changes/`]))
       .split('\n').filter(Boolean).map((x) => path.basename(x)).filter(isVersion).sort(compare);
     const baseVersion = baseVersions.length ? baseVersions[baseVersions.length - 1] : null;
     for (const v of baseVersions) {
@@ -56,7 +56,7 @@ export function verifyRelease(root, base) {
       levels.push('minor');
       continue;
     }
-    const baseRules = gitShow(root, base, `${baseDir}/${p.name}/rules.md`);
+    const baseRules = baseDir === null ? null : gitShow(root, base, `${baseDir}/rules.md`);
     const before = baseRules === null ? [] : parseRules(splitFrontmatter(baseRules).body).rules.map((r) => r.key);
     const required = requiredLevel(before, p.rules.map((r) => r.key));
     const proposed = change.data.bump;
@@ -67,7 +67,7 @@ export function verifyRelease(root, base) {
     levels.push(level);
   }
   // The package: the highest of the principle bumps; a patch for anything else it ships; unchanged otherwise.
-  const shipped = changedFiles.some((f) => /^(cli\/|skills\/|principles\/[^/]+$|\.claude-plugin\/|README\.md$|LICENSE$)/.test(f) && f !== '.claude-plugin/plugin.json');
+  const shipped = changedFiles.some((f) => /^(cli\/|skills\/|principles\/[^/]+$|principles\/[^/]+\/[^/]+$|\.claude-plugin\/|README\.md$|LICENSE$)/.test(f) && f !== '.claude-plugin/plugin.json');
   const basePkg = JSON.parse(gitShow(root, base, 'package.json') ?? '{"version":"0.0.0"}');
   // A change to the package itself, which no principle's keys show: changes/<version>/change.md at the root.
   let packageLevel = null;
