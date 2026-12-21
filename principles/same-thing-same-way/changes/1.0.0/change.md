@@ -16,7 +16,8 @@ In a fresh project builders copy the nearest page, and the first page is often a
 2. Name the shared layouts, and put pages that use none on a list that only shrinks.
 3. Add the lint for raw building blocks outside the shared components, with today's uses on a list that only shrinks.
 4. Have a review hold every new shared component or layout against the catalogue.
+5. Agree once on the words for common acts and on the place for a page's own actions, write both down, and have the review check changed pages against them.
 
 ## How to enforce
 
-Two rules can be checked mechanically (raw building blocks, shared layouts); three need review, one of them only when the catalogue grows. The enforcement pages give the idea; none is built yet.
+`same-thing-same-way.shared-components-only` and `same-thing-same-way.shared-layouts` can be checked mechanically. `same-thing-same-way.new-says-why` needs review, run only when the catalogue grows; `same-thing-same-way.same-name` and `same-thing-same-way.same-place` need review on pictures of the pages. The enforcement pages give the idea; none is built yet.

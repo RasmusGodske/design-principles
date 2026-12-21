@@ -10,7 +10,7 @@ The same act has the same name on every page.
 
 ## What it checks
 
-A reviewer reads the buttons, menu entries and messages of the changed pages beside pages of the same kind and asks: is the same act called the same here? Does any word here mean something else than it does on another page?
+A reviewer reads the buttons, menu entries and messages of the changed pages beside pages of the same kind and asks: is the same act called the same here?
 
 ## Why
 
