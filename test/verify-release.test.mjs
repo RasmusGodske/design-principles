@@ -235,3 +235,11 @@ test('a principle that only moved into a family, from principles/<name>, changes
   commit(root);
   assert.deepEqual(verifyRelease(root, 'main'), []);
 });
+
+test('a principle that moved from one family to another changes no principle', () => {
+  const root = baseRepo();
+  write(root, 'principles/ux/README.md', '# Ux\n');
+  fs.renameSync(path.join(root, 'principles/code/alpha'), path.join(root, 'principles/ux/alpha'));
+  commit(root);
+  assert.deepEqual(verifyRelease(root, 'main').filter((e) => !/package|plugin/.test(e)), []);
+});
