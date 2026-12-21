@@ -14,7 +14,9 @@ description: Every rule of Same Thing, Same Way, each as one statement with its 
   Applies when: the project has pages, screens, modals or components that people use.
 - `same-thing-same-way.new-says-why`: A new shared component or layout names the closest existing one, and why it was not enough.
   Applies when: the project has pages, screens, modals or components that people use.
-- `same-thing-same-way.same-name-same-place`: The same kind of thing has the same name and the same place on every page.
+- `same-thing-same-way.same-name`: The same act has the same name on every page.
+  Applies when: the project has pages, screens, modals or components that people use.
+- `same-thing-same-way.same-place`: A page's own actions sit in the one place the project agreed for them.
   Applies when: the project has pages, screens, modals or components that people use.
 
 ## Retired

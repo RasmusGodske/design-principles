@@ -16,7 +16,8 @@ These are suggestions, never implementations: each page shows the shape of a che
 ## Needs review
 
 - `same-thing-same-way.new-says-why`: when the catalogue of shared components or layouts grows, a reviewer holds the new entry against it; a script makes sure the entry names its closest existing one first.
-- `same-thing-same-way.same-name-same-place`: a reviewer looks at pictures of the pages side by side for the same act under different names or in different places.
+- `same-thing-same-way.same-name`: a reviewer reads the changed pages beside pages of the same kind for the same act under different names.
+- `same-thing-same-way.same-place`: a reviewer looks at pictures of the changed pages for actions outside the agreed place.
 
 ## Not worth enforcing
 

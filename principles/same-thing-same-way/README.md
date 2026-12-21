@@ -1,7 +1,7 @@
 ---
 type: concept-explainer
 title: Same Thing, Same Way
-description: Why pages are built from the project's shared components and a few shared page layouts, why a new component or layout says which existing one came closest and why it was not enough, and why the same kind of thing has the same name and place everywhere. Open before building, changing or reviewing any page, screen, modal or shared component.
+description: Why pages are built from the project's shared components and a few shared page layouts, why a new component or layout says which existing one came closest and why it was not enough, and why the same act has the same name, and a page's actions the same place, everywhere. Open before building, changing or reviewing any page, screen, modal or shared component.
 ---
 
 # Same Thing, Same Way
@@ -15,7 +15,8 @@ Start with a story. A fresh project has a good set of shared components: a table
 1. **A page is built from the project's shared components, not from raw building blocks of its own.** The buttons, fields, tables and dialogs on a page are the shared ones. The raw elements they are made of, the plain button, field or table the platform offers, appear only inside the shared components. This closes the most common way consistency is lost: the quick one-off.
 2. **Every page uses one of the project's shared page layouts.** A few layouts cover most pages: one for a list of things, one for a single thing and its parts, one for a working surface or a form. A new page picks one. A new layout is made only when none fits, and says why, like a new component. Builders copy well when there is something good to copy.
 3. **A new shared component or layout names the closest existing one, and why it was not enough.** One line, on its own page. Either the reason holds, or the existing one should have been used or extended.
-4. **The same kind of thing has the same name and the same place on every page.** Deleting is "Delete" everywhere, not "Remove" on one page and "Discard" on the next for the same act. A page's own actions sit in one agreed place: on a wide screen often the top right, on a phone often a bar within reach of the thumb. The project decides once, and every page follows. And different things look different: an action that destroys does not look like one that saves.
+4. **The same act has the same name on every page.** Deleting is "Delete" everywhere, not "Remove" on one page and "Discard" on the next for the same act, and one word never stands for two different acts.
+5. **A page's own actions sit in the one place the project agreed for them.** On a wide screen that is often the top right; on a phone, often a bar within reach of the thumb. The project decides once, and every page follows.
 
 ## Red flags
 
