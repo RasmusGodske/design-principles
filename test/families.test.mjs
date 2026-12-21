@@ -74,6 +74,9 @@ test('coverage init writes files for the adopted families only, and names them i
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(plain, 'design-principle-coverage/sources.json'), 'utf8')).families, ['code', 'ux', 'shared']);
   assert.ok(fs.existsSync(path.join(plain, 'design-principle-coverage/beta/beta.one.md')));
   assert.equal(run(['coverage', 'init', '--families', 'nope'], { cwd: tmp(), root }).code, 2);
+  assert.equal(run(['coverage', 'init', '--families'], { cwd: tmp(), root }).code, 2);
+  const existing = run(['coverage', 'init', '--families', 'code'], { cwd: plain, root });
+  assert.match(existing.err, /sources\.json exists, so --families is ignored/);
 });
 
 test('show names the family of a principle', () => {

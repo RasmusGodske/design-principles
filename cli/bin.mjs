@@ -187,6 +187,7 @@ function coverage() {
       console.error(`--families takes a comma-separated list of: ${FAMILIES.join(', ')}${unknown.length ? ` (not ${unknown.join(', ')})` : ''}`);
       return 2;
     }
+    if (families && readText(path.join(process.cwd(), dir, 'sources.json')) !== null) console.error(`${dir}/sources.json exists, so --families is ignored: its \`families\` (or the default, code, ux and shared) decides which rules get a file.`);
     const { created, kept } = initCoverage(packageRoot, process.cwd(), { dir, flat: Boolean(flag('--flat')), families });
     out(`${created.length} file(s) written, ${kept} already there and left alone. Each new rule file is not-yet with a placeholder reason: replace it.`);
     return 0;
