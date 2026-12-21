@@ -10,7 +10,7 @@ The effort to confirm an action grows with how much it destroys and whether it c
 
 ## What it checks
 
-A reviewer finds each action that removes or changes data for good and asks: can it be undone, and how much does it reach? Is it on the matching rung: nothing, one confirmation, typing the name, proving it is you? Does the confirmation name the consequences? Does the server enforce the same step? No script can reliably find every action that destroys something, so this stays a review.
+A reviewer finds each action that removes or changes data for good and asks: can it be undone, and how much does it reach? Is it on the matching rung: nothing, one confirmation, typing the name, proving it is you? Does the confirmation name the consequences? Does the server enforce the same step? If the shared components include a danger button that takes its rung as an input, a script can check every use states one; finding the actions that should use it is still the reviewer's job.
 
 ## Why
 
