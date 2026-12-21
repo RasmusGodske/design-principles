@@ -11,7 +11,7 @@ const SKILL = '---\nname: design-principles\ndescription: When to load the princ
 function repo() {
   const { root } = fixture({ version: '1.0.0', next: false });
   write(root, 'skills/design-principles/SKILL.md', SKILL);
-  write(root, 'principles/README.md', '# Principles\n\n[Alpha](./alpha/README.md)\n');
+  write(root, 'principles/README.md', '# Principles\n\n[Alpha](./code/alpha/README.md)\n');
   return root;
 }
 const names = (zip) => execFileSync('unzip', ['-Z1', zip], { encoding: 'utf8' }).split('\n').filter(Boolean);
@@ -22,7 +22,7 @@ test('the skill is a zip with SKILL.md at the top, the principles beside it, and
   const entries = names(zip);
   assert.ok(entries.includes('SKILL.md'));
   assert.ok(entries.includes('principles/README.md'));
-  assert.ok(entries.includes('principles/alpha/rules.md'));
+  assert.ok(entries.includes('principles/code/alpha/rules.md'));
   assert.ok(!entries.some((e) => e.includes('/snapshot/')), 'a frozen snapshot is history, not a reference');
   const text = execFileSync('unzip', ['-p', zip, 'SKILL.md'], { encoding: 'utf8' });
   assert.match(text, /\]\(principles\/README\.md\)/);
@@ -31,10 +31,10 @@ test('the skill is a zip with SKILL.md at the top, the principles beside it, and
 
 test('the check refuses a link that does not resolve, one that leaves the skill, a zip with SKILL.md in a folder, and a file that is no zip', () => {
   const root = repo();
-  write(root, 'principles/alpha/README.md', '# Alpha\n\n[gone](./missing.md) [out](../../../README.md) [site](https://example.com/a.md) [anchor](#x)\n\n```\n[code](./not-checked.md)\n```\n');
+  write(root, 'principles/code/alpha/README.md', '# Alpha\n\n[gone](./missing.md) [out](../../../../README.md) [site](https://example.com/a.md) [anchor](#x)\n\n```\n[code](./not-checked.md)\n```\n');
   const problems = checkSkill(buildSkill(root, path.join(tmp(), 'a.skill'))).join('\n');
-  assert.match(problems, /principles\/alpha\/README\.md: ".\/missing\.md" does not resolve/);
-  assert.match(problems, /"\.\.\/\.\.\/\.\.\/README\.md" leaves the skill/);
+  assert.match(problems, /principles\/code\/alpha\/README\.md: ".\/missing\.md" does not resolve/);
+  assert.match(problems, /"\.\.\/\.\.\/\.\.\/\.\.\/README\.md" leaves the skill/);
   assert.doesNotMatch(problems, /example\.com|not-checked|#x/);
   const nested = tmp();
   write(nested, 'folder/SKILL.md', SKILL);

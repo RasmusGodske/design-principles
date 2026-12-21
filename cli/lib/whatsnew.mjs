@@ -26,10 +26,10 @@ export function recordedVersions(repoRoot) {
   return recorded;
 }
 
-/** Change files of `packageRoot` newer than `since[principle]` (a missing principle means: everything). */
-export function changesSince(packageRoot, since = {}) {
+/** Change files of `packageRoot` newer than `since[principle]` (a missing principle means: everything), of the families given (all when none). */
+export function changesSince(packageRoot, since = {}, { families = null } = {}) {
   const out = [];
-  for (const p of loadAll(packageRoot)) {
+  for (const p of loadAll(packageRoot, { families })) {
     const from = since[p.name];
     for (const [i, v] of p.versions.entries()) {
       if (from && compare(v, from) <= 0) continue;

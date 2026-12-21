@@ -9,10 +9,23 @@ These principles are the one source for many projects in many stacks. A change h
 
 Everything below is checked by CI where it can be (`npm run check`); the rest is what you and the review agent answer.
 
+## Where a principle goes: its family
+
+Principles live in a family folder, `principles/<family>/<principle>/`: `code`, `ux`, `shared` or `operations`. A project adopts the families that apply to it and always gets `shared`, so the family decides who is asked about a new rule. A key names the principle only, so the family never shows in a key and moving a principle between families changes none.
+
+Pick the family by what the principle is *about*, taking the first that fits:
+
+1. It holds for a repository of any kind, one with no application code (a deployment or documentation repository): **shared**.
+2. It is about how an application is hosted, run, recovered, reached or isolated: **operations**.
+3. It is about what a person sees and does at a screen: **ux**.
+4. Otherwise it shapes the code of an application: **code**.
+
+A principle that is more than one is written for the first family that fits, and may name a principle of another. A new family is a decision of the repository's owner, not part of a change to one principle. Moving a principle to another family is a change of its folder only: it carries no change file when no file's content changes, but every relative link that now crosses a family must be fixed (`npm run check` finds them), and a changed link is a change to the text: patch.
+
 ## The three parts of a principle
 
 ```
-principles/<principle>/
+principles/<family>/<principle>/
   README.md                       the principle itself: free of any project and any tech stack, easy to read
   <other pages>.md                deeper pages, read on demand; same rule
   examples/                       neutral worked examples (pseudocode), flat files
@@ -25,7 +38,7 @@ principles/<principle>/
   changes/<version>/snapshot/     a full copy of the principle (without changes/) at that version
 ```
 
-A new principle also gets its row in the tables of `principles/README.md` (which lens, when). `skills/design-principles/SKILL.md` is only the entry point that points there; the standalone skill is built from both at every release (`scripts/build-skill.mjs`), and CI refuses a build whose links do not resolve inside it.
+A new principle also gets its row in the tables of its family's index, `principles/<family>/README.md` (the table of principles, which lens when, how they relate); `principles/README.md` is only the map of the families and changes when a family does. `skills/design-principles/SKILL.md` is only the entry point that points there; the standalone skill is built from both at every release (`scripts/build-skill.mjs`), and CI refuses a build whose links do not resolve inside it.
 
 - **The principle** names no framework, no tool, no company, no product, and no path or word from the project it was written for. Its examples use invented, ordinary things (cars, invoices, orders, a library).
 - **Outside sources may be linked**, in a closing "Where this comes from" section: the established research and guidance the principle restates (usability heuristics, findings on perception, a platform's published guidelines). The principle never depends on them: it reads and holds without the links, and never rests on one company's product or way of working.

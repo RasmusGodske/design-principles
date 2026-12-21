@@ -4,7 +4,7 @@ Like an audit form. A repository that follows these principles keeps a folder at
 
 ```
 design-principle-coverage/
-  sources.json                                   the checks, review lenses and Claude rules the files may name
+  sources.json                                   the families adopted, and the checks, review lenses and Claude rules the files may name
   deep-modules/
     deep-modules.public-surface-only.md
     deep-modules.one-obvious-place.md
@@ -65,9 +65,23 @@ A check or lens that has no file of its own (a compiler flag, a scanner run by a
 
 **Rule keys are file names.** `deep-modules.public-surface-only` becomes `design-principle-coverage/deep-modules/deep-modules.public-surface-only.md`, so a repository's own checks over file names (a banned-word scan, a naming lint) see the key. A key can contain a word that check bans (a rule about legacy code has `legacy` in its key); exclude `design-principle-coverage/` from such a scan rather than rename the file, because the file name must be the key. The folder is named after the principle, and a lint that treats a folder of that name as something of its own (an agreements folder, say) would take it for one. Either exclude `design-principle-coverage/` from that lint, or keep the files flat: a file may sit directly in `design-principle-coverage/` instead of in its principle's folder (`design-principle-coverage/working-agreements.module-agreement-has-checks.md`), and `coverage init --flat` writes them that way. A rule has one file, in one place. To move existing files from one layout to the other, run `design-principles coverage move --flat` (or `--folders`): it prints the `git mv` and `rmdir` commands and changes nothing itself. Other loose files in the folder (a README, a dotfile) are ignored; a loose `.md` file whose name looks like a rule key (`word.word`) is read as a rule file, so a mistyped key fails.
 
+## Families: which principles a repository follows
+
+The principles come in families (`code`, `ux`, `shared`, `operations`; the map is `principles/README.md`). A repository says which it adopts with `families` in `design-principle-coverage/sources.json`:
+
+```json
+{ "families": ["code", "shared"], "checks": {}, "lenses": {}, "claude_rules": {} }
+```
+
+- **`shared` is always adopted**, whether listed or not: it holds what applies to any repository.
+- **A repository that says nothing adopts `code`, `ux` and `shared`**, which is every principle there was before the families. Naming `operations` asks for no rule today: the family holds no principle yet.
+- **Only the adopted families count.** `coverage init` writes a file for their rules only; `coverage`, `--strict`, the upgrade to-do, `--review` and `whatsnew` cover them only. A name that is not a family, or a `families` that is not a list of names, fails the check.
+- **Files of a family that is not adopted** are not checked and not asked for; the check warns once, naming the principles, so they can be deleted (or the family adopted). A key never changes with the family, so adopting a family later needs no rename.
+- `coverage init --families code,shared` writes that line into a `sources.json` it creates; an existing `sources.json` is never changed.
+
 ## Starting
 
-`npx @rasmusgodske/design-principles coverage init` writes a `not-yet` file for every rule that has none (version of the installed principle, a placeholder reason) and an empty `sources.json` if there is none. It never overwrites a file, so it is also how a new version's new rules get their files. The check passes at once, with one warning per file whose reason is still the placeholder; replace each with the truth. `coverage --help` prints the commands.
+`npx @rasmusgodske/design-principles coverage init` writes a `not-yet` file for every rule of the adopted families that has none (version of the installed principle, a placeholder reason) and a `sources.json` naming the families if there is none (`code`, `ux` and `shared`, or what `--families` says). It never overwrites a file, so it is also how a new version's new rules get their files. The check passes at once, with one warning per file whose reason is still the placeholder; replace each with the truth. `coverage --help` prints the commands.
 
 ## What the CLI checks
 

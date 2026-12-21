@@ -17,7 +17,7 @@ test('globs: ** crosses folders, * does not', () => {
 });
 
 test('this repository: a change to rules.md starts the rule-keys lens, the agnostic lens and the scope lens', () => {
-  const result = plan(repoRoot, ['principles/deep-modules/rules.md']);
+  const result = plan(repoRoot, ['principles/code/deep-modules/rules.md']);
   const names = result.applies.map((a) => path.basename(a.lens));
   assert.deepEqual(names, ['agnostic-text.md', 'correctness-and-scope.md', 'rule-keys.md', 'versions.md', 'writing-guide.md']);
 });

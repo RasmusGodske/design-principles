@@ -36,7 +36,7 @@ test('a pull request that ran the release passes', () => {
 
 test('a changed principle without the release is refused, with the command to run', () => {
   const { root } = repo();
-  fs.rmSync(path.join(root, 'principles/alpha/changes/next'), { recursive: true });
+  fs.rmSync(path.join(root, 'principles/code/alpha/changes/next'), { recursive: true });
   commit(root);
   assert.match(verifyRelease(root, 'main').join('\n'), /still 1\.0\.0.*release:apply/);
 });
@@ -106,7 +106,7 @@ test('verify-release run as a process: exit 0 and OK, exit 1 and VERSIONS, exit 
   r = run(root, 'verify-release.mjs', '--base', 'nowhere');
   assert.equal(r.status, 1);
   assert.match(r.out, /Could not compare with nowhere/);
-  write(root, 'principles/alpha/changes/1.0.0/change.md', CHANGE('bump: patch\n'));
+  write(root, 'principles/code/alpha/changes/1.0.0/change.md', CHANGE('bump: patch\n'));
   commit(root);
   r = run(root, 'verify-release.mjs', '--base', 'main');
   assert.equal(r.status, 1);
@@ -155,8 +155,10 @@ const baseRepo = (principlesAt = 'principles') => {
   const { root } = fixture({ version: '1.0.0', next: false, pkgVersion: '1.0.0' });
   write(root, 'principles.json', JSON.stringify({ version: '1.0.0', principles: { alpha: '1.0.0' } }));
   if (principlesAt !== 'principles') {
-    fs.mkdirSync(path.join(root, path.dirname(principlesAt)), { recursive: true });
-    fs.renameSync(path.join(root, 'principles'), path.join(root, principlesAt));
+    // The layout before the families: the principle sits directly in the folder.
+    fs.mkdirSync(path.join(root, principlesAt), { recursive: true });
+    fs.renameSync(path.join(root, 'principles/code/alpha'), path.join(root, principlesAt, 'alpha'));
+    fs.rmSync(path.join(root, 'principles'), { recursive: true });
   }
   git(root, 'init', '-q', '-b', 'main');
   git(root, 'add', '-A');
@@ -164,11 +166,17 @@ const baseRepo = (principlesAt = 'principles') => {
   git(root, 'checkout', '-qb', 'work');
   return root;
 };
+/** Move the principle from the folder it sat in (before the families) into principles/code/. */
+const intoFamily = (root, from) => {
+  fs.mkdirSync(path.join(root, 'principles/code'), { recursive: true });
+  fs.renameSync(path.join(root, from, 'alpha'), path.join(root, 'principles/code/alpha'));
+  write(root, 'principles/code/README.md', '# Code\n');
+};
 const PACKAGE_CHANGE = (bump) => CHANGE(`bump: ${bump}\n`).replace('Initial keyed version.', 'The principles moved to principles/.');
 
 test('principles that only moved folder change no principle: the package change file alone makes a major, and nothing else is asked', () => {
   const root = baseRepo('skills/design-principles');
-  fs.renameSync(path.join(root, 'skills/design-principles'), path.join(root, 'principles'));
+  intoFamily(root, 'skills/design-principles');
   write(root, 'skills/design-principles/SKILL.md', '# entry\n');
   write(root, 'changes/next/change.md', PACKAGE_CHANGE('major'));
   commit(root);
@@ -184,8 +192,8 @@ test('principles that only moved folder change no principle: the package change 
 
 test('a moved principle with an edited file is a changed principle', () => {
   const root = baseRepo('skills/design-principles');
-  fs.renameSync(path.join(root, 'skills/design-principles'), path.join(root, 'principles'));
-  write(root, 'principles/alpha/README.md', '# Alpha\n\nChanged text.\n');
+  intoFamily(root, 'skills/design-principles');
+  write(root, 'principles/code/alpha/README.md', '# Alpha\n\nChanged text.\n');
   commit(root);
   assert.match(verifyRelease(root, 'main').join('\n'), /alpha: the principle changed but its version is still 1\.0\.0/);
 });
@@ -206,6 +214,23 @@ test('the index beside the principle folders is shipped: editing it needs a patc
   write(root, 'principles/README.md', '# Index\n');
   commit(root);
   assert.match(verifyRelease(root, 'main').join('\n'), /package\.json: the version is 1\.0\.0, but this change makes the package 1\.0\.1/);
+  assert.equal(run(root, 'release.mjs', 'apply', '--base', 'main').status, 0);
+  commit(root);
+  assert.deepEqual(verifyRelease(root, 'main'), []);
+});
+
+test('a principle that only moved into a family, from principles/<name>, changes no principle', () => {
+  const root = baseRepo('principles');
+  fs.renameSync(path.join(root, 'principles/code/alpha'), path.join(root, 'principles/alpha'));
+  fs.rmSync(path.join(root, 'principles/code'), { recursive: true });
+  git(root, 'add', '-A');
+  git(root, 'commit', '-qm', 'flat base');
+  git(root, 'checkout', '-q', 'main');
+  git(root, 'reset', '-q', '--hard', 'work');
+  git(root, 'checkout', '-q', 'work');
+  intoFamily(root, 'principles');
+  write(root, 'changes/next/change.md', PACKAGE_CHANGE('minor'));
+  commit(root);
   assert.equal(run(root, 'release.mjs', 'apply', '--base', 'main').status, 0);
   commit(root);
   assert.deepEqual(verifyRelease(root, 'main'), []);

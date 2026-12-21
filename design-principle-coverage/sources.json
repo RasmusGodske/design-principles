@@ -1,4 +1,8 @@
 {
+  "families": [
+    "code",
+    "shared"
+  ],
   "checks": {
     "gate": {
       "files": {

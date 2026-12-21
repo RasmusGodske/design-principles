@@ -10,18 +10,39 @@ export const ENFORCEMENT_SECTIONS = {
   skip: 'Not worth enforcing',
 };
 
+/** The families the principles come in, one folder each under principles/. A project adopts the ones that apply; shared always. */
+export const FAMILIES = ['code', 'operations', 'ux', 'shared'];
+/** What a repository that says nothing about families adopts: what applied before families existed (operations has no principle yet). */
+export const DEFAULT_FAMILIES = ['code', 'ux', 'shared'];
+export const ALWAYS_ADOPTED = 'shared';
+
 /** Directory holding the principles, given the root of a checkout or of the installed package. */
 export function principlesDir(packageRoot) {
   return path.join(packageRoot, 'principles');
 }
 
+/** Every principle with its family, from principles/<family>/<name>/README.md, sorted by name. */
+export function locatePrinciples(packageRoot) {
+  const out = [];
+  for (const family of FAMILIES) {
+    const dir = path.join(principlesDir(packageRoot), family);
+    if (!fs.existsSync(dir)) continue;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'README.md'))) out.push({ family, name: e.name });
+    }
+  }
+  // A package from before the families keeps its principles directly under principles/: read them, with no family.
+  const root = principlesDir(packageRoot);
+  if (fs.existsSync(root)) {
+    for (const e of fs.readdirSync(root, { withFileTypes: true })) {
+      if (e.isDirectory() && !FAMILIES.includes(e.name) && fs.existsSync(path.join(root, e.name, 'README.md'))) out.push({ family: null, name: e.name });
+    }
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export function listPrinciples(packageRoot) {
-  const dir = principlesDir(packageRoot);
-  return fs
-    .readdirSync(dir, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'README.md')))
-    .map((e) => e.name)
-    .sort();
+  return locatePrinciples(packageRoot).map((p) => p.name);
 }
 
 export function readText(file) {
@@ -107,12 +128,14 @@ export function touchedSince(principle, looked) {
 }
 
 export function loadPrinciple(packageRoot, name) {
-  const dir = path.join(principlesDir(packageRoot), name);
+  const family = locatePrinciples(packageRoot).find((p) => p.name === name)?.family ?? null;
+  const dir = path.join(principlesDir(packageRoot), family ?? '', name);
   const { versions, hasNext, other } = listVersions(dir);
   const rulesText = readText(path.join(dir, 'rules.md'));
   const parsed = rulesText === null ? null : parseRules(splitFrontmatter(rulesText).body);
   return {
     name,
+    family,
     dir,
     version: versions.at(-1) ?? null,
     versions,
@@ -125,8 +148,11 @@ export function loadPrinciple(packageRoot, name) {
   };
 }
 
-export function loadAll(packageRoot) {
-  return listPrinciples(packageRoot).map((name) => loadPrinciple(packageRoot, name));
+/** The principles; with `families` only those of the named families (an adopting repository's own, plus shared). */
+export function loadAll(packageRoot, { families = null } = {}) {
+  return locatePrinciples(packageRoot)
+    .filter((p) => families === null || p.family === null || families.includes(p.family))
+    .map((p) => loadPrinciple(packageRoot, p.name));
 }
 
 /** The enforcement index: which of the three sections each key is listed under. */

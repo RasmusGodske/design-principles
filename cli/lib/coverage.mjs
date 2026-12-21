@@ -1,7 +1,8 @@
 // The coverage format: how a repository says, rule by rule, how it complies. Like an audit form.
 //
 //   design-principle-coverage/
-//     sources.json                       names the checks, review lenses and Claude rules the files may point at
+//     sources.json                       names the checks, review lenses and Claude rules the files may point at, and the
+//                                        families the repository adopts ("families": ["code", "ux"]; shared is always adopted)
 //     <principle>/<rule-key>.md          one file per rule, named by its key
 //
 // A file's frontmatter:  status: checked | review | not yet | not applicable
@@ -13,13 +14,33 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitFrontmatter } from './frontmatter.mjs';
-import { KEY_PATTERN, loadAll, readText, ruleTexts, snapshotRules, touchedSince } from './model.mjs';
+import { ALWAYS_ADOPTED, DEFAULT_FAMILIES, FAMILIES, KEY_PATTERN, loadAll, readText, ruleTexts, snapshotRules, touchedSince } from './model.mjs';
 import { compare, isVersion } from './semver.mjs';
 
 export const STATUSES = ['checked', 'review', 'not-yet', 'not-applicable'];
 // The spelling with a space was the tool's first; it is still read, with a warning, so repositories that wrote it keep passing.
 const SPACED = { 'not yet': 'not-yet', 'not applicable': 'not-applicable' };
 export const COVERAGE_DIR = 'design-principle-coverage';
+
+/**
+ * The families a repository adopts, from `families` in its coverage folder's sources.json: a list of family names, to
+ * which shared is always added. A repository that says nothing adopts code, ux and shared. Returns { families, problems }.
+ */
+export function adoptedFamilies(repoRoot, dir = COVERAGE_DIR) {
+  const text = readText(path.join(repoRoot, dir, 'sources.json'));
+  let declared;
+  try {
+    declared = text === null ? undefined : JSON.parse(text).families;
+  } catch {
+    declared = undefined; // not valid JSON: reported by the coverage check
+  }
+  if (declared === undefined) return { families: [...DEFAULT_FAMILIES], problems: [] };
+  const problems = [];
+  const list = Array.isArray(declared) && declared.every((f) => typeof f === 'string') ? declared : null;
+  if (list === null) return { families: [...DEFAULT_FAMILIES], problems: [`\`families\` is a list of family names (${FAMILIES.join(', ')}), like ["code", "shared"]`] };
+  for (const f of list) if (!FAMILIES.includes(f)) problems.push(`\`families\` names "${f}", which is not a family (${FAMILIES.join(', ')})`);
+  return { families: [...new Set([...list.filter((f) => FAMILIES.includes(f)), ALWAYS_ADOPTED])], problems };
+}
 
 /**
  * The file of a rule: in its principle's folder, or flat in the coverage folder (a repository whose own tools take a
@@ -71,17 +92,19 @@ export const PLACEHOLDER = 'Not looked at yet. Replace this with why it is not y
  * Write a coverage file for every rule of the installed version that has none, as `not-yet` with the placeholder
  * reason, and an empty sources.json if there is none. Never overwrites a file. Returns { created, kept }.
  */
-export function initCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR, flat = false } = {}) {
+export function initCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR, flat = false, families: asked = null } = {}) {
   const base = path.join(repoRoot, dir);
   const created = [];
   let kept = 0;
   fs.mkdirSync(base, { recursive: true });
   const sources = path.join(base, 'sources.json');
   if (!fs.existsSync(sources)) {
-    fs.writeFileSync(sources, `${JSON.stringify({ checks: {}, lenses: {}, claude_rules: {} }, null, 2)}\n`);
+    const families = asked ?? DEFAULT_FAMILIES;
+    fs.writeFileSync(sources, `${JSON.stringify({ families, checks: {}, lenses: {}, claude_rules: {} }, null, 2)}\n`);
     created.push(path.join(dir, 'sources.json'));
   }
-  for (const p of loadAll(packageRoot)) {
+  // The families come from sources.json (an existing one wins over the flag: init never changes a file that exists).
+  for (const p of loadAll(packageRoot, { families: adoptedFamilies(repoRoot, dir).families })) {
     for (const r of p.rules) {
       if (coverageFile(base, p.name, r.key)) {
         kept += 1;
@@ -160,7 +183,13 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
     }
   }
 
-  const principles = loadAll(packageRoot);
+  const adopted = adoptedFamilies(repoRoot, dir);
+  for (const problem of adopted.problems) fail('sources.json', problem);
+  const everything = loadAll(packageRoot);
+  const principles = loadAll(packageRoot, { families: adopted.families });
+  // Principles of a family the repository does not adopt: known, so their files are not "unknown", but not asked for.
+  const notAdopted = new Map(everything.filter((p) => !principles.includes(p) && !principles.some((q) => q.name === p.name)).flatMap((p) => [...p.rules, ...p.retired].map((r) => [r.key, p])));
+  const skipped = new Set();
   const liveKeys = new Map(); // key -> principle
   const retiredKeys = new Set();
   for (const p of principles) {
@@ -174,7 +203,7 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
   const entries = [];
   for (const e of fs.readdirSync(base, { withFileTypes: true })) {
     if (e.isDirectory()) {
-      if (!principles.some((p) => p.name === e.name)) fail(e.name, 'not a principle of the installed version');
+      if (!everything.some((p) => p.name === e.name)) fail(e.name, 'not a principle of the installed version');
       for (const file of fs.readdirSync(path.join(base, e.name))) entries.push({ folder: e.name, file, where: `${e.name}/${file}` });
     } else if (e.name.endsWith('.md') && KEY_PATTERN.test(e.name.slice(0, -3))) entries.push({ folder: null, file: e.name, where: e.name });
   }
@@ -190,6 +219,10 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
         continue;
       }
       const principle = liveKeys.get(key);
+      if (!principle && notAdopted.has(key)) {
+        skipped.add(`${notAdopted.get(key).name}/`);
+        continue;
+      }
       if (!principle) {
         fail(where, `"${key}" is not a rule of the installed version`);
         continue;
@@ -268,6 +301,7 @@ export function checkCoverage(packageRoot, repoRoot, { dir = COVERAGE_DIR } = {}
   for (const [key, principle] of liveKeys) {
     if (!seen.has(key)) fail(`${principle.name}/${key}.md`, 'missing: every rule of the installed version has a file');
   }
+  if (skipped.size) warnings.push(`files of principles in a family this repository does not adopt are not checked: ${[...skipped].sort().join(', ')}. Delete them, or add the family to \`families\` in sources.json.`);
   if (oldForm.size) warnings.push(`${oldForm.size} source(s) in sources.json are in the earlier form (a path or a list): write each as { "files": { "<what it is>": "<path>" } }, with a \`baseline\` where old breaches remain: ${[...oldForm].slice(0, 3).join(', ')}${oldForm.size > 3 ? ', ...' : ''}.`);
   if (spaced.length) warnings.push(`${spaced.length} file(s) spell a status with a space ("not yet", "not applicable"); the spelling is "not-yet" and "not-applicable" now, and the spaced one will stop being read: ${spaced.slice(0, 3).join(', ')}${spaced.length > 3 ? ', ...' : ''}. A sed over the files does it.`);
   return { errors, warnings, outdated, unchanged, summary };

@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { splitFrontmatter } from '../cli/lib/frontmatter.mjs';
-import { loadAll, parseRules, principlesDir, readText, walk } from '../cli/lib/model.mjs';
+import { loadAll, parseRules, readText, walk } from '../cli/lib/model.mjs';
 import { LEVELS, bump, maxLevel } from '../cli/lib/semver.mjs';
 import { CHANGE_SECTIONS, readChange, requiredLevel } from '../cli/lib/structure.mjs';
 
@@ -80,7 +80,7 @@ export function apply(root, options = {}) {
   if (result.errors.length) throw new Error(result.errors.join('\n'));
   if (!result.next) return result;
   for (const x of result.principles) {
-    const dir = path.join(principlesDir(root), x.name);
+    const dir = loadAll(root).find((p) => p.name === x.name).dir;
     const target = path.join(dir, 'changes', x.to);
     fs.mkdirSync(target, { recursive: true });
     fs.renameSync(path.join(dir, 'changes', 'next', 'change.md'), path.join(target, 'change.md'));
@@ -118,8 +118,8 @@ export function notes(result) {
 export function shippedChangedSince(root, base) {
   try {
     const out = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`, '--', 'cli', 'skills', 'principles', '.claude-plugin', 'README.md', 'LICENSE'], { cwd: root, encoding: 'utf8' });
-    // A file inside a principle's folder is that principle's change (it bumps its own version); the index beside the folders is the package's.
-    return out.split('\n').some((f) => f && f !== '.claude-plugin/plugin.json' && !/^principles\/[^/]+\//.test(f));
+    // A file inside a principle's folder is that principle's change (it bumps its own version); the indexes beside the folders (principles/README.md and each family's) are the package's.
+    return out.split('\n').some((f) => f && f !== '.claude-plugin/plugin.json' && !/^principles\/[^/]+\/[^/]+\//.test(f));
   } catch {
     return false; // no base to compare with: the keys alone decide
   }
