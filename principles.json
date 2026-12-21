@@ -1,6 +1,5 @@
 {
-  "version": "7.8.0",
-  "package": "The writing guide allows a principle to link the outside research and guidance it restates, in a closing section, as long as the principle does not depend on it.",
+  "version": "7.9.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
@@ -13,6 +12,7 @@
     "deterministic-tests": "1.0.2",
     "discoverable-knowledge": "2.0.0",
     "documentation-placement": "1.1.2",
+    "every-action-answers": "1.0.0",
     "every-action-through-a-service": "3.0.0",
     "every-state-is-designed": "1.0.0",
     "explicit-events": "1.0.2",
@@ -36,10 +36,10 @@
   },
   "changed": [
     {
-      "name": "every-state-is-designed",
+      "name": "every-action-answers",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle, Every State Is Designed - every page and shared component lists its states, and empty, blocked, failed and crowded states each tell the reader what is going on and what to do next."
+      "description": "A new principle, Every Action Answers - while an action runs it shows it is running, and when it ends the person sees what happened, where they did it."
     }
   ]
 }
