@@ -50,7 +50,7 @@ Three more habits keep mistakes rare, without being rules of their own: a sensib
 
 ## How it is checked
 
-A script can make the shared text field refuse to render without a hint or a placeholder, and can check that every use of the shared danger button states its rung. The rest needs a reviewer: could this text box have been a choice; does the screen check what the server checks; does a pasted or spaced value come through; and is each destructive action on the right rung, with the consequences named? Whether the right actions use the danger button at all is for the reviewer too: no script can tell what a plain button destroys.
+A script can make the shared text field refuse to render without a hint or a placeholder. The rest needs a reviewer: could this text box have been a choice; does the screen check what the server checks; does a pasted or spaced value come through; and is each action that destroys something on the right rung, with the consequences named? No script can reliably find every action that destroys something, so that judgement stays with the reviewer.
 
 ## How it relates
 

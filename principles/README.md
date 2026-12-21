@@ -17,7 +17,7 @@ The principles come in **families**, one folder each, side by side in one folder
 | Family | Covers | Index | Principles |
 |---|---|---|---|
 | **code** | How software is shaped: modules, data, identity, who may do what, tests, versions, personal data | [code/README.md](./code/README.md) | 22 |
-| **ux** | What a person sees and does on a page: purpose, grouping, states, feedback, preventing mistakes | [ux/README.md](./ux/README.md) | 5 |
+| **ux** | What a person sees and does on a page: purpose, grouping, states, feedback, preventing mistakes, consistency | [ux/README.md](./ux/README.md) | 6 |
 | **operations** | How applications are run: hosting, data and recovery, access, isolation | [operations/README.md](./operations/README.md) | none yet |
 | **shared** | Any repository, whatever it holds: secrets, dependencies, noticing failures, working agreements, documentation | [shared/README.md](./shared/README.md) | 6 |
 
