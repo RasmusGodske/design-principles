@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { brief, globToRegExp, plan } from '../scripts/review-plan.mjs';
+import { brief, globToRegExp, plan, reviewedFiles } from '../scripts/review-plan.mjs';
 import { tmp, write } from './helpers.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -65,4 +65,10 @@ test('the script runs: plan against a base, writes the brief and the diff', () =
   assert.match(fs.readFileSync(path.join(dir, '.review/diff.patch'), 'utf8'), /\+b/);
   assert.match(fs.readFileSync(path.join(dir, '.review/brief.md'), 'utf8'), /lens file="review\/lenses\/one\.md"/);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, '.review/plan.json'), 'utf8')).applies.length, 1);
+});
+
+test('reviewedFiles leaves out files that only moved and frozen snapshots, and keeps an edited move', () => {
+  const status = ['R100\tprinciples/a/rules.md\tprinciples/code/a/changes/1.0.1/snapshot/rules.md', 'A\tprinciples/code/a/rules.md', 'A\tprinciples/code/a/README.md', 'R97\tprinciples/b/README.md\tprinciples/ux/b/README.md', 'M\tcli/bin.mjs', 'D\tprinciples/c/old.md'].join('\n');
+  const moved = (file) => file === 'principles/code/a/rules.md';
+  assert.deepEqual(reviewedFiles(status, moved), ['principles/code/a/README.md', 'principles/ux/b/README.md', 'cli/bin.mjs', 'principles/c/old.md']);
 });
