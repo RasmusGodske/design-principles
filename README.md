@@ -32,6 +32,7 @@ The principles are **lenses**, not procedures: each one is a way of looking at a
 | Watched Dependencies | Nothing you depend on goes unwatched: pinned exactly, updated on a schedule after a waiting period, scanned on every build and on a timer. |
 | Component Packages | Visual components live in pure packages, each a folder with an explicit public surface; what talks to the server stays in a thin connected layer. |
 | Page Purpose | Every page states who comes, the one job and the reasons in order; how easy each thing is to find and do follows that order. |
+| Group by Meaning | What belongs together is seen together, every section is named for what it holds, and groups go no more than two deep. |
 | Working Agreements | What an agent decides alone and what it runs by a person, written next to the code it governs. |
 | Documentation Placement | Docs live at the altitude that matches them. |
 | Discoverable Knowledge | Every document reachable from a known root; every reference self-describing. |
