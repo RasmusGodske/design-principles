@@ -1,53 +1,126 @@
 {
-  "version": "7.11.0",
+  "version": "7.12.0",
+  "package": "The principles are split into families (code, ux, shared, operations) under principles/<family>/, and a repository adopts the families that apply to it; one that says nothing adopts what it covered before.",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
-    "concept-families": "1.0.2",
+    "concept-families": "1.0.3",
     "config-and-record": "1.0.2",
     "data-minimization": "1.0.3",
     "data-view": "1.1.2",
-    "deep-modules": "3.0.0",
+    "deep-modules": "3.0.1",
     "detachable-domain": "1.0.2",
     "deterministic-tests": "1.0.2",
     "discoverable-knowledge": "2.0.0",
     "documentation-placement": "1.1.2",
-    "every-action-answers": "1.0.0",
+    "every-action-answers": "1.0.1",
     "every-action-through-a-service": "3.0.0",
-    "every-state-is-designed": "1.0.0",
+    "every-state-is-designed": "1.0.1",
     "explicit-events": "1.0.2",
     "explicit-names": "1.0.2",
     "framework-and-implementation": "1.0.2",
-    "group-by-meaning": "1.0.0",
-    "mistakes-are-hard-to-make": "1.0.1",
-    "nothing-fails-silently": "1.0.0",
-    "page-purpose": "1.0.1",
-    "personal-data-has-a-purpose": "1.0.0",
-    "protected-sensitive-data": "1.0.0",
+    "group-by-meaning": "1.0.1",
+    "mistakes-are-hard-to-make": "1.0.2",
+    "nothing-fails-silently": "1.0.1",
+    "page-purpose": "1.0.2",
+    "personal-data-has-a-purpose": "1.0.1",
+    "protected-sensitive-data": "1.0.1",
     "pure-core-persistent-shell": "1.0.2",
     "retire-dont-erase": "1.0.2",
     "safe-deletion": "1.0.2",
-    "same-thing-same-way": "1.0.0",
+    "same-thing-same-way": "1.0.1",
     "self-describing-secrets": "1.0.0",
     "single-chokepoint-per-fact": "1.0.2",
-    "testing": "1.0.2",
+    "testing": "1.0.3",
     "url-paths-are-a-tree": "1.1.2",
-    "versions-say-what-they-promise": "1.0.0",
+    "versions-say-what-they-promise": "1.0.1",
     "watched-dependencies": "1.0.0",
-    "working-agreements": "2.0.0"
+    "working-agreements": "2.0.1"
   },
   "changed": [
     {
-      "name": "mistakes-are-hard-to-make",
+      "name": "concept-families",
+      "from": "1.0.2",
+      "to": "1.0.3",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "deep-modules",
+      "from": "3.0.0",
+      "to": "3.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "every-action-answers",
       "from": "1.0.0",
       "to": "1.0.1",
-      "description": "Mistakes Are Hard to Make no longer suggests a script around a danger button; the confirmation ladder is checked by review only."
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "every-state-is-designed",
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "group-by-meaning",
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "mistakes-are-hard-to-make",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "nothing-fails-silently",
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "page-purpose",
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "personal-data-has-a-purpose",
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "protected-sensitive-data",
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
     },
     {
       "name": "same-thing-same-way",
-      "from": null,
-      "to": "1.0.0",
-      "description": "A new principle, Same Thing, Same Way - pages use the shared components and a few shared layouts, anything new says why, and the same thing has the same name and place everywhere."
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "testing",
+      "from": "1.0.2",
+      "to": "1.0.3",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "versions-say-what-they-promise",
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
+    },
+    {
+      "name": "working-agreements",
+      "from": "2.0.0",
+      "to": "2.0.1",
+      "description": "The principle moved into its family folder; its links to other principles follow. No rule changed."
     }
   ]
 }
