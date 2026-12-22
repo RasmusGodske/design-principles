@@ -10,7 +10,7 @@ description: Why durable records, secondary stores, and repo artifacts should ho
 
 Most systems don't leak personal data through their primary store — that one is designed deliberately. They leak it through everything *around* the primary store: audit rows that copied a name "for convenience", webhook payloads persisted before anyone asked whether they should be, debug telemetry that logged the request body, test fixtures recorded from a real account, documentation that names the customer whose bug prompted it. Data minimization is the lens over all of those surfaces at once: **for every durable artifact, what is the minimum it needs to hold — and what happens to everything else?**
 
-The principle has four disciplines. They look unrelated (schema design, ingestion, testing, documentation) but they are the same decision applied to different surfaces.
+The principle has five disciplines. They look unrelated (schema design, ingestion, testing, documentation, passing data on) but they are the same decision applied to different surfaces.
 
 ## 1. Reference people — don't duplicate them
 
@@ -46,13 +46,22 @@ Every scrubbing, filtering, or anonymization mechanism must treat the **unknown*
 
 This is the privacy instance of a broader stance: an omission should produce a loud failure, not a silent behavior. The cost of fail-closed is a broken test; the cost of fail-open is a leak with no alarm attached.
 
+## 5. Data from another system is picked, field by field
+
+**When we get data from another system, we only pass on the fields we've chosen, never the whole answer. That also goes for logs, even when the call failed: we log the error code and the error message, not everything the other system sent. If the error message can contain personal data, that part is removed first.**
+
+A library's tool asks the booking system for a borrower's name and hands on whatever came back. The answer also held a home address and a date of birth, and now they are on a screen, in a file or in an assistant's conversation. Nobody chose that. With a written list of fields, a field the other system adds tomorrow goes nowhere until somebody has chosen it.
+
+The failed call is where this is forgotten, because the whole answer is so handy when looking for the cause. It costs a little time to do without it. The log lives longer than the search, and more people read it.
+
 ## Litmus tests
 
 1. **The erasure test** — if this person or customer is deleted from the primary store, does any copy of their personal data survive — in audit rows, snapshots, logs, fixtures, docs? Each survivor is a minimization failure.
 2. **The result-dependency test** — for every field about to be copied into a durable record: *does the computed result depend on it?* If the result is identical without it, store the reference instead.
 3. **The excluded-data test** — walk every secondary store (raw payloads, request logs, telemetry, debug tables). Does any of them retain data the system's own filters or scopes declared out of scope?
 4. **The new-field test** — upstream adds an unexpected field tomorrow. Does your persistence/scrubbing layer leak it by default, or scramble it by default? Only the second is acceptable.
-5. **The public-repo test** — could this artifact (fixture, doc, example) be published openly without exposing a person, a customer, or a credential? If not, it isn't done.
+5. **The passed-on test** — for each answer from another system: which fields leave the code that received it, and where is the list? "All of them" is a failure, in a log as much as on a screen.
+6. **The public-repo test** — could this artifact (fixture, doc, example) be published openly without exposing a person, a customer, or a credential? If not, it isn't done.
 
 ## When it applies — and when not
 
@@ -62,7 +71,7 @@ This is the privacy instance of a broader stance: an omission should produce a l
 
 - **The primary store is not the target.** The system of record for data you legitimately hold is designed by its own domain rules; minimization governs the *copies and side-channels*, not the source of truth.
 - **Result-bearing snapshots are correct, not violations.** When the computation genuinely depended on a value, snapshotting it is exactly right — that is the audit trail doing its job. The test is dependency, not squeamishness.
-- **Ephemeral runtime data is out of scope.** Data held in memory, or in short-lived caches with expiry, is a different risk class. This principle governs what *endures*.
+- **Ephemeral runtime data is out of scope.** Data held in memory, or in short-lived caches with expiry, is a different risk class. This principle governs what *endures*, and what is handed on to somebody else, who may keep it.
 
 ## Relation to the other lenses
 

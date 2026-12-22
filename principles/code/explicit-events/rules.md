@@ -19,6 +19,8 @@ description: Every rule of Explicit Events, each as one statement with its stabl
 - `explicit-events.no-model-events-for-business-work`: No model event or observer sends, bills or syncs; the caller invokes that work explicitly.
 - `explicit-events.model-events-only-for-every-write`: A model event holds only what must be true for every write of that model, whoever made it.
 - `explicit-events.caller-invokes-service`: A controller or on-behalf service calls the one service method that does the work, visibly at the call site.
+- `explicit-events.unchanged-save-changes-nothing`: Opening something and saving it unchanged leaves what is stored exactly as it was, also when it is stored in an older format.
+- `explicit-events.format-moved-by-migration`: Stored data moves to a new format in a migration, never in somebody's save.
 
 ## Retired
 

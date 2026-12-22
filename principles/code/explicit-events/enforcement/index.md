@@ -16,6 +16,8 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 ## Needs review
 
+- `explicit-events.unchanged-save-changes-nothing`: ask for the test that loads a stored value, saves it untouched and compares, with old values among the examples.
+- `explicit-events.format-moved-by-migration`: ask which migration moves the old data when a change brings a new stored format.
 - `explicit-events.side-effect-in-handler`: ask what event caused each request, write, reload or notification, and whether its handler starts it.
 - `explicit-events.watcher-exception-says-why`: ask whether every remaining watcher is one of the allowed kinds or explains itself.
 - `explicit-events.handler-is-awaitable`: ask whether whoever pressed the control can wait for exactly the work it started.

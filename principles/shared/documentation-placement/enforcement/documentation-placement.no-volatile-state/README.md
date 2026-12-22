@@ -6,11 +6,11 @@ description: The question a reviewer asks about the rule documentation-placement
 
 # documentation-placement.no-volatile-state
 
-A document states no counts, present lists, exact signatures or "for now" facts that the code already holds.
+A document states no counts, present lists, exact signatures or "for now" facts that the code already holds, unless a script checks them against the code or they record how things were on a given date.
 
 ## What it checks
 
-A reviewer applies the staleness test to each sentence: if it would become false, point to where the fact lives or let structure carry it.
+A reviewer applies the staleness test to each sentence: if it would become false, point to where the fact lives or let structure carry it. A number a script keeps right, and a record with its date, pass.
 
 ## Why
 

@@ -22,6 +22,12 @@ An explicit event names the cause. A change handler runs when a person changes t
 
 Work a caller should have asked for is not hidden in a model event or an observer. A controller (or an on-behalf service) calls the one service method that does the work and the work is visible at the call site. Model events stay for what must hold for every write of that model whoever made it (a guard, a derived column), never for sending, billing or syncing.
 
+## Saving without a change changes nothing
+
+**If you open something and save it without changing anything, what is stored stays exactly as it was. That also goes for data stored in an older format. Moving stored data to a new format is done by a migration, never by somebody's save.**
+
+Somebody opens a price list, looks around and presses save. The editor filled in a default for a setting the list never had, and writes it back with the rest. Nobody asked for that, nobody notices, and weeks later the invoices look different. The change had no event that named it, only a save that meant something else. A migration does the same work on purpose: it can be tried first, counted and undone.
+
 ## Examples
 
 Neutral pseudocode:
