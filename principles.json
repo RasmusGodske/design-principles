@@ -1,5 +1,5 @@
 {
-  "version": "7.13.0",
+  "version": "7.14.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
@@ -19,8 +19,9 @@
     "explicit-names": "1.0.2",
     "framework-and-implementation": "1.0.2",
     "group-by-meaning": "1.0.1",
+    "logs-answer-questions": "1.0.0",
     "mistakes-are-hard-to-make": "1.0.2",
-    "nothing-fails-silently": "1.1.0",
+    "nothing-fails-silently": "1.1.1",
     "page-purpose": "1.0.2",
     "personal-data-has-a-purpose": "1.0.1",
     "protected-sensitive-data": "1.0.1",
@@ -38,34 +39,16 @@
   },
   "changed": [
     {
-      "name": "data-minimization",
-      "from": "1.0.3",
-      "to": "1.1.0",
-      "description": "Three new rules - data from another system is passed on field by field, a failed call is logged as its error only, and personal data is taken out of that error first."
-    },
-    {
-      "name": "documentation-placement",
-      "from": "1.1.2",
-      "to": "1.1.3",
-      "description": "A number or list may stand in a document when a script checks it against the code, or when it records how things were on a given date."
-    },
-    {
-      "name": "explicit-events",
-      "from": "1.0.2",
-      "to": "1.1.0",
-      "description": "Two new rules - saving something unchanged leaves what is stored as it was, and stored data moves to a new format in a migration only."
+      "name": "logs-answer-questions",
+      "from": null,
+      "to": "1.0.0",
+      "description": "A new principle, Logs Answer Questions - what is worth a log line, what its level means, and what every line carries, so that a log answers the questions people ask later."
     },
     {
       "name": "nothing-fails-silently",
-      "from": "1.0.1",
-      "to": "1.1.0",
-      "description": "Four new rules - an outcome is reported as it was, an outcome nobody can know is said to be unknown, and it is tried again only when that does no harm."
-    },
-    {
-      "name": "testing",
-      "from": "1.0.3",
-      "to": "1.1.0",
-      "description": "One new rule - a bug fix comes with a test that has been seen failing without the fix, or says why no test is possible."
+      "from": "1.1.0",
+      "to": "1.1.1",
+      "description": "The question of what to log in general, left open until now, points to the new principle Logs Answer Questions."
     }
   ]
 }
