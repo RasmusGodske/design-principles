@@ -21,6 +21,8 @@ These are suggestions, never implementations: the shape of a check, in a few lin
 - `data-minimization.erasure-leaves-no-copy`: walk audit rows, snapshots, logs, fixtures and docs for survivors of an erased person.
 - `data-minimization.excluded-data-stays-excluded`: walk every secondary store and compare it with what the primary filter admits.
 - `data-minimization.trim-before-first-write`: filtering happens before any write, including debug and queue writes.
+- `data-minimization.outside-data-picked-by-field`: for each answer from another system, find the written list of fields that go on; a test adds an unknown field to a fake answer and expects it to stop there.
+- `data-minimization.failed-call-logs-only-the-error`: read what is logged when a call fails; the whole body is the red flag.
 - `data-minimization.docs-state-facts-not-customers`: read each doc as an outsider; a named customer or person is the red flag.
 
 ## Not worth enforcing

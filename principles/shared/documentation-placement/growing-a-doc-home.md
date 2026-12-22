@@ -84,6 +84,8 @@ A document in a durable home must stay true as the code evolves. This is the *te
 - **Yes** → it's **volatile state**: a count, the present list of things, an exact signature, "for now there is one," a sprint label. **The code (or the process system) is already the live source of truth for all of these**, so your prose is a *copy* that drifts the moment the real thing changes. Don't restate it — point to where it actually lives (the directory, the registry, the type), let the structure carry it (an index's links, which the trail keeps complete), or accept that it's a *generated* artifact and mark it as such (see [Keep shared and generated docs honest](#keep-shared-and-generated-docs-honest)).
 - **No** → it's **durable**: the intent, the constraints, the design decisions, the mental model — *and the one-sentence purpose of the thing*, which a refactor doesn't falsify. The code can't tell you these and they rarely change. **This is what documentation is for.**
 
+**Two kinds of number do last.** A number or list is fine when a script checks it against the code. So is a record of how things were on a given date. "Nine known breaches left" stays true when the build fails the moment it is wrong, and "on 3 March there were twelve warehouses" can never become false.
+
 So the durable half explicitly *includes* the "what it does" line every boundary README is required to carry — a stable statement of purpose passes the staleness test. What it excludes is *current state* dressed up as prose.
 
 ```

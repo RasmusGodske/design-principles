@@ -23,6 +23,9 @@ description: Every rule of Nothing Fails Silently, each as one statement with it
 - `nothing-fails-silently.scheduled-job-decided`: Every scheduled job is either watched or marked as not worth watching, with the reason.
 - `nothing-fails-silently.watched-job-checks-in`: A watched job checks in on every run.
 - `nothing-fails-silently.missing-check-in-alerts`: A missing check-in alerts within a window a little longer than the job's period.
+- `nothing-fails-silently.outcome-told-truthfully`: What failed, was refused or was only partly done is never reported as done, and what was done is never reported as failed.
+- `nothing-fails-silently.unknown-outcome-is-said`: An outcome that cannot be known is reported as unknown.
+- `nothing-fails-silently.unknown-retried-only-when-harmless`: An operation whose outcome is unknown is tried again only if doing it twice does no harm.
 
 ## Retired
 

@@ -22,6 +22,7 @@ description: Every rule of Testing, each as one statement with its stable key.
 - `testing.conventions-never-run-code`: A test in the conventions branch reads source and never boots or executes the code it inspects.
 - `testing.interface-derivation-recorded`: The interface-test branch records in its own README which rule derives its paths.
 - `testing.legacy-only-shrinks`: Tests not yet migrated sit in one legacy branch whose file count never rises.
+- `testing.repair-proven-by-its-test`: A bug fix comes with a test that has been seen failing without the fix, or says why no test is possible.
 
 ## Retired
 

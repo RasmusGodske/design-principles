@@ -1,7 +1,7 @@
 ---
 type: concept-explainer
 title: Nothing Fails Silently
-description: Why a failure in production must reach you before a user tells you, with enough context to find the cause, and why every alert must be worth acting on - errors reaching a tracker, new ones announced once, normal outcomes not raised as errors, known errors with a reason and an end date, a page saying where errors go, version and actor on every error without personal data, an outside check for the whole app, and every scheduled job watched or marked not worth it. Open when setting up error tracking, adding alerts, adding a scheduled job, or when alerts have started to be ignored.
+description: Why a failure in production must reach you before a user tells you, with enough context to find the cause, and why every alert must be worth acting on - errors reaching a tracker, new ones announced once, normal outcomes not raised as errors, known errors with a reason and an end date, a page saying where errors go, version and actor on every error without personal data, an outside check for the whole app, every scheduled job watched or marked not worth it, and an outcome reported as it was, unknown included. Open when setting up error tracking, adding alerts, adding a scheduled job, calling another system whose answer may not come, or when alerts have started to be ignored.
 ---
 
 # Nothing Fails Silently
@@ -48,6 +48,12 @@ Alerts people learn to ignore hide the real one. A recurring alert about somethi
 13. **A watched job checks in on every run.**
 14. **A missing check-in alerts**, within a window a little longer than the job's period. A job that never starts raises no error; only the absence of its check-in shows it.
 
+### What is reported is true
+
+15. **Something that failed, was refused or was only partly done is never reported as done. Something that was done is never reported as failed. If we can't know which it was, we say that, and we only try again if doing it twice does no harm.** It holds whoever gets the answer: a person at a screen, another program or an agent.
+
+There are three answers, not two: it was done, it was not done, and nobody knows. The third is the one that gets lost. A shop asks a bank to pay a supplier, and the connection drops before the bank answers. The payment may have gone through. Recorded as "failed", it is sent again by the next run, and the supplier is paid twice. Recorded as "unknown", it waits until somebody has looked. Fetching a list of orders a second time harms nobody, so that is simply tried again.
+
 The details (what to group, how to scrub, who to alert, how to keep the outside check outside) are in [the errors guide](errors-guide.md).
 
 ## Out of scope, on purpose
@@ -57,6 +63,8 @@ What to log in general. Logging is how a person reconstructs what happened; this
 ## Red flags
 
 - A user is the first to report something broken.
+- A screen that says "saved" when the save was refused, or "failed" when only the step after it did.
+- A timeout recorded as "not done", and tried again by the next run.
 - An error that is caught and swallowed, or written to a log nobody reads.
 - An alert channel that has been muted.
 - An error "known" for months, with no reason and no date.

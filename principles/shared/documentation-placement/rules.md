@@ -26,7 +26,7 @@ description: Every rule of Documentation Placement, each as one statement with i
 - `documentation-placement.self-evident-code-undocumented`: Self-evident code gets no doc-comment.
 - `documentation-placement.generated-docs-marked`: A generated document is marked "generated, do not hand-edit".
 - `documentation-placement.generated-docs-kept-apart`: Generated documents are kept apart from hand-written ones.
-- `documentation-placement.no-volatile-state`: A document states no counts, present lists, exact signatures or "for now" facts that the code already holds.
+- `documentation-placement.no-volatile-state`: A document states no counts, present lists, exact signatures or "for now" facts that the code already holds, unless a script checks them against the code or they record how things were on a given date.
 - `documentation-placement.no-process-identifiers`: A durable document contains no sprint number, phase label or task identifier.
 - `documentation-placement.working-docs-outside-durable-trees`: In-flight working documents live in a dedicated working-document area, outside the durable trees.
 

@@ -33,7 +33,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 - `documentation-placement.crosswalk-for-business-audience`: ask whether a business reader can cross from the code's symbols to the document's words.
 - `documentation-placement.readme-only-for-concept`: ask what a newcomer could not infer from the directory name.
 - `documentation-placement.numbering-only-for-sequences`: ask whether the steps must be performed in that order.
-- `documentation-placement.no-volatile-state`: ask whether a plausible change to the code or process would make the sentence false.
+- `documentation-placement.no-volatile-state`: ask whether a plausible change to the code or process would make the sentence false, and no script would notice.
 - `documentation-placement.working-docs-outside-durable-trees`: ask whether a plan, a scratch note or a status file sits in a durable tree.
 
 ## Not worth enforcing

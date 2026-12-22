@@ -17,6 +17,8 @@ description: Every rule of data minimization as one statement with its stable ke
 - `data-minimization.docs-state-facts-not-customers`: A committed document states behavior as a system fact and names no customer or person.
 - `data-minimization.no-committed-secrets`: No credential or token is committed to the repository.
 - `data-minimization.scrub-by-allowlist`: A scrubbing or filtering mechanism keeps fields on an allowlist and scrambles or drops every other field.
+- `data-minimization.outside-data-picked-by-field`: Data from another system is passed on only as the fields chosen for it, never as the whole answer.
+- `data-minimization.failed-call-logs-only-the-error`: A failed call to another system is logged with its error code and error message, without personal data, and not with everything the other system sent.
 
 ## Retired
 

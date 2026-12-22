@@ -1,6 +1,6 @@
 {
   "name": "@rasmusgodske/design-principles",
-  "version": "7.12.0",
+  "version": "7.13.0",
   "description": "Design principles for maintainable, testable, decoupled code: stack-agnostic lenses with framework examples, enforcement guides and a small CLI.",
   "license": "MIT",
   "author": "RasmusGodske",

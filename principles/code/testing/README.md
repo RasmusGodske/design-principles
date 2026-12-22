@@ -206,6 +206,14 @@ Layer 3 is the one that holds. Static rules see imports; they don't see a databa
 three layers of indirection. A suite that drifts into "half the fast tests aren't fast" is usually one
 where nothing failed at the moment it happened.
 
+## A bug fix proves its test
+
+**When we fix a bug, we add a test for it. That test must fail when the fix is taken away, and whoever made the fix has seen it fail. If a test isn't possible, the fix says why.**
+
+A test written after the fix passes the first time it runs, and that says nothing: it may check the wrong thing, or a case that always worked. Taking the fix out for a moment, seeing red and putting it back takes minutes. It is the only proof that the bug cannot return unseen.
+
+Some bugs can't sensibly be tested: a wrong setting on one server, or a fault that only shows when another company's system is down. A sentence in the fix saying so is worth more than a test that checks nothing.
+
 ## Tiers are options, not a schedule
 
 A tier doesn't say when to run anything. It gives you a **handle** — a way to ask for a subset whose

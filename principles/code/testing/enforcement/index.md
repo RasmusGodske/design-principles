@@ -20,6 +20,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 ## Needs review
 
+- `testing.repair-proven-by-its-test`: ask whether the test of a fix was seen failing without it; a script can take the fix out and run the new test.
 - `testing.cheapest-by-default`: ask whether forgetting a tag makes a test fail or silently upgrades it.
 - `testing.one-subject-one-file`: ask whether any subject has tests spread over several files or trees.
 - `testing.initiating-subject`: ask which entry point a caller actually invokes in the flow the test exercises.
