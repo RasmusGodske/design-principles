@@ -13,7 +13,7 @@ The rule exists because prose copies go stale. A number that a script keeps righ
 
 ## How to migrate
 
-Nothing has to change. A project that keeps checked registers can stop excusing them.
+Nothing has to change. A project that keeps numbers right with a script can stop excusing them.
 
 ## How to enforce
 

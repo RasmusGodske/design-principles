@@ -27,7 +27,8 @@ These are suggestions, never implementations: each page shows the shape of a che
 - `nothing-fails-silently.new-errors-announced-once`: a reviewer reads the alert rules in the tracker's settings and the page that says who receives them.
 - `nothing-fails-silently.normal-outcome-is-not-an-error`: a reviewer reads the five most frequent error groups of the last month and asks of each whether it is a normal outcome in disguise.
 - `nothing-fails-silently.errors-carry-no-personal-data`: a reviewer reads the scrubbing settings; a test sends fake personal data and fails if it appears in the captured event.
-- `nothing-fails-silently.outcome-told-truthfully`: ask of each call that can fail what the caller gets when it is refused, stops halfway, or succeeds and the next step fails.
+- `nothing-fails-silently.failure-never-reported-done`: ask of each call that can fail what the caller gets when it is refused or stops halfway.
+- `nothing-fails-silently.success-never-reported-failed`: ask what the caller gets when the call succeeds and the step after it fails.
 - `nothing-fails-silently.unknown-outcome-is-said`: ask whether a timeout or an unreadable answer is told apart from a refusal.
 - `nothing-fails-silently.unknown-retried-only-when-harmless`: ask of each retry what happens if the first attempt did go through.
 

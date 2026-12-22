@@ -41,7 +41,7 @@
       "name": "data-minimization",
       "from": "1.0.3",
       "to": "1.1.0",
-      "description": "Two new rules - data from another system is passed on field by field, and a failed call is logged with its error only, not with the whole answer."
+      "description": "Three new rules - data from another system is passed on field by field, a failed call is logged as its error only, and personal data is taken out of that error first."
     },
     {
       "name": "documentation-placement",
@@ -59,7 +59,7 @@
       "name": "nothing-fails-silently",
       "from": "1.0.1",
       "to": "1.1.0",
-      "description": "Three new rules - an outcome is reported as it was, an outcome nobody can know is said to be unknown, and it is tried again only when that does no harm."
+      "description": "Four new rules - an outcome is reported as it was, an outcome nobody can know is said to be unknown, and it is tried again only when that does no harm."
     },
     {
       "name": "testing",

@@ -1,10 +1,10 @@
 ---
-description: Two new rules - data from another system is passed on field by field, and a failed call is logged with its error only, not with the whole answer.
+description: Three new rules - data from another system is passed on field by field, a failed call is logged as its error only, and personal data is taken out of that error first.
 ---
 
 ## What changed
 
-A fifth discipline, "Data from another system is picked, field by field", with two rules: `data-minimization.outside-data-picked-by-field` and `data-minimization.failed-call-logs-only-the-error`. A litmus test goes with it.
+A fifth discipline, "Data from another system is picked, field by field", with three rules: `data-minimization.outside-data-picked-by-field`, `data-minimization.failed-call-logs-only-the-error` and `data-minimization.logged-error-message-scrubbed`. A litmus test goes with it.
 
 ## Why
 
@@ -12,8 +12,8 @@ The principle covered what is stored and what is scrubbed. Data that was only ha
 
 ## How to migrate
 
-List the places that receive an answer from another system. Give each a type or a list with the fields in use, and hand on only that. Then search the error handling for logging of whole answers, and keep the code and the message. Add a coverage file for each of the two keys.
+List the places that receive an answer from another system. Give each a type or a list with the fields in use, and hand on only that. Then search the error handling for logging of whole answers, and keep the code and the message, with personal data taken out. Add a coverage file for each of the three keys.
 
 ## How to enforce
 
-Both need a reviewer. For the first, a test that adds an unknown field to a fake answer shows whether it stops.
+All three need a reviewer. For the first, a test that adds an unknown field to a fake answer shows whether it stops.

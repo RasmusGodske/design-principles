@@ -6,11 +6,11 @@ description: The question a reviewer asks about the rule data-minimization.faile
 
 # data-minimization.failed-call-logs-only-the-error
 
-> A failed call to another system is logged with its error code and error message, without personal data, and not with everything the other system sent.
+> A failed call to another system is logged as its error code and error message, never as the whole answer.
 
 ## What it checks
 
-Read what is written when a call fails: is it the code and the message, or the whole body? Can the message itself repeat a name, a number or a token?
+Read what is written when a call fails: is it the code and the message, or the whole body?
 
 ## Why
 
