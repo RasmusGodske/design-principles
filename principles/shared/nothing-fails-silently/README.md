@@ -58,7 +58,7 @@ The details (what to group, how to scrub, who to alert, how to keep the outside 
 
 ## Out of scope, on purpose
 
-What to log in general. Logging is how a person reconstructs what happened; this principle is about the failures that must reach a person on their own. How much and what to log is left open.
+What to log in general. Logging is how a person reconstructs what happened; this principle is about the failures that must reach a person on their own. What is worth a log line is decided by [Logs Answer Questions](../../code/logs-answer-questions/README.md); open it when adding one.
 
 ## Red flags
 
@@ -82,6 +82,6 @@ What to log in general. Logging is how a person reconstructs what happened; this
 ## What this lens does not decide
 
 - Which tracker or monitor to use.
-- What to log in general.
+- What to log in general; see [Logs Answer Questions](../../code/logs-answer-questions/README.md).
 - How an alert is delivered (chat, mail, a pager) beyond reaching a person who acts.
 - How an incident is handled once found.

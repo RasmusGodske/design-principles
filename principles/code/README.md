@@ -36,6 +36,7 @@ These are **lenses**, like all the principles here: ways of looking at a design 
 | **Versions Say What They Promise** | A version says what it promises and leads to the exact code: semantic for what others depend on, calendar for a deployed app, set by the pipeline, tagged, reported by the running app, only ever going up. | What a *version number* means, and how to find the code behind it | [versions-say-what-they-promise/](./versions-say-what-they-promise/README.md) |
 | **Personal Data Has a Purpose** | Every piece of personal data is kept for a written reason and time, in a place a register in the repository names, checked against the database columns, with written deletion and export plans that cover every place and backups that are short-lived. | Whether *personal data* is known, justified, exportable and deletable | [personal-data-has-a-purpose/](./personal-data-has-a-purpose/README.md) |
 | **Protected Sensitive Data** | If the database leaks, its sensitive values are useless: what is only compared is hashed, what must be read back is encrypted, every column records the decision, and the key is rotatable, kept away from the data and recoverable. | Whether a *sensitive value or secret in the database* is protected | [protected-sensitive-data/](./protected-sensitive-data/README.md) |
+| **Logs Answer Questions** | A log line states a decision and its outcome, for a question somebody will ask; its level has one meaning, its kind has a declared name, and it always says which trace it belongs to, who acted and what started the work. | What is worth *logging*, and what every line carries | [logs-answer-questions/](./logs-answer-questions/README.md) |
 
 ## Which lens, when
 
@@ -65,6 +66,7 @@ These are **lenses**, like all the principles here: ways of looking at a design 
 | Setting up a release, publishing a library, or chasing "which version is this?" in a bug report | Versions Say What They Promise |
 | Adding a column, upload, log or outside service that may hold data about a person, or asked what is kept about someone | Personal Data Has a Purpose |
 | Adding a column that holds a secret or something private about a person, or setting up, rotating or recovering an encryption key | Protected Sensitive Data |
+| Adding or reviewing a log line, setting up logging, or reading a log that does not say what happened | Logs Answer Questions |
 
 A useful order when designing something new: *Is the module deep?* (shape) → *Who owns this entity, and does everything reach it through that owner's data interface?* (topology) → *Is the inner computation pure?* (function) → *Is each entity a Config or a Record, and is its identity modelled accordingly?* (identity).
 
@@ -91,6 +93,7 @@ They compose rather than compete — each makes a different claim:
 - **Testing** insists that where a test lives is derived from its subject, and that everything that *isn't* the subject — how expensive the test is to run — moves out of the path and into a declaration inside the test. It leans on deep-modules for *what* a test should target (a module's public promise, not its internals).
 - **Deterministic Tests** is about *whether a test's answer can be trusted*: it may depend only on the code and on what the test sets up. It makes testing's move — the safe choice is the one you get by declaring nothing — for a test's inputs, borrows single-chokepoint's (each control lives once, in the base test case), and has least to police where pure-core has done its work, since a pure computation is deterministic by construction.
 - **Component Packages** is deep-modules for the frontend: pure packages with an explicit public surface per component, and a thin connected layer for everything that talks to the server.
+- **Logs Answer Questions** is about *what can be found out afterwards*: which decisions leave a line, and what each line carries. It takes its actor from acting-on-behalf and never gives one back: what is set for the log decides nothing.
 
 The code lenses share one tool — the data class as the medium across boundaries — which is why they look overlapping. The division: deep-modules shapes the surface, pure-core keeps a computation clean inside, detachable-domain decides what may cross the surface and who owns the model behind it, and config-and-record decides what identity the things crossing it carry.
 
