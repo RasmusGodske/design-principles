@@ -1,15 +1,29 @@
 ---
 type: lookup-reference
 title: Operations principles
-description: 'The operations family: principles for how applications are run (hosting, data and recovery, access, isolation). No principle yet.'
+description: 'The operations family: principles for how applications are run (hosting, data and recovery, access, isolation), with which lens applies when and how they relate.'
 ---
 
 # Operations principles
 
-This family is for **how applications are run**: where they are hosted, how their data is kept and recovered, who and what may reach what, and how one thing is kept apart from another. It holds no principle yet; the first one that is written goes in this folder as `operations/<principle>/`, with the same inside as every principle (the writing guide of the package says how), and gets its row here.
+This family is for **how applications are run**: where they are hosted, how their data is kept and recovered, who and what may reach what, and how one thing is kept apart from another. Each principle has a directory beside this file, `operations/<principle>/`, with the same inside as every principle.
 
-A project adopts this family by name (see the coverage format); a project that says nothing does not, so adding the first principle asks nothing of a project that already follows the others.
+A project adopts this family by name (see the coverage format); a project that says nothing does not, so a new principle here asks nothing of a project that only follows the others.
+
+**How much of a principle applies follows the application's stakes**: how long it may be down and how much it may lose, answered in writing. "Losing everything is fine" is an answer too.
 
 ## The principles
 
-None yet.
+| Principle | One-line | Governs | Doc |
+|---|---|---|---|
+| **Any Moment Can Be Restored** | Every change is shipped off-site; a restore builds a new database next to the damaged one, and the app opens only when a written check has passed. | Whether damaged data can be *brought back*, and how one knows it worked | [any-moment-can-be-restored/](./any-moment-can-be-restored/README.md) |
+
+## Which lens, when
+
+| You are… | Reach for |
+|---|---|
+| Setting up backups, writing or using a restore, or standing before damaged or deleted data | Any Moment Can Be Restored |
+
+## How they relate
+
+- **Any Moment Can Be Restored** leans on one principle of the code family: the app must be able to stand still (safe-maintenance-mode). It is the last way back; retire-dont-erase, in the same family, is the first.
