@@ -1,5 +1,5 @@
 {
-  "version": "7.14.0",
+  "version": "7.15.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "component-packages": "1.0.3",
@@ -28,6 +28,7 @@
     "pure-core-persistent-shell": "1.0.2",
     "retire-dont-erase": "1.0.2",
     "safe-deletion": "1.0.2",
+    "safe-maintenance-mode": "1.0.0",
     "same-thing-same-way": "1.0.1",
     "self-describing-secrets": "1.0.0",
     "single-chokepoint-per-fact": "1.0.2",
@@ -39,16 +40,10 @@
   },
   "changed": [
     {
-      "name": "logs-answer-questions",
+      "name": "safe-maintenance-mode",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle, Logs Answer Questions - what is worth a log line, what its level means, and what every line carries, so that a log answers the questions people ask later."
-    },
-    {
-      "name": "nothing-fails-silently",
-      "from": "1.1.0",
-      "to": "1.1.1",
-      "description": "The question of what to log in general, left open until now, points to the new principle Logs Answer Questions."
+      "description": "A new principle, Safe Maintenance Mode - one switch that stops everything in an application that can write, a check that says when it is quiet, and the database as the lock."
     }
   ]
 }
