@@ -1,5 +1,5 @@
 {
-  "version": "7.17.1",
+  "version": "8.0.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -31,8 +31,9 @@
     "retire-dont-erase": "1.0.2",
     "safe-deletion": "1.0.2",
     "safe-maintenance-mode": "1.0.0",
-    "same-thing-same-way": "1.0.1",
+    "same-thing-same-way": "2.0.0",
     "self-describing-secrets": "1.0.0",
+    "shells-and-page-layouts": "1.0.0",
     "single-chokepoint-per-fact": "1.0.2",
     "testing": "1.1.0",
     "url-paths-are-a-tree": "1.1.2",
@@ -42,10 +43,16 @@
   },
   "changed": [
     {
-      "name": "operators-can-look",
-      "from": "1.0.0",
-      "to": "1.0.1",
-      "description": "The example's test for opening a shell asked the wrong question and always answered no. It now asks the right one."
+      "name": "same-thing-same-way",
+      "from": "1.0.1",
+      "to": "2.0.0",
+      "description": "The rule that every page uses a shared page layout is retired here; the new principle Shells and Page Layouts owns it and says more about it."
+    },
+    {
+      "name": "shells-and-page-layouts",
+      "from": null,
+      "to": "1.0.0",
+      "description": "A new principle, Shells and Page Layouts - every page is one shell that stays and one page layout, both picked from the project's own list with a guide for each, and something new is decided before a page uses it."
     }
   ]
 }
