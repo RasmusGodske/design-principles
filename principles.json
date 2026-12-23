@@ -1,5 +1,5 @@
 {
-  "version": "7.17.0",
+  "version": "7.17.1",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -23,7 +23,7 @@
     "logs-answer-questions": "1.0.0",
     "mistakes-are-hard-to-make": "1.0.2",
     "nothing-fails-silently": "1.1.1",
-    "operators-can-look": "1.0.0",
+    "operators-can-look": "1.0.1",
     "page-purpose": "1.0.2",
     "personal-data-has-a-purpose": "1.0.1",
     "protected-sensitive-data": "1.0.1",
@@ -43,9 +43,9 @@
   "changed": [
     {
       "name": "operators-can-look",
-      "from": null,
-      "to": "1.0.0",
-      "description": "A new principle in the operations family, Operators Can Look - the people and agents who run a system see its state, logs and metrics without asking, with an access of their own that cannot change anything and shows no secrets or personal data."
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The example's test for opening a shell asked the wrong question and always answered no. It now asks the right one."
     }
   ]
 }

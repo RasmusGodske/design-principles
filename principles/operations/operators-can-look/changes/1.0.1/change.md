@@ -1,5 +1,6 @@
 ---
 description: The example's test for opening a shell asked the wrong question and always answered no. It now asks the right one.
+bump: patch
 ---
 
 ## What changed
