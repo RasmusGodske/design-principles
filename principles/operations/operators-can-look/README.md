@@ -46,7 +46,7 @@ agent: read the secret "mail-key"        → its name and age, not its value
 agent: why was the site slow at 9:10?    → the disk of the search index was full from 9:04
 ```
 
-[A worked example on one stack](examples/kubernetes/README.md): the role that can only read, and what went wrong when it was tried.
+[A worked example on one stack](examples/kubernetes/README.md): the role that can only read, and what was learned when agents used it.
 
 ## Red flags
 
