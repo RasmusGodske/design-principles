@@ -11,7 +11,6 @@ These are suggestions, never implementations: each page shows the shape of a che
 ## Easy to check mechanically
 
 - `same-thing-same-way.shared-components-only`: a lint fails raw building blocks (a plain button, field, table) anywhere outside the shared components.
-- `same-thing-same-way.shared-layouts`: a script fails a page whose outermost frame is not one of the shared layouts.
 
 ## Needs review
 

@@ -36,7 +36,8 @@ The principles are **lenses**, not procedures: each one is a way of looking at a
 | Every State Is Designed | Loading, empty, blocked, failed and crowded are designed on purpose, and each tells the reader what is going on and what to do next. |
 | Every Action Answers | While an action runs it shows it is running; when it ends the person sees what happened, where they did it. |
 | Mistakes Are Hard to Make | Make the right value easy and the wrong one hard; the effort to confirm grows with the damage. |
-| Same Thing, Same Way | Pages use the shared components and layouts; anything new says why; the same act has the same name, and a page's actions the same place, everywhere. |
+| Shells and Page Layouts | Every page is one shell that stays and one page layout, both picked from the project's own list with a guide for each. |
+| Same Thing, Same Way | Pages use the shared components; anything new says why; the same act has the same name, and a page's actions the same place, everywhere. |
 | Working Agreements | What an agent decides alone and what it runs by a person, written next to the code it governs. |
 | Documentation Placement | Docs live at the altitude that matches them. |
 | Discoverable Knowledge | Every document reachable from a known root; every reference self-describing. |
@@ -141,7 +142,7 @@ skills/design-principles/SKILL.md  the plugin's skill: when to load the principl
 skills/writing-design-principles/  the guide for changing a principle
 ```
 
-Framework examples today: `laravel` (for `deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree` and `explicit-events`), `nestjs` (for `deep-modules` and `testing`), `rust` and `fastapi` (for `deep-modules`) and `vue` (for `explicit-events` and `component-packages`). To add a stack, copy the shape of an existing `examples/<stack>/` folder; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.
+Framework examples today: `laravel` (for `deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree` and `explicit-events`), `nestjs` (for `deep-modules` and `testing`), `rust` and `fastapi` (for `deep-modules`) and `vue` (for `explicit-events`, `component-packages` and `shells-and-page-layouts`). To add a stack, copy the shape of an existing `examples/<stack>/` folder; keep everything else agnostic — `./check.sh` fails if a principle doc names a language, framework, tool, or project. Terms specific to the codebase you extracted principles from can go in a gitignored `check.local` (one regex per line) so the gate keeps catching them without committing the names.
 
 ## Credits
 

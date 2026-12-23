@@ -10,8 +10,6 @@ description: Every rule of Same Thing, Same Way, each as one statement with its 
 
 - `same-thing-same-way.shared-components-only`: A page is built from the project's shared components, not from raw building blocks of its own.
   Applies when: the project has pages, screens, modals or components that people use.
-- `same-thing-same-way.shared-layouts`: Every page uses one of the project's shared page layouts.
-  Applies when: the project has pages, screens, modals or components that people use.
 - `same-thing-same-way.new-says-why`: A new shared component or layout names the closest existing one, and why it was not enough.
   Applies when: the project has pages, screens, modals or components that people use.
 - `same-thing-same-way.same-name`: The same act has the same name on every page.
@@ -21,4 +19,4 @@ description: Every rule of Same Thing, Same Way, each as one statement with its 
 
 ## Retired
 
-None yet.
+- `same-thing-same-way.shared-layouts`: retired: every page using a shared page layout is now `shells-and-page-layouts.every-page-has-both` and `shells-and-page-layouts.picked-from-the-list`, which own the rule; kept so the key is never reused.

@@ -17,7 +17,7 @@ The principles come in **families**, one folder each, side by side in one folder
 | Family | Covers | Index | Principles |
 |---|---|---|---|
 | **code** | How software is shaped: modules, data, identity, who may do what, tests, versions, personal data | [code/README.md](./code/README.md) | 24 |
-| **ux** | What a person sees and does on a page: purpose, grouping, states, feedback, preventing mistakes, consistency | [ux/README.md](./ux/README.md) | 6 |
+| **ux** | What a person sees and does on a page: purpose, grouping, states, feedback, preventing mistakes, the frame around it, consistency | [ux/README.md](./ux/README.md) | 7 |
 | **operations** | How applications are run: hosting, data and recovery, access, isolation | [operations/README.md](./operations/README.md) | 2 |
 | **shared** | Any repository, whatever it holds: secrets, dependencies, noticing failures, working agreements, documentation | [shared/README.md](./shared/README.md) | 6 |
 
@@ -59,7 +59,7 @@ The principle docs use an illustrative, language-neutral vocabulary for a module
 <family>/<principle>/enforcement/<rule-key>/<stack>.md   how to check one rule in that stack
 ```
 
-Framework examples exist today for: **laravel** (`deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree`, `explicit-events`), **nestjs** (`deep-modules`, `testing`), **rust** and **fastapi** (`deep-modules`) and **vue** (`explicit-events`, `component-packages`).
+Framework examples exist today for: **laravel** (`deep-modules`, `testing`, `retire-dont-erase`, `deterministic-tests`, `every-action-through-a-service`, `url-paths-are-a-tree`, `explicit-events`), **nestjs** (`deep-modules`, `testing`), **rust** and **fastapi** (`deep-modules`) and **vue** (`explicit-events`, `component-packages`, `shells-and-page-layouts`).
 
 How to use them:
 
