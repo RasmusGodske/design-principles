@@ -37,6 +37,7 @@ These are **lenses**, like all the principles here: ways of looking at a design 
 | **Personal Data Has a Purpose** | Every piece of personal data is kept for a written reason and time, in a place a register in the repository names, checked against the database columns, with written deletion and export plans that cover every place and backups that are short-lived. | Whether *personal data* is known, justified, exportable and deletable | [personal-data-has-a-purpose/](./personal-data-has-a-purpose/README.md) |
 | **Protected Sensitive Data** | If the database leaks, its sensitive values are useless: what is only compared is hashed, what must be read back is encrypted, every column records the decision, and the key is rotatable, kept away from the data and recoverable. | Whether a *sensitive value or secret in the database* is protected | [protected-sensitive-data/](./protected-sensitive-data/README.md) |
 | **Logs Answer Questions** | A log line states a decision and its outcome, for a question somebody will ask; its level has one meaning, its kind has a declared name, and it always says which trace it belongs to, who acted and what started the work. | What is worth *logging*, and what every line carries | [logs-answer-questions/](./logs-answer-questions/README.md) |
+| **Safe Maintenance Mode** | One switch stops everything that can write, a check says when it is quiet, and the database is the lock. | Whether the application can be made to *stand still* | [safe-maintenance-mode/](./safe-maintenance-mode/README.md) |
 
 ## Which lens, when
 
@@ -67,6 +68,7 @@ These are **lenses**, like all the principles here: ways of looking at a design 
 | Adding a column, upload, log or outside service that may hold data about a person, or asked what is kept about someone | Personal Data Has a Purpose |
 | Adding a column that holds a secret or something private about a person, or setting up, rotating or recovering an encryption key | Protected Sensitive Data |
 | Adding or reviewing a log line, setting up logging, or reading a log that does not say what happened | Logs Answer Questions |
+| Building or using a maintenance mode, adding a new way for the application to write, or preparing a restore or a move to another host | Safe Maintenance Mode |
 
 A useful order when designing something new: *Is the module deep?* (shape) → *Who owns this entity, and does everything reach it through that owner's data interface?* (topology) → *Is the inner computation pure?* (function) → *Is each entity a Config or a Record, and is its identity modelled accordingly?* (identity).
 
@@ -94,6 +96,7 @@ They compose rather than compete — each makes a different claim:
 - **Deterministic Tests** is about *whether a test's answer can be trusted*: it may depend only on the code and on what the test sets up. It makes testing's move — the safe choice is the one you get by declaring nothing — for a test's inputs, borrows single-chokepoint's (each control lives once, in the base test case), and has least to police where pure-core has done its work, since a pure computation is deterministic by construction.
 - **Component Packages** is deep-modules for the frontend: pure packages with an explicit public surface per component, and a thin connected layer for everything that talks to the server.
 - **Logs Answer Questions** is about *what can be found out afterwards*: which decisions leave a line, and what each line carries. It takes its actor from acting-on-behalf and never gives one back: what is set for the log decides nothing.
+- **Safe Maintenance Mode** is about *whether the application can be made to stand still*: every way it writes stops at one switch, and the database refuses the rest. Retire-dont-erase keeps most mistakes from needing it; single-chokepoint keeps the list of ways to write short.
 
 The code lenses share one tool — the data class as the medium across boundaries — which is why they look overlapping. The division: deep-modules shapes the surface, pure-core keeps a computation clean inside, detachable-domain decides what may cross the surface and who owns the model behind it, and config-and-record decides what identity the things crossing it carry.
 
