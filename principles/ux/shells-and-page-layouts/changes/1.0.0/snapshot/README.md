@@ -82,7 +82,7 @@ A page of text can do it. Drawings or live examples are another way. [The librar
 
 A script checks that every page names a shell and starts with a page layout, both from the list. Old pages that do not yet are written on a list that only gets shorter. A test checks that the shell stays: scroll the menu, open another page, and the menu has not moved. Whether the page picked the *right* page layout takes a reviewer, who holds the page against the guides.
 
-[The example with Vue](examples/vue/README.md) shows one way to make a shell stay, before and after. Open it when your pages wrap themselves in their frame.
+[A worked example on one stack](examples/vue/README.md) shows a page before and after its shell stays. Open it when your pages wrap themselves in their frame.
 
 ## How it relates
 
