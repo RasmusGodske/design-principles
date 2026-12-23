@@ -1,15 +1,15 @@
 ---
 type: lookup-reference
-title: 'same-thing-same-way.shared-layouts in Script: not written yet'
+title: 'shells-and-page-layouts.picked-from-the-list in Script: not written yet'
 description: 'No check of this rule has been built and proven in Script yet; the idea only.'
 status: not-written-yet
 ---
 
-# same-thing-same-way.shared-layouts in Script
+# shells-and-page-layouts.picked-from-the-list in Script
 
 ## The idea
 
-A script lists the pages (from the router or the folders that hold them), parses each one, and checks that its outermost component is one of the shared layouts named in one list. It fails with the page and what it found instead. Pages that do not use a layout today go on a list that only shrinks.
+The script reads the names from the folders that hold shells and page layouts, together with the page layouts the modules publish. It compares them with what each page uses, found the same way as for the rule that every page has both. The two are one script in practice, with two messages.
 
 ## Not written yet
 
