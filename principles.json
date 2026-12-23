@@ -1,7 +1,8 @@
 {
-  "version": "7.15.0",
+  "version": "7.16.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
+    "any-moment-can-be-restored": "1.0.0",
     "component-packages": "1.0.3",
     "concept-families": "1.0.3",
     "config-and-record": "1.0.2",
@@ -40,10 +41,10 @@
   },
   "changed": [
     {
-      "name": "safe-maintenance-mode",
+      "name": "any-moment-can-be-restored",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle, Safe Maintenance Mode - one switch that stops everything in an application that can write, a check that says when it is quiet, and the database as the lock."
+      "description": "A new principle and the first of the operations family, Any Moment Can Be Restored - every change shipped off-site, a new database built next to the damaged one, and a written check that must pass before the app opens again."
     }
   ]
 }

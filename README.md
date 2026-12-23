@@ -59,7 +59,7 @@ Coding agents are very good at producing code that works right now and noticeabl
 
 These principles do not make that wall disappear. What they do is move it: by giving the agent explicit rules about shape, ownership, purity, identity, and placement — rules it can check rather than intuit — a much larger amount of code can be written before the codebase stops being easy to extend. And because the rules are the same ones humans review against, the code the agent produces stays legible to the people who will maintain it.
 
-Start at [`principles/README.md`](principles/README.md) — the map of the families (`code`, `ux`, `shared`, and `operations`, which holds no principle yet), each with an index that tells an agent (or a human) which lens applies when. A repository adopts the families that apply to it, and always `shared`; one that says nothing adopts `code`, `ux` and `shared`. The principles are what this repository is for; the skill, the npm package, the command line and the plugin are ways to hand them out.
+Start at [`principles/README.md`](principles/README.md) — the map of the families (`code`, `ux`, `shared` and `operations`), each with an index that tells an agent (or a human) which lens applies when. A repository adopts the families that apply to it, and always `shared`; one that says nothing adopts `code`, `ux` and `shared`. The principles are what this repository is for; the skill, the npm package, the command line and the plugin are ways to hand them out.
 
 ## The package and the command line
 
@@ -129,7 +129,7 @@ To build it yourself: `node scripts/build-skill.mjs` writes `dist/design-princip
 principles/
   README.md                                the map of the families; how to pick one; how framework examples work
   <family>/README.md                       the family's index: its principles, which lens when, how they relate
-                                           families: code, ux, shared, operations (no principle yet)
+                                           families: code, ux, shared, operations
   <family>/<principle>/README.md           the principle (stack-agnostic)
   <family>/<principle>/rules.md            its rules, each with a stable key
   <family>/<principle>/*.md                deeper sub-docs, read on demand

@@ -12,7 +12,7 @@ export const ENFORCEMENT_SECTIONS = {
 
 /** The families the principles come in, one folder each under principles/. A project adopts the ones that apply; shared always. */
 export const FAMILIES = ['code', 'operations', 'ux', 'shared'];
-/** What a repository that says nothing about families adopts: what applied before families existed (operations has no principle yet). */
+/** What a repository that says nothing about families adopts: what applied before families existed (operations came later, and is adopted by naming it). */
 export const DEFAULT_FAMILIES = ['code', 'ux', 'shared'];
 export const ALWAYS_ADOPTED = 'shared';
 

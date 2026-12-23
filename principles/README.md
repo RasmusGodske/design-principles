@@ -16,9 +16,9 @@ The principles come in **families**, one folder each, side by side in one folder
 
 | Family | Covers | Index | Principles |
 |---|---|---|---|
-| **code** | How software is shaped: modules, data, identity, who may do what, tests, versions, personal data | [code/README.md](./code/README.md) | 22 |
+| **code** | How software is shaped: modules, data, identity, who may do what, tests, versions, personal data | [code/README.md](./code/README.md) | 24 |
 | **ux** | What a person sees and does on a page: purpose, grouping, states, feedback, preventing mistakes, consistency | [ux/README.md](./ux/README.md) | 6 |
-| **operations** | How applications are run: hosting, data and recovery, access, isolation | [operations/README.md](./operations/README.md) | none yet |
+| **operations** | How applications are run: hosting, data and recovery, access, isolation | [operations/README.md](./operations/README.md) | 1 |
 | **shared** | Any repository, whatever it holds: secrets, dependencies, noticing failures, working agreements, documentation | [shared/README.md](./shared/README.md) | 6 |
 
 A repository that says nothing about families adopts `code`, `ux` and `shared`. How a repository says which families it adopts is in the coverage format (a document of the package).
@@ -42,12 +42,13 @@ Open the index of the family that fits what you are doing; each has its own "whi
 |---|---|
 | Planning or building anything that has code | [code](./code/README.md), and [shared](./shared/README.md) for secrets, dependencies, failures and documentation |
 | Building or reviewing a page, a screen or a modal | [ux](./ux/README.md), then [code](./code/README.md) for where what it shows is put together |
+| Setting up how an application is hosted, backed up or restored | [operations](./operations/README.md) |
 | Starting work in a repository, or adding a secret, a dependency, an alert or a doc | [shared](./shared/README.md) |
 | Reviewing a diff | Walk the tables of the adopted families top to bottom; name the lenses that apply and one finding each |
 
 ## How they relate
 
-The families do not compete. `code` says how what a page shows is built; `ux` says how the page shows it; `shared` says how the repository around both is kept; `operations` will say how the result is run. Where a principle leans on one in another family (every-state-is-designed leaves recording a failure to nothing-fails-silently; page-purpose leaves composing a view to data-view), it names it, and both are read.
+The families do not compete. `code` says how what a page shows is built; `ux` says how the page shows it; `shared` says how the repository around both is kept; `operations` says how the result is run. Where a principle leans on one in another family (every-state-is-designed leaves recording a failure to nothing-fails-silently; page-purpose leaves composing a view to data-view), it names it, and both are read.
 
 ## Stacks and framework examples
 

@@ -74,7 +74,7 @@ The principles come in families (`code`, `ux`, `shared`, `operations`; the map i
 ```
 
 - **`shared` is always adopted**, whether listed or not: it holds what applies to any repository.
-- **A repository that says nothing adopts `code`, `ux` and `shared`**, which is every principle there was before the families. Naming `operations` asks for no rule today: the family holds no principle yet.
+- **A repository that says nothing adopts `code`, `ux` and `shared`**, which is every principle there was before the families. `operations` is adopted by naming it.
 - **Only the adopted families count.** `coverage init` writes a file for their rules only; `coverage`, `--strict`, the upgrade to-do, `--review` and `whatsnew` cover them only. A name that is not a family, or a `families` that is not a list of names, fails the check.
 - **Files of a family that is not adopted** are not checked and not asked for; the check warns once, naming the principles, so they can be deleted (or the family adopted). A key never changes with the family, so adopting a family later needs no rename.
 - `coverage init --families code,shared` writes that line into a `sources.json` it creates; an existing `sources.json` is never changed.
