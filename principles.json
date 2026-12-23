@@ -1,5 +1,5 @@
 {
-  "version": "7.16.0",
+  "version": "7.17.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -23,6 +23,7 @@
     "logs-answer-questions": "1.0.0",
     "mistakes-are-hard-to-make": "1.0.2",
     "nothing-fails-silently": "1.1.1",
+    "operators-can-look": "1.0.0",
     "page-purpose": "1.0.2",
     "personal-data-has-a-purpose": "1.0.1",
     "protected-sensitive-data": "1.0.1",
@@ -41,10 +42,10 @@
   },
   "changed": [
     {
-      "name": "any-moment-can-be-restored",
+      "name": "operators-can-look",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle and the first of the operations family, Any Moment Can Be Restored - every change shipped off-site, a new database built next to the damaged one, and a written check that must pass before the app opens again."
+      "description": "A new principle in the operations family, Operators Can Look - the people and agents who run a system see its state, logs and metrics without asking, with an access of their own that cannot change anything and shows no secrets or personal data."
     }
   ]
 }
