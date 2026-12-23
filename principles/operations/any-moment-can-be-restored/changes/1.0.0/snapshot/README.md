@@ -26,7 +26,10 @@ Nothing in this was bad luck. What can be brought back, and what it costs, was d
 
 2. **Before a restore, the app is put in safe maintenance mode, so nothing writes while the database is swapped.**
 3. **A restore always builds a new database next to the damaged one, never on top of it.** The right moment is a guess at first. When it was the wrong one, the new database is thrown away and another moment is tried.
-4. **The app has a written restore check, run automatically before it opens again. It confirms three things: the newest saved record is from just before the chosen moment, each important table has about as many rows as expected, and a test sign-in works. The app only opens when all three pass.**
+4. **The app has a written restore check, run automatically before it opens again. The app only opens when all three pass:**
+   - the newest saved record is from just before the chosen moment,
+   - each important table has about as many rows as expected,
+   - a test sign-in works.
 
 ### Afterwards
 
@@ -48,7 +51,7 @@ Nothing in this was bad luck. What can be brought back, and what it costs, was d
  +7 d  library, the damaged one, is deleted
 ```
 
-[With PostgreSQL on Kubernetes](examples/kubernetes/README.md): how the shipping and the restore are declared, and what went wrong when it was tried.
+[A worked example on one stack](examples/kubernetes/README.md): how the shipping and the restore are declared, and what went wrong when it was tried.
 
 ## Red flags
 

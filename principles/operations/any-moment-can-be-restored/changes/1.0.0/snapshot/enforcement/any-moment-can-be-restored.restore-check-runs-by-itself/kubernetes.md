@@ -1,11 +1,11 @@
 ---
 type: lookup-reference
-title: 'any-moment-can-be-restored.restore-check-is-written-and-automatic in Kubernetes: not written yet'
+title: 'any-moment-can-be-restored.restore-check-runs-by-itself in Kubernetes: not written yet'
 description: 'No check of this rule has been built and proven in Kubernetes yet; the idea only.'
 status: not-written-yet
 ---
 
-# any-moment-can-be-restored.restore-check-is-written-and-automatic in Kubernetes
+# any-moment-can-be-restored.restore-check-runs-by-itself in Kubernetes
 
 ## The idea
 

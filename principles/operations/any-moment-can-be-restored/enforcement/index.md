@@ -25,10 +25,10 @@ Somebody is told only when a step fails or it took too long.
 ## Easy to check mechanically
 
 - `any-moment-can-be-restored.every-change-is-shipped-off-site`: an alert when the newest change off-site is older than the app may lose.
-- `any-moment-can-be-restored.any-moment-in-the-window-can-be-restored`: the rehearsal with two markers, below.
+- `any-moment-can-be-restored.any-moment-in-the-window-can-be-restored`: the rehearsal with two markers, above.
 - `any-moment-can-be-restored.app-stands-still-first`: the restore command refuses to swap while the app is not standing still.
 - `any-moment-can-be-restored.built-next-to-the-damaged-one`: the restore command only creates databases under new names.
-- `any-moment-can-be-restored.restore-check-is-written-and-automatic`: one command in the repository, run by the restore.
+- `any-moment-can-be-restored.restore-check-runs-by-itself`: one command in the repository, run by the restore.
 - `any-moment-can-be-restored.check-confirms-the-moment`: restored to the wrong hour on purpose, the check fails.
 - `any-moment-can-be-restored.check-confirms-the-row-counts`: with an important table emptied on purpose, the check fails.
 - `any-moment-can-be-restored.check-signs-in`: with a wrong key on purpose, the check fails.
