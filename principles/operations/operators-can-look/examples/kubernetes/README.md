@@ -54,9 +54,12 @@ Whichever it is, the cluster's API is not on the open internet.
 
 ```
 $ kubectl auth can-i get secrets --all-namespaces --as library-agent          no
-$ kubectl auth can-i create pods/exec --all-namespaces --as library-agent     no
+$ kubectl auth can-i create pods --subresource=exec --all-namespaces --as library-agent    no
+$ kubectl auth can-i get pods --subresource=exec --all-namespaces --as library-agent       no
 $ kubectl auth can-i patch deployments --all-namespaces --as library-agent    no
 ```
+
+Ask with `--subresource`: `pods/exec` in this command means a pod named `exec`, and the answer is "no" also for somebody who can open a shell. Ask for `get` as well as `create`, since either can be enough to open one.
 
 ## What trying it taught
 
