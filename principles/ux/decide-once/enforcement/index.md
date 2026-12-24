@@ -21,7 +21,8 @@ These are suggestions, never implementations: each page shows the shape of a che
 - `decide-once.one-situation-fits`: a reviewer tries cases at the edges of a new question, and asks whether the situation a page names is true.
 - `decide-once.key-names-no-answer`: a reviewer imagines another answer and asks whether the key would still be true.
 - `decide-once.answer-is-followed`: a reviewer lays each answer beside a picture of the page.
-- `decide-once.list-changes-first`: a reviewer who finds a page that differs asks for a change to the list.
+- `decide-once.list-changes-first`: a reviewer who sees something built that the list has no answer for asks for the change to the list that came first.
+- `decide-once.no-exceptions`: a reviewer who finds a reason to differ on a page asks for a change to the list instead.
 
 ## Not worth enforcing
 

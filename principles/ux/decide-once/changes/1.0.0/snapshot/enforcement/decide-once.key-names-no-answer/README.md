@@ -6,7 +6,7 @@ description: What a check of the rule decide-once.key-names-no-answer looks at, 
 
 # decide-once.key-names-no-answer
 
-The key of a UX decision names the question, the situation and the screen, never the answer.
+The key of a UX decision never names its answer.
 
 ## What it checks
 

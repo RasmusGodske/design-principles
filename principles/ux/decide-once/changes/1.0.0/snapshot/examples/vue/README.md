@@ -94,7 +94,7 @@ So this component can be used for `form-placement.small`, and for nothing else o
 
 The last is the interesting one. When the library changes the answer for small forms to something else, `dialog` disappears from the list, and every place that uses this component fails until it is changed. The change finds its own places.
 
-A component that is only used on one screen takes the full key, such as `form-placement.small@phone`.
+A component that is only used on one screen takes the full key, such as `form-placement.small@phone`. The type above does not make those; it needs a sibling that goes one step further, into the answers, and puts the screen after the `@`.
 
 ## What none of this can see
 

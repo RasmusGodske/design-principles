@@ -6,6 +6,8 @@ description: Every rule of Decide Once, each as one statement with its stable ke
 
 # Decide Once — rules
 
+The principle has nine rules. The last one says two things that can be broken separately, so it has two keys here.
+
 ## Rules
 
 - `decide-once.shared-choice-is-a-question`: A choice about what a person sees or does that more than one page will face is a question on the project's own list of UX decisions.
@@ -16,7 +18,7 @@ description: Every rule of Decide Once, each as one statement with its stable ke
   Applies when: the project has pages, screens, modals or components that people use.
 - `decide-once.every-screen-has-an-answer`: Every situation has one answer for each kind of screen the project supports.
   Applies when: the project has pages, screens, modals or components that people use.
-- `decide-once.key-names-no-answer`: The key of a UX decision names the question, the situation and the screen, never the answer.
+- `decide-once.key-names-no-answer`: The key of a UX decision never names its answer.
   Applies when: the project has pages, screens, modals or components that people use.
 - `decide-once.key-stays`: The key of a UX decision is never renamed or used again for something else.
   Applies when: the project has pages, screens, modals or components that people use.
@@ -24,7 +26,9 @@ description: Every rule of Decide Once, each as one statement with its stable ke
   Applies when: the project has pages, screens, modals or components that people use.
 - `decide-once.answer-is-followed`: What is built does what the answers it points to say.
   Applies when: the project has pages, screens, modals or components that people use.
-- `decide-once.list-changes-first`: When an answer does not fit a page, the list is changed before the page is built, and the page gets no exception.
+- `decide-once.list-changes-first`: When an answer does not fit a page, the list is changed before the page is built.
+  Applies when: the project has pages, screens, modals or components that people use.
+- `decide-once.no-exceptions`: No page is allowed to differ from an answer on the list.
   Applies when: the project has pages, screens, modals or components that people use.
 
 ## Retired

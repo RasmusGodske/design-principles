@@ -14,7 +14,7 @@ Same Thing, Same Way asks for the shared components, but not when to use which. 
 
 ## How to migrate
 
-1. Add a coverage file for each of the nine rules (`design-principles coverage init`). A project with no pages or screens marks them not applicable.
+1. Add a coverage file for each of the ten rule keys (`design-principles coverage init`). A project with no pages or screens marks them not applicable.
 2. Name the kinds of screen the project supports.
 3. Look through the pages for something that is solved in two ways. Those are the first questions. The neutral example has five to compare with.
 4. Decide the answers, and write down what each question covers and doesn't.
@@ -23,4 +23,4 @@ Same Thing, Same Way asks for the shared components, but not when to use which. 
 
 ## How to enforce
 
-A script can check `decide-once.question-is-described`, `decide-once.every-screen-has-an-answer` and `decide-once.key-stays`, and the keys that `decide-once.page-points-to-its-decisions` asks for; a shared component can ask for its own. The other five need review: `decide-once.shared-choice-is-a-question`, `decide-once.one-situation-fits`, `decide-once.key-names-no-answer`, `decide-once.answer-is-followed` and `decide-once.list-changes-first`. The enforcement pages give the ideas; none is built yet.
+A script can check `decide-once.question-is-described`, `decide-once.every-screen-has-an-answer` and `decide-once.key-stays`, and the keys that `decide-once.page-points-to-its-decisions` asks for; a shared component can ask for its own. The other six need review: `decide-once.shared-choice-is-a-question`, `decide-once.one-situation-fits`, `decide-once.key-names-no-answer`, `decide-once.answer-is-followed`, `decide-once.list-changes-first` and `decide-once.no-exceptions`. The enforcement pages give the ideas; none is built yet.
