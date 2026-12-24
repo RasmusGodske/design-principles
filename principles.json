@@ -1,5 +1,5 @@
 {
-  "version": "8.0.0",
+  "version": "8.1.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -8,6 +8,7 @@
     "config-and-record": "1.0.2",
     "data-minimization": "1.1.0",
     "data-view": "1.1.2",
+    "decide-once": "1.0.0",
     "deep-modules": "3.0.1",
     "detachable-domain": "1.0.2",
     "deterministic-tests": "1.0.2",
@@ -43,16 +44,10 @@
   },
   "changed": [
     {
-      "name": "same-thing-same-way",
-      "from": "1.0.1",
-      "to": "2.0.0",
-      "description": "The rule that every page uses a shared page layout is retired here; the new principle Shells and Page Layouts owns it and says more about it."
-    },
-    {
-      "name": "shells-and-page-layouts",
+      "name": "decide-once",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle, Shells and Page Layouts - every page is one shell that stays and one page layout, both picked from the project's own list with a guide for each, and something new is decided before a page uses it."
+      "description": "A new principle, Decide Once - a choice that more than one page will face is a question on the project's own list, answered once per situation and kind of screen, and every page points by a stable key to the UX decisions it rests on."
     }
   ]
 }
