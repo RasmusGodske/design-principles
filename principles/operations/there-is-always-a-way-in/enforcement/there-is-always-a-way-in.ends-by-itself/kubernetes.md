@@ -7,7 +7,7 @@ status: written
 
 # there-is-always-a-way-in.ends-by-itself in Kubernetes
 
-Tried on a small cluster.
+The first approach was tried on a small cluster, and the second was not.
 
 ## Approaches
 
@@ -35,6 +35,8 @@ k config view --raw --minify --flatten -o json |
   jq --arg t "$token" '.users[0].user = { token: $t }' > "$out"
 echo "$who, for $minutes minutes. To end it earlier:"
 echo "  kubectl delete serviceaccount $who -n kube-system"
+# the check: two minutes after its time, this must be refused
+#   kubectl --kubeconfig "$out" get nodes   → Unauthorized
 ```
 
 ### A certificate that ends, for the servers underneath

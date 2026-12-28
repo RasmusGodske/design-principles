@@ -39,7 +39,7 @@ const worked = [...text.matchAll(/^\| (\d{4}-\d{2}-\d{2}) \|.*\| (worked|failed)
   .filter((row) => row[2] === 'worked').map((row) => row[1]).sort();
 const days = worked.length ? Math.floor((Date.now() - Date.parse(worked.at(-1))) / 864e5) : null;
 if (days === null) problems.push('it has never been tried, or no try has worked');
-else if (days > Number(answers['tried-every'])) problems.push(`last tried ${days} days ago`);
+else if (!(days <= Number(answers['tried-every']))) problems.push(`last tried ${days} days ago`);   // "twice a year" fails too
 
 for (const problem of problems) console.error(`✗ ${problem}`);
 process.exit(problems.length ? 1 : 0);
@@ -48,5 +48,6 @@ process.exit(problems.length ? 1 : 0);
 ## Pitfalls
 
 - Run it on a schedule and not only on pull requests. A repository where nothing happens is where this grows old.
+- "Twice a year" is not a number, and a comparison with it is never true. Written the other way round, the check passed such a page without a word.
 - Count only tries that worked. A list whose only line is from the day it failed looks alive.
 - Let the one who tries it be another person each time, with the page and nothing else. The one who wrote it does the missing step without noticing.

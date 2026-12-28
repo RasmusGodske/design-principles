@@ -1,5 +1,5 @@
 {
-  "version": "8.7.0",
+  "version": "8.7.1",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -42,7 +42,7 @@
     "shells-and-page-layouts": "1.0.0",
     "single-chokepoint-per-fact": "1.0.2",
     "testing": "1.1.0",
-    "there-is-always-a-way-in": "1.0.0",
+    "there-is-always-a-way-in": "1.0.1",
     "url-paths-are-a-tree": "1.1.2",
     "versions-say-what-they-promise": "1.0.1",
     "watched-dependencies": "1.0.0",
@@ -51,9 +51,9 @@
   "changed": [
     {
       "name": "there-is-always-a-way-in",
-      "from": null,
-      "to": "1.0.0",
-      "description": "A new principle in the operations family, There Is Always a Way In - a way in for the worst day that is written down, does not need what it repairs, is prepared beforehand, is opened by a person each time, ends by itself and is tried."
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The check of the page also fails when the time between two tries is not a number, and the guide for keys that end says what the check is."
     }
   ]
 }
