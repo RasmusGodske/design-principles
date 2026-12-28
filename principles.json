@@ -1,5 +1,5 @@
 {
-  "version": "8.2.0",
+  "version": "8.3.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -9,6 +9,7 @@
     "data-minimization": "1.1.0",
     "data-view": "1.1.2",
     "decide-once": "1.0.0",
+    "declared-and-reviewed": "1.0.0",
     "deep-modules": "3.0.1",
     "detachable-domain": "1.0.2",
     "deterministic-tests": "1.0.2",
@@ -45,10 +46,10 @@
   },
   "changed": [
     {
-      "name": "known-stakes",
+      "name": "declared-and-reviewed",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle in the operations family, Known Stakes - every system says in writing how long it may be down and how much recent data it may lose, and a check holds that against what the platform under it delivers."
+      "description": "A new principle in the operations family, Declared and Reviewed - what runs is what the repository says, one automatic process brings it into place, a change gets in only as a reviewed merge, and what differs is put back or found."
     }
   ]
 }
