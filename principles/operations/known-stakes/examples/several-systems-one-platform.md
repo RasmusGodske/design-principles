@@ -35,7 +35,7 @@ Text messages are a convenience: without them, bookings still work.
 ```
 ---
 system: lunch-list
-may-be-down: 1 week
+may-be-down: 1w
 may-lose: everything
 relied-on-by: whoever eats lunch
 code: built in an afternoon
@@ -53,9 +53,11 @@ If it is gone, people ask the kitchen. It is not backed up, on purpose.
 ---
 platform: shared
 servers: 3
-back-after-one-server-dies: 2m    last tried: May
-back-after-losing-everything: 3h  last tried: March
-backed-up: every minute, to another provider
+back-after-one-server-dies: 2m
+one-server-tried: 2 May
+back-after-losing-everything: 3h
+everything-tried: 10 March
+backed-up-every: 1m
 owner: Jonas
 look-again: in a year
 ---
@@ -69,8 +71,8 @@ The door display shows guests which room to go to. When it is dark for more than
 ---
 system: door-display
 may-be-down: 1h
-may-be-down-if-all-is-lost: 1 day
-may-lose: 1 day
+may-be-down-if-all-is-lost: 1d
+may-lose: 1d
 owner: Ida
 look-again: in a year
 ---

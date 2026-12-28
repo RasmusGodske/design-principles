@@ -59,7 +59,7 @@ lunch-list
   may lose         everything
 ```
 
-Both fit. If the platform goes down to one server and takes a day to rebuild, the check fails on that change and names both sides: "booking may be down 4 hours, the platform takes 24". The lunch list still fits.
+Both fit. If the platform goes down to one server and takes a day to rebuild, the check fails on that change and names both sides: "booking may be down 4 hours, the platform takes 24 hours". The lunch list still fits.
 
 [These files written out, with a third system, and what the check says](examples/several-systems-one-platform.md).
 

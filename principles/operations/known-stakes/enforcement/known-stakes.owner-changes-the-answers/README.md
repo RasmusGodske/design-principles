@@ -6,7 +6,7 @@ description: What a mechanical check of the rule known-stakes.owner-changes-the-
 
 # known-stakes.owner-changes-the-answers
 
-A named person owns the answers and is the only one who changes them.
+The answers are changed only by the person the stakes file names as their owner.
 
 ## What it checks
 

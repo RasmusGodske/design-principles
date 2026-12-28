@@ -1,16 +1,36 @@
 ---
 type: lookup-reference
-title: 'known-stakes.platform-says-what-it-delivers in Script: not written yet'
-description: 'No check of this rule has been built and proven in Script yet; the idea only.'
-status: not-written-yet
+title: known-stakes.platform-says-what-it-delivers in Script
+description: Read three numbers and two days from the platform's file, and fail on a missing number or an old trial.
+status: written
 ---
 
 # known-stakes.platform-says-what-it-delivers in Script
 
-## The idea
+## Approaches
 
-Read the platform's file, fail on a missing number, and fail on a trial older than the file allows.
+### The same script reads the platform's file first
 
-## Not written yet
+**When to pick it.** Always together with the comparison: it reads the same file.
 
-No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).
+**Trade-offs.** The day is written by a person, so the check proves that somebody claims to have tried it. If the trial runs by itself, let it write the day and the time it took, and the claim becomes a measurement.
+
+**Sketch.**
+
+```js
+const platform = answersAtTheTopOf('platform/stakes.md');
+const numbers = ['back-after-one-server-dies', 'back-after-losing-everything', 'backed-up-every'];
+for (const key of numbers) {
+  if (minutes(platform[key]) === null) fail(`the platform: "${key}" is not a number: ${platform[key]}`);
+}
+for (const key of ['one-server-tried', 'everything-tried']) {
+  const days = daysSince(platform[key]);
+  if (Number.isNaN(days)) fail(`the platform: "${key}" is not a date, so its number is a guess`);
+  else if (days > 180) fail(`the platform: "${key}" is more than 180 days ago`);
+}
+```
+
+## Pitfalls
+
+- An old trial starts failing on a day when nobody changed anything, and then it stops whichever pull request comes first. Run this part on a schedule too, and tell the owner some weeks before.
+- Give the check the day as an input, or its own tests start failing with time.

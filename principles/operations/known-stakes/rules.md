@@ -19,7 +19,7 @@ A system is anything that runs and that somebody could miss. A platform is what 
 - `known-stakes.compared-when-either-changes`: The comparison runs when either file changes, the system's or the platform's.
   Applies when: several systems run on one shared platform.
 - `known-stakes.no-more-than-it-depends-on`: A system promises no more than the outside services it cannot work without.
-- `known-stakes.owner-changes-the-answers`: A named person owns the answers and is the only one who changes them.
+- `known-stakes.owner-changes-the-answers`: The answers are changed only by the person the stakes file names as their owner.
 - `known-stakes.looked-at-again`: The stakes file names the day it is looked at again.
 
 ## Retired

@@ -24,4 +24,4 @@ A repository that covers Any Moment Can Be Restored can now point at its stakes 
 
 ## How to enforce
 
-`known-stakes.two-answers-in-writing` and `known-stakes.platform-meets-the-most-demanding` are the two to start with, and one script can hold both. `known-stakes.kept-where-it-is-run` needs review. The enforcement pages give the ideas; no guide is written yet.
+`known-stakes.two-answers-in-writing` and `known-stakes.platform-meets-the-most-demanding` are the two to start with, and one script can hold both. `known-stakes.kept-where-it-is-run` needs review. There is a guide with a sketch of one script for `known-stakes.two-answers-in-writing`, `known-stakes.platform-says-what-it-delivers` and `known-stakes.platform-meets-the-most-demanding`; the script was built and seen failing on the example's files. The other pages give the ideas only.

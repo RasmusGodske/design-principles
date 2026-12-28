@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-A reviewer looks at where the file is. The check above, which looks for the files beside what is declared to run, finds most cases by itself.
+A reviewer looks at where the file is. The check for `known-stakes.two-answers-in-writing`, which looks for each file beside what is declared to run, finds most cases by itself.
 
 ## Not written yet
 

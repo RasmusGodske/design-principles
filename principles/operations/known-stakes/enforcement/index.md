@@ -8,7 +8,7 @@ description: How each rule of Known Stakes can be checked, sorted into easy to c
 
 These are suggestions, never implementations: each page shows the shape of a check, and a project decides what to build and where to run it.
 
-The files are small and have the same few fields, so one script can hold most of this. What no script can tell is whether the answers are true. That is why a person owns them.
+The files are small and have the same few fields, so one script can hold most of this, and the guides for three of the rules describe one. What no script can tell is whether the answers are true. That is why a person owns them.
 
 ## Easy to check mechanically
 
@@ -16,7 +16,7 @@ The files are small and have the same few fields, so one script can hold most of
 - `known-stakes.platform-says-what-it-delivers`: the platform's file has each number and the day it was last tried.
 - `known-stakes.platform-meets-the-most-demanding`: each system's answers against the platform's numbers.
 - `known-stakes.compared-when-either-changes`: two trial changes, one on each side, are both stopped.
-- `known-stakes.no-more-than-it-depends-on`: the system's answers against the promises listed in the same file.
+- `known-stakes.no-more-than-it-depends-on`: the system's answers against the promises listed in the same file. Whether the list is complete stays a question for the reviewer.
 - `known-stakes.owner-changes-the-answers`: the file names a person, whose approval a change to it needs.
 - `known-stakes.looked-at-again`: a date is there, and somebody is told when it has passed.
 

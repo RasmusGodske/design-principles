@@ -1,16 +1,46 @@
 ---
 type: lookup-reference
-title: 'known-stakes.two-answers-in-writing in Script: not written yet'
-description: 'No check of this rule has been built and proven in Script yet; the idea only.'
-status: not-written-yet
+title: known-stakes.two-answers-in-writing in Script
+description: Walk the folders of what is declared to run, and read two answers from the stakes file in each.
+status: written
 ---
 
 # known-stakes.two-answers-in-writing in Script
 
-## The idea
+## Approaches
 
-Go through the systems that are declared to run, look for a stakes file for each, and fail on a missing file, a missing field, or a value that is neither a length of time nor "everything".
+### One script over the folders of what runs
 
-## Not written yet
+**When to pick it.** One folder holds one folder per system, as a deployment repository usually does. It needs nothing but the files, so it runs in seconds in every pull request.
 
-No check of this shape has been built and proven in Script yet, so there is no guide to copy, and the idea above is untested. When one is built and proven, replace this page with the full shape (see the writing guide: approaches, each with when to pick it, its trade-offs and a short sketch, then the pitfalls learned).
+**Trade-offs.** It knows about the systems that have a folder. Something started by hand is not seen, and finding that is the work of a check on the running platform.
+
+**Sketch.**
+
+```js
+const MINUTES = { m: 1, h: 60, d: 1440, w: 10080 };
+function minutes(answer) {
+  if (answer === 'everything') return Infinity;
+  if (answer === 'nothing') return 0;
+  const m = /^(\d+)\s*([mhdw])$/.exec(answer ?? '');
+  return m ? Number(m[1]) * MINUTES[m[2]] : null;
+}
+
+const systems = foldersIn('systems');
+if (systems.length === 0) fail('no systems found: is that the right folder?');
+for (const name of systems) {
+  const file = `systems/${name}/stakes.md`;
+  if (!exists(file)) { fail(`${name}: runs here and has no stakes.md`); continue; }
+  const said = answersAtTheTopOf(file);
+  for (const key of ['may-be-down', 'may-lose']) {
+    if (minutes(said[key]) === null) fail(`${name}: "${key}" is not an answer: ${said[key]}`);
+  }
+}
+```
+
+## Pitfalls
+
+- Start from the folders of what runs, not from the stakes files. A search for the files finds every system except the ones without a file.
+- No systems found is a failure. A renamed folder otherwise turns the check green for good.
+- A line at the top that cannot be read must stop the check. Skipped in silence, a misspelt field reads as a missing one, or worse, as an older one.
+- Say in the message which forms are accepted. Whoever reads it is writing the file for the first time.

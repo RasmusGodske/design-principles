@@ -15,3 +15,15 @@ Every system that runs has a stakes file, and both answers in it are filled in w
 ## Why
 
 Unanswered questions are answered anyway, by whoever builds the thing, and found out on the day it is down.
+
+## A breach, and the known exceptions
+
+A folder of a system that is declared to run, without a stakes file beside it. A file with one answer. An answer such as "always", which cannot be compared with anything. "Everything" and "nothing" are answers and pass.
+
+## The baseline
+
+Systems that ran before the rule are listed once, by name. A new system without a file fails, and so does a name left on the list after its file was written. Writing the file takes a few minutes, so the list should be empty within days.
+
+## Proving the check works
+
+It must fail for a system folder with no file, for a file where `may-lose` is missing, and for `may-be-down: always up`. It must pass for a file that says `may-lose: everything`. It must also fail when it finds no systems at all, since that means it looked in the wrong place.
