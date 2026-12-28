@@ -43,8 +43,7 @@ done
 
 ```bash
 # exit 0: nothing would change. 1: something would. Above 1: it could not tell.
-flux diff kustomization library --path ./clusters/library --progress-bar=false
-code=$?
+code=0; flux diff kustomization library --path ./clusters/library --progress-bar=false || code=$?
 [ "$code" -le 1 ] || { echo "the difference could not be worked out"; exit 1; }
 ```
 
@@ -52,5 +51,6 @@ code=$?
 
 - A difference shows secret values if the description holds them. If secrets are only named there, and fetched where it runs, there is nothing to leak.
 - Render the packages the systems are made of too. A new version of a package is one changed word in the repository and forty changed objects on the cluster.
+- The first sketch renders one folder for each system, holding what runs. Where a folder holds only pointers to other folders, follow them: rendering the pointers shows a change to a pointer, and nothing of what it leads to.
 - An empty difference and a failed one look the same when errors are swallowed. The side of the pull request must be able to fail.
 - A long difference is not read. Put one line per system above it: what is new, changed and gone.

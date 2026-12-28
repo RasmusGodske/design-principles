@@ -13,7 +13,7 @@ Tried on a small cluster with Flux applying the repository. Other tools that app
 
 ### Tell somebody, and watch for what is switched off
 
-**When to pick it.** Always, beside the first. It is a few lines in the repository.
+**When to pick it.** Always. It is a few lines in the repository, beside what it watches.
 
 **Trade-offs.** The message also comes when a merged change is applied. Send those to a place that is not an alarm, or tell the two apart by whether the revision is new.
 
