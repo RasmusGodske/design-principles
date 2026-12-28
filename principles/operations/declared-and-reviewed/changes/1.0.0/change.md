@@ -22,4 +22,4 @@ Only a repository that adopts the operations family is asked anything.
 
 ## How to enforce
 
-There are guides for `declared-and-reviewed.undescribed-things-are-found`, `declared-and-reviewed.hand-changes-are-put-back` and `declared-and-reviewed.review-shows-the-effect`, each tried on a small cluster and seen failing. Start with the first. `declared-and-reviewed.emergencies-are-written-back` needs review. The other pages give the ideas only.
+There are guides for `declared-and-reviewed.undescribed-things-are-found`, `declared-and-reviewed.hand-changes-are-put-back`, `declared-and-reviewed.differences-are-told` and `declared-and-reviewed.review-shows-the-effect`, each tried on a small cluster and seen failing. Start with the first. `declared-and-reviewed.emergencies-are-written-back` needs review. The other pages give the ideas only.

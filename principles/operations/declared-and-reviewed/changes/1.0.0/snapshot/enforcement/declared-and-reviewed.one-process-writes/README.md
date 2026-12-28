@@ -6,11 +6,11 @@ description: What a mechanical check of the rule declared-and-reviewed.one-proce
 
 # declared-and-reviewed.one-process-writes
 
-One automatic process brings what is described into place, and nothing else writes to the running system.
+Only one automatic process can write to the running system.
 
 ## What it checks
 
-The list of who may change something on the running system holds one name that is not a person.
+The list of who may change something on the running system holds the one process, and the parts of the system that manage what runs for it. No person is on it, and no build.
 
 ## Why
 

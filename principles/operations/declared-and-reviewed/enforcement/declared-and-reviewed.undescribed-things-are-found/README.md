@@ -6,7 +6,7 @@ description: What a mechanical check of the rule declared-and-reviewed.undescrib
 
 # declared-and-reviewed.undescribed-things-are-found
 
-A running thing that nobody described is found, and somebody is told.
+A look on a schedule finds every running thing that nobody described.
 
 ## What it checks
 

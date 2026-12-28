@@ -13,7 +13,8 @@ Some of these checks need to see the running system, and some only the repositor
 ## Easy to check mechanically
 
 - `declared-and-reviewed.review-shows-the-effect`: the pull request carries what would change, worked out from the repository before and after.
-- `declared-and-reviewed.hand-changes-are-put-back`: a described thing is changed on purpose, and must be back within minutes, with a message.
+- `declared-and-reviewed.hand-changes-are-put-back`: a described thing is changed on purpose, and must be back within minutes.
+- `declared-and-reviewed.differences-are-told`: a change by hand, and one that cannot be put back, each lead to a message.
 - `declared-and-reviewed.undescribed-things-are-found`: everything that runs, less what the process says it made.
 - `declared-and-reviewed.others-only-read`: an attempt to change something with everyday access is refused.
 - `declared-and-reviewed.one-process-writes`: who may change the running system, held against a list of one.

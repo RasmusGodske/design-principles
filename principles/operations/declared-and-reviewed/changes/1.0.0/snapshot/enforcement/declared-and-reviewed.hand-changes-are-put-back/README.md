@@ -6,11 +6,11 @@ description: What a mechanical check of the rule declared-and-reviewed.hand-chan
 
 # declared-and-reviewed.hand-changes-are-put-back
 
-A described thing that was changed by hand is put back, and somebody is told.
+A described thing that was changed by hand is put back.
 
 ## What it checks
 
-A described thing made for the test is changed by hand and another is deleted. Both must be as described again within the time the process looks, and a message about it must arrive.
+A described thing made for the test is changed by hand and another is deleted. Both must be as described again within the time the process looks.
 
 ## Why
 
@@ -18,7 +18,7 @@ The process may be switched off, stuck, or blind to one kind of change, and whoe
 
 ## A breach, and the known exceptions
 
-The change is still there after two rounds, or it is gone and nobody was told. A system that is left alone during an emergency is an exception for as long as the emergency lasts.
+The change is still there after two rounds. A system that is left alone during an emergency is an exception for as long as the emergency lasts.
 
 ## The baseline
 
