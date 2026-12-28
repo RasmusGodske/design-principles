@@ -21,4 +21,4 @@ Only a repository that adopts the operations family is asked anything.
 
 ## How to enforce
 
-There are guides for `every-secret-has-its-place.never-readable-in-a-repository`, `every-secret-has-its-place.made-inside-when-nobody-needs-it`, `every-secret-has-its-place.each-system-opens-only-its-own`, `every-secret-has-its-place.only-the-first-key-by-hand` and `every-secret-has-its-place.works-while-the-store-is-away`, tried on a small cluster. `every-secret-has-its-place.can-be-opened-when-needed-back` needs review. The other pages give the ideas only.
+There are guides for `every-secret-has-its-place.never-readable-in-a-repository`, `every-secret-has-its-place.made-inside-when-nobody-needs-it`, `every-secret-has-its-place.each-system-opens-only-its-own`, `every-secret-has-its-place.only-the-first-key-by-hand` and `every-secret-has-its-place.works-while-the-store-is-away`, all tried: the first on small files, the others on a small cluster. `every-secret-has-its-place.can-be-opened-when-needed-back` needs review. The other pages give the ideas only.
