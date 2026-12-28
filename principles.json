@@ -1,9 +1,9 @@
 {
-  "version": "8.5.0",
+  "version": "8.6.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
-    "anything-can-be-rebuilt": "1.0.0",
+    "anything-can-be-rebuilt": "1.0.1",
     "component-packages": "1.0.3",
     "concept-families": "1.0.3",
     "config-and-record": "1.0.2",
@@ -18,6 +18,7 @@
     "documentation-placement": "1.1.3",
     "every-action-answers": "1.0.1",
     "every-action-through-a-service": "3.0.0",
+    "every-secret-has-its-place": "1.0.0",
     "every-state-is-designed": "1.0.1",
     "explicit-events": "1.1.0",
     "explicit-names": "1.0.2",
@@ -49,9 +50,15 @@
   "changed": [
     {
       "name": "anything-can-be-rebuilt",
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The ninth rule reads the same in the principle as in its key, and a sketch says which commands are stand-ins."
+    },
+    {
+      "name": "every-secret-has-its-place",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle in the operations family, Anything Can Be Rebuilt - the platform and every system on it can be built again on empty servers from the repository, the store of secrets and the copies of the data, and that is rehearsed and timed."
+      "description": "A new principle in the operations family, Every Secret Has Its Place - a secret nobody needs to know is made inside the running system, one that may be needed back lies where a person can open it, and each system can open only its own."
     }
   ]
 }

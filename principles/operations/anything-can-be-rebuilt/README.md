@@ -43,7 +43,7 @@ After losing everything, both are needed: first what runs, and then the data put
 
 7. **The whole rebuild is rehearsed on a schedule.** How often follows the stakes: every month for what people's money depends on, twice a year for most.
 8. **A rehearsal happens in an empty place that cannot reach what is in use.** A rebuild that finds its way to the real database, or tells the world its new address, is an accident with good intentions.
-9. **The time the rehearsal took is the time the platform promises.** Not the time somebody hoped for. When it grows past what the systems were promised, that is a finding like any other.
+9. **The platform promises no shorter time than its last rehearsal took.** Not the time somebody hoped for. When it grows past what the systems were promised, that is a finding like any other.
 
 ## An example
 

@@ -47,6 +47,7 @@ took=$(( (SECONDS - start + 59) / 60 )); echo "took $took minutes, allowed $allo
 **Sketch.**
 
 ```bash
+# order-servers and restore-newest stand for your own; no such tools exist
 # instead of kind, in an account of its own:
 order-servers --from clusters/platform/servers.yaml --account rehearsal
 # and before the check, for each system that has data:
