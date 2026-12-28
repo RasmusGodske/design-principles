@@ -21,7 +21,7 @@ They are answered in plain words and with a number: an hour, a day, a week; noth
 
 **Any answer is allowed, as long as it is written down.** "It may lose everything, it only holds sign-ins, so everybody signs in again" means no backups at all, and that is a decision, not a gap. A spare-time project and a system people's wages depend on answer the same two questions.
 
-The answers count for whatever goes wrong, also losing everything at once. A system that can wait longer in that rare case says so with a second pair of numbers, marked as such.
+The answers count for whatever goes wrong, also losing everything at once. That is rare, and takes far longer to come back from than one dead server. So a system may give a second, longer time for that case alone: "an hour, or a day if everything is lost". A system that says nothing about it means its one answer for both.
 
 ## The rules
 
@@ -61,7 +61,7 @@ lunch-list
 
 Both fit. If the platform goes down to one server and takes a day to rebuild, the check fails on that change and names both sides: "booking may be down 4 hours, the platform takes 24". The lunch list still fits.
 
-[The same two files written out, and what the check says](examples/two-systems-one-platform.md).
+[These files written out, with a third system, and what the check says](examples/several-systems-one-platform.md).
 
 ## What follows from the answers
 

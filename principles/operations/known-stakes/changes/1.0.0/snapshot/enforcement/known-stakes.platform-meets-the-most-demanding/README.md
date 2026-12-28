@@ -10,7 +10,7 @@ No system asks for more than the platform under it delivers.
 
 ## What it checks
 
-For every system on the platform, its two answers are compared with what the platform delivers. A failure names both sides and both numbers.
+For every system on the platform, its two answers are compared with what the platform delivers, both when one server dies and when everything is lost. Where the system gives a longer time for losing everything, that time is used for that case. A failure names both sides and both numbers.
 
 ## Why
 
