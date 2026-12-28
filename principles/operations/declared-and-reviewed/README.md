@@ -21,13 +21,14 @@ Nothing was done badly. The change was right. It was only made in the one place 
 ## The rules
 
 1. **Everything that runs is described in a repository.** The systems, and also what they stand on: servers, networks, access, the alarms.
-2. **One automatic process brings what is described into place.** Not one process and a few people. When two write, nobody knows which was last.
+2. **Only one automatic process can write to the running system.** It brings what is described into place. Not one process and a few people. When two write, nobody knows which was last.
 3. **A change gets in only by being merged, and somebody other than its author has reviewed it.** Who that must be, a person, an agent, two people, follows the stakes.
 4. **The review shows what the change does to the running system.** Three changed words in a shared file can touch nine systems, and the words alone do not say so.
 5. **People and agents have access that can only read.** Access to change something is given for one emergency and a short time.
-6. **A described thing that was changed by hand is put back, and somebody is told.**
-7. **A thing nobody described is found, and somebody is told.** It is not deleted by itself. It may be what keeps the system alive tonight.
-8. **What was changed by hand in an emergency is written into the repository the same day.** Otherwise rule 6 undoes the repair, or the next rebuild does.
+6. **A described thing that was changed by hand is put back.**
+7. **A thing nobody described is found, by a look on a schedule.** It is not deleted by itself. It may be what keeps the system alive tonight.
+8. **Somebody is told of every difference**, of what was put back, of what was found, and above all of what could not be put back.
+9. **What was changed by hand in an emergency is written into the repository the same day.** Otherwise rule 6 undoes the repair, or the next rebuild does.
 
 ## Two kinds of difference
 

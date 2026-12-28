@@ -1,5 +1,5 @@
 {
-  "version": "8.3.0",
+  "version": "8.4.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -9,7 +9,7 @@
     "data-minimization": "1.1.0",
     "data-view": "1.1.2",
     "decide-once": "1.0.0",
-    "declared-and-reviewed": "1.0.0",
+    "declared-and-reviewed": "1.0.1",
     "deep-modules": "3.0.1",
     "detachable-domain": "1.0.2",
     "deterministic-tests": "1.0.2",
@@ -20,6 +20,7 @@
     "every-state-is-designed": "1.0.1",
     "explicit-events": "1.1.0",
     "explicit-names": "1.0.2",
+    "failures-stay-contained": "1.0.0",
     "framework-and-implementation": "1.0.2",
     "group-by-meaning": "1.0.1",
     "known-stakes": "1.0.0",
@@ -47,9 +48,15 @@
   "changed": [
     {
       "name": "declared-and-reviewed",
+      "from": "1.0.0",
+      "to": "1.0.1",
+      "description": "The principle's own list of rules matches its keys, and two sketches are clearer."
+    },
+    {
+      "name": "failures-stay-contained",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle in the operations family, Declared and Reviewed - what runs is what the repository says, one automatic process brings it into place, a change gets in only as a reviewed merge, and what differs is put back or found."
+      "description": "A new principle in the operations family, Failures Stay Contained - each system runs in a space of its own with walls that keep it from reaching or starving the others, the walls come with the space, and a test tries them on a schedule."
     }
   ]
 }
