@@ -1,8 +1,9 @@
 {
-  "version": "8.4.0",
+  "version": "8.5.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
+    "anything-can-be-rebuilt": "1.0.0",
     "component-packages": "1.0.3",
     "concept-families": "1.0.3",
     "config-and-record": "1.0.2",
@@ -47,16 +48,10 @@
   },
   "changed": [
     {
-      "name": "declared-and-reviewed",
-      "from": "1.0.0",
-      "to": "1.0.1",
-      "description": "The principle's own list of rules matches its keys, and two sketches are clearer."
-    },
-    {
-      "name": "failures-stay-contained",
+      "name": "anything-can-be-rebuilt",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle in the operations family, Failures Stay Contained - each system runs in a space of its own with walls that keep it from reaching or starving the others, the walls come with the space, and a test tries them on a schedule."
+      "description": "A new principle in the operations family, Anything Can Be Rebuilt - the platform and every system on it can be built again on empty servers from the repository, the store of secrets and the copies of the data, and that is rehearsed and timed."
     }
   ]
 }
