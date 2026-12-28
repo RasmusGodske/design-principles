@@ -53,6 +53,6 @@ talosctl config new "$HOME/.way-in/talosconfig" --roles os:admin --crt-ttl 2h
 ## Pitfalls
 
 - **The cluster agrees to a key that lasts a year** when one asks for it: 9000 hours were accepted without a word. The limit must be in the script, or in the settings of the API server (`--service-account-max-token-expiration`).
-- It does not make a key for less than ten minutes.
+- It does not make a key for less than ten minutes, and goes on accepting one for about a minute after its time.
 - After the account was deleted, its key still worked for some seconds. It was refused after eleven.
 - The ordinary admin file of a cluster holds a certificate that lasts for a year and cannot be taken back one by one. It is the one never to hand out.

@@ -70,6 +70,7 @@ At the top the answers, which [a small check](../../enforcement/there-is-always-
 ---
 who-may-open-it: Jonas, and Ida when he is away
 keys-are-kept: the store, area "way in"
+let-in: whoever opened it, and an agent on the day
 open-to: the one address it was opened for
 shut-by: a job after six hours, and the script when it ends
 ends-after: four hours

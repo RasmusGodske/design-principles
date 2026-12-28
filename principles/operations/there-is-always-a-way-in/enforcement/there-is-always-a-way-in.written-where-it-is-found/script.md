@@ -20,10 +20,11 @@ Tried on a page with all its answers, one with an answer missing, one that said 
 **Sketch.**
 
 ```js
-// node way-in-check.mjs way-in.md
+import { readFileSync } from 'node:fs';                     // node way-in-check.mjs way-in.md
 const QUESTIONS = {
   'who-may-open-it': 'who may open it',       'keys-are-kept': 'where the keys are kept',
-  'open-to': 'who can reach it when open',    'shut-by': 'what shuts it again',
+  'let-in': 'who may be let in, an agent too?', 'open-to': 'how exposed it is',
+  'shut-by': 'what shuts it again',
   'ends-after': 'how long a key lasts',       'also-needs': 'what else it needs, and if that is away',
   'tried-every': 'how often it is tried, in days',
 };

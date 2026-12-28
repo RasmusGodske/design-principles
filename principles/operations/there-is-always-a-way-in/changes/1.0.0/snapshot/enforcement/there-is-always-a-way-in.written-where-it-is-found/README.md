@@ -10,7 +10,7 @@ The way in is written down where it is found when everything is down.
 
 ## What it checks
 
-There is a page about the way in. It has an answer to each of the questions in the principle: who may open it, where the keys are kept, how exposed it is, what shuts it, how long a key lasts, what else it needs, how often it is tried. It lies in the repository or another place that does not run on the system.
+There is a page about the way in. It has an answer to each of the seven questions in the principle: how exposed the way in is, who may open it, who may be let in, how long that lasts, what shuts it, what else it needs, and how often it is tried. The check asks for one thing more, where the keys are kept. It lies in the repository or another place that does not run on the system.
 
 ## Why
 
