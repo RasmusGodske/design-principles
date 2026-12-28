@@ -1,5 +1,5 @@
 {
-  "version": "8.6.0",
+  "version": "8.7.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -42,6 +42,7 @@
     "shells-and-page-layouts": "1.0.0",
     "single-chokepoint-per-fact": "1.0.2",
     "testing": "1.1.0",
+    "there-is-always-a-way-in": "1.0.0",
     "url-paths-are-a-tree": "1.1.2",
     "versions-say-what-they-promise": "1.0.1",
     "watched-dependencies": "1.0.0",
@@ -49,16 +50,10 @@
   },
   "changed": [
     {
-      "name": "anything-can-be-rebuilt",
-      "from": "1.0.0",
-      "to": "1.0.1",
-      "description": "The ninth rule reads the same in the principle as in its key, and a sketch says which commands are stand-ins."
-    },
-    {
-      "name": "every-secret-has-its-place",
+      "name": "there-is-always-a-way-in",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle in the operations family, Every Secret Has Its Place - a secret nobody needs to know is made inside the running system, one that may be needed back lies where a person can open it, and each system can open only its own."
+      "description": "A new principle in the operations family, There Is Always a Way In - a way in for the worst day that is written down, does not need what it repairs, is prepared beforehand, is opened by a person each time, ends by itself and is tried."
     }
   ]
 }
