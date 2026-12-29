@@ -18,7 +18,7 @@ The principles come in **families**, one folder each, side by side in one folder
 |---|---|---|---|
 | **code** | How software is shaped: modules, data, identity, who may do what, tests, versions, personal data | [code/README.md](./code/README.md) | 24 |
 | **ux** | What a person sees and does on a page: purpose, grouping, states, feedback, preventing mistakes, the frame around it, choices made once, consistency | [ux/README.md](./ux/README.md) | 8 |
-| **operations** | How applications are run: how much is at stake, hosting, data and recovery, access, isolation | [operations/README.md](./operations/README.md) | 9 |
+| **operations** | How applications are run: how much is at stake, hosting, data and recovery, access, isolation | [operations/README.md](./operations/README.md) | 10 |
 | **shared** | Any repository, whatever it holds: secrets, dependencies, noticing failures, working agreements, documentation | [shared/README.md](./shared/README.md) | 6 |
 
 A repository that says nothing about families adopts `code`, `ux` and `shared`. How a repository says which families it adopts is in the coverage format (a document of the package).
