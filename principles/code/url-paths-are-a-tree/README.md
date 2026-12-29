@@ -74,3 +74,4 @@ Most rules can be checked against the application's registered routes: every rou
 - **One obvious place** gives the file tree one place per thing; this gives the URL tree the same property.
 - **Deep modules** keeps middleware definitions in modules but their application in the route barrels.
 - **Acting on behalf** decides what a signed-in actor may do, and resolves the actor once at a junction; this decides who may reach a path at all.
+- [**Nothing Is Exposed by Accident**](../../operations/nothing-is-exposed-by-accident/README.md) is the same thought one level out: which systems can be reached at all, from where, and who is checked before a request gets as far as the application.

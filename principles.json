@@ -1,5 +1,5 @@
 {
-  "version": "8.8.0",
+  "version": "8.9.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -30,6 +30,7 @@
     "logs-answer-questions": "1.0.0",
     "mistakes-are-hard-to-make": "1.0.2",
     "nothing-fails-silently": "1.1.1",
+    "nothing-is-exposed-by-accident": "1.0.0",
     "operators-can-look": "1.0.1",
     "page-purpose": "1.0.2",
     "personal-data-has-a-purpose": "1.0.1",
@@ -44,17 +45,23 @@
     "single-chokepoint-per-fact": "1.0.2",
     "testing": "1.1.0",
     "there-is-always-a-way-in": "1.0.1",
-    "url-paths-are-a-tree": "1.1.2",
+    "url-paths-are-a-tree": "1.1.3",
     "versions-say-what-they-promise": "1.0.1",
     "watched-dependencies": "1.0.0",
     "working-agreements": "2.0.1"
   },
   "changed": [
     {
-      "name": "dont-trust-your-host",
+      "name": "nothing-is-exposed-by-accident",
       "from": null,
       "to": "1.0.0",
-      "description": "A new principle in the operations family, Don't Trust Your Host - whoever has the machines does not thereby have the data, so disks, copies and traffic are encrypted, each end proves who it is, the inside is no permission, and what the host can still read is written down."
+      "description": "A new principle in the operations family, Nothing Is Exposed by Accident - every way into a system is written down as an entrance that says from where and who is checked, what is not written down is shut, public is a choice a person approved, and every request inside has a name."
+    },
+    {
+      "name": "url-paths-are-a-tree",
+      "from": "1.1.2",
+      "to": "1.1.3",
+      "description": "How it relates now points to the operations principle that says the same about whole systems."
     }
   ]
 }
