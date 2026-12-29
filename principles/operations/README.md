@@ -21,6 +21,7 @@ A project adopts this family by name (see the coverage format); a project that s
 | **Failures Stay Contained** | Each system runs in a space of its own; it can neither reach the others nor take what they need, and the walls are tried on a schedule. | What one system can do to *another* | [failures-stay-contained/](./failures-stay-contained/README.md) |
 | **Anything Can Be Rebuilt** | What runs can be built again on empty servers from the repository, the store of secrets and the copies of the data, and that is rehearsed and timed. | Whether *what runs* comes back after everything is lost | [anything-can-be-rebuilt/](./anything-can-be-rebuilt/README.md) |
 | **Every Secret Has Its Place** | A secret nobody needs to know is made inside and stays there; one that may be needed back lies where a person can open it, and each system opens only its own. | Where the secrets of a running system *are kept*, and who can open them | [every-secret-has-its-place/](./every-secret-has-its-place/README.md) |
+| **Don't Trust Your Host** | Whoever has the machines does not thereby have the data: disks, copies and traffic are encrypted, the inside is no permission, and what the host can still read is written down. | What the host, or whoever gets into it, can *read* | [dont-trust-your-host/](./dont-trust-your-host/README.md) |
 | **Any Moment Can Be Restored** | Every change is shipped off-site; a restore builds a new database next to the damaged one, and the app opens only when a written check has passed. | Whether damaged data can be *brought back*, and how one knows it worked | [any-moment-can-be-restored/](./any-moment-can-be-restored/README.md) |
 | **There Is Always a Way In** | On the worst day somebody can get in and repair it: written down, prepared, opened by a person, ending by itself, and shut the rest of the year. | Who gets in when *nothing else works*, and what must be decided about it beforehand | [there-is-always-a-way-in/](./there-is-always-a-way-in/README.md) |
 | **Operators Can Look** | The people and agents who run a system see its state, logs and metrics without asking, and cannot change anything with that access. | Who may *see* the running system, and what they see | [operators-can-look/](./operators-can-look/README.md) |
@@ -34,6 +35,7 @@ A project adopts this family by name (see the coverage format); a project that s
 | Putting several systems on the same servers, letting one system call another, or deciding what they share | Failures Stay Contained |
 | Setting up a platform, moving a system to another place, or asking how long it takes to come back after losing everything | Anything Can Be Rebuilt |
 | Giving a running system a password or a key, or choosing where secrets are kept | Every Secret Has Its Place |
+| Choosing where a system runs, setting up its disks, backups or network, or hearing that a network is private and therefore safe | Don't Trust Your Host |
 | Setting up a system or a platform, deciding who holds its highest keys, or standing outside something that is down | There Is Always a Way In |
 | Setting up backups, writing or using a restore, or standing before damaged or deleted data | Any Moment Can Be Restored |
 | Deciding what a developer or an agent may see of a running system, or giving one access to it | Operators Can Look |
@@ -45,6 +47,7 @@ A project adopts this family by name (see the coverage format); a project that s
 - **Failures Stay Contained** is what lets a system with low stakes live beside one with high stakes. Its walls are described and put back like everything else, by declared-and-reviewed.
 - **Anything Can Be Rebuilt** proves that declared-and-reviewed holds, and gives known-stakes the number a platform promises. It is about what runs; any-moment-can-be-restored is about the data.
 - **Every Secret Has Its Place** continues the walls of failures-stay-contained into the store, and keeps the keys without which restored data cannot be read.
+- **Don't Trust Your Host** keeps every system from what it stands on, as failures-stay-contained keeps them from each other. Its keys lie where every-secret-has-its-place says, and a rebuild shows that they can be found.
 - **Any Moment Can Be Restored** leans on one principle of the code family: the app must be able to stand still (safe-maintenance-mode). It is the last way back; retire-dont-erase, in the same family, is the first.
 - **There Is Always a Way In** is the other kind of access than operators-can-look: rare, able to change things, and shut otherwise. What is done with it is written back, as declared-and-reviewed asks.
 - **Operators Can Look** is how one finds out that a restore is needed. It gives no way to change anything, so the restore itself is another kind of access.

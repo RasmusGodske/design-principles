@@ -1,5 +1,5 @@
 {
-  "version": "8.7.1",
+  "version": "8.8.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -16,6 +16,7 @@
     "deterministic-tests": "1.0.2",
     "discoverable-knowledge": "2.0.0",
     "documentation-placement": "1.1.3",
+    "dont-trust-your-host": "1.0.0",
     "every-action-answers": "1.0.1",
     "every-action-through-a-service": "3.0.0",
     "every-secret-has-its-place": "1.0.0",
@@ -50,10 +51,10 @@
   },
   "changed": [
     {
-      "name": "there-is-always-a-way-in",
-      "from": "1.0.0",
-      "to": "1.0.1",
-      "description": "The check of the page also fails when the time between two tries is not a number, and the guide for keys that end says what the check is."
+      "name": "dont-trust-your-host",
+      "from": null,
+      "to": "1.0.0",
+      "description": "A new principle in the operations family, Don't Trust Your Host - whoever has the machines does not thereby have the data, so disks, copies and traffic are encrypted, each end proves who it is, the inside is no permission, and what the host can still read is written down."
     }
   ]
 }
