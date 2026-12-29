@@ -9,7 +9,7 @@ status: not-written-yet
 
 ## The idea
 
-Read a day of the log of the doors and count the requests at guarded entrances that have no name; there should be none. List the accounts of systems, and look for one that is used from more than one place.
+Read a day of the log of the doors and count the requests at guarded entrances that have no name; there should be none.
 
 ## Not written yet
 

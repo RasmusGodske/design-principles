@@ -22,6 +22,7 @@ These are suggestions, never implementations: each page shows the shape of a che
 
 - `nothing-is-exposed-by-accident.check-stands-in-front`: if the system had a fault in its own sign-in, what could a stranger reach?
 - `nothing-is-exposed-by-accident.every-request-has-a-name`: pick a change from last week: who made it, seen from the log alone?
+- `nothing-is-exposed-by-accident.systems-have-own-accounts`: whose name is in the log when one system calls another?
 - `nothing-is-exposed-by-accident.one-source-of-names`: take a test person out: which doors still open, and for how long?
 - `nothing-is-exposed-by-accident.safe-is-easiest`: give an agent that knows nothing the task of adding a system: which way does it take?
 

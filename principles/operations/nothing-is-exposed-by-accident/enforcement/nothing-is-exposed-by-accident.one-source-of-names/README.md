@@ -6,11 +6,11 @@ description: The question a reviewer asks about the rule nothing-is-exposed-by-a
 
 # nothing-is-exposed-by-accident.one-source-of-names
 
-All checks that the platform makes ask one source who somebody is.
+All entrances meant for the same people ask one source who somebody is.
 
 ## What it checks
 
-Is there one place where somebody is taken out? A person made for the test is signed in everywhere, is taken out there, and tries every guarded entrance again. How long does it take until all of them are shut?
+For each group of people, those who run the platform and those who use it: is there one place where somebody is taken out? A person made for the test is signed in everywhere, is taken out there, and tries every guarded entrance again. How long does it take until all of them are shut?
 
 ## Why
 

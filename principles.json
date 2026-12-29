@@ -1,5 +1,5 @@
 {
-  "version": "8.9.0",
+  "version": "8.10.0",
   "principles": {
     "acting-on-behalf": "2.0.0",
     "any-moment-can-be-restored": "1.0.0",
@@ -30,7 +30,7 @@
     "logs-answer-questions": "1.0.0",
     "mistakes-are-hard-to-make": "1.0.2",
     "nothing-fails-silently": "1.1.1",
-    "nothing-is-exposed-by-accident": "1.0.0",
+    "nothing-is-exposed-by-accident": "1.1.0",
     "operators-can-look": "1.0.1",
     "page-purpose": "1.0.2",
     "personal-data-has-a-purpose": "1.0.1",
@@ -53,15 +53,9 @@
   "changed": [
     {
       "name": "nothing-is-exposed-by-accident",
-      "from": null,
-      "to": "1.0.0",
-      "description": "A new principle in the operations family, Nothing Is Exposed by Accident - every way into a system is written down as an entrance that says from where and who is checked, what is not written down is shut, public is a choice a person approved, and every request inside has a name."
-    },
-    {
-      "name": "url-paths-are-a-tree",
-      "from": "1.1.2",
-      "to": "1.1.3",
-      "description": "How it relates now points to the operations principle that says the same about whole systems."
+      "from": "1.0.0",
+      "to": "1.1.0",
+      "description": "A new rule that a system has an account of its own, and one source is now asked for of the entrances meant for the same people, so that those who run a platform can sign in apart from those who use it."
     }
   ]
 }

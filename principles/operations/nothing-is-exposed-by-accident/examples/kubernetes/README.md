@@ -14,6 +14,7 @@ The platform's repository holds them, and only its owner changes them.
 
 | Level | From where | Who is checked | On which door |
 |---|---|---|---|
+| `platform` | the private network | a person who runs the platform, at a sign-in of their own | private |
 | `staff` | the private network | a person who signs in | private |
 | `reading-room` | the library's own address | the screen, with an account of its own | public, with a list of addresses |
 | `public` | anywhere | nobody | public |
@@ -56,7 +57,17 @@ The door asks an identity provider about every request: who is this? Somebody wh
 
 A system that wants to can go further and use the same provider for its own sign-in (OpenID Connect). It then never keeps a password.
 
+## Two sign-ins
+
+Those who run the platform have a sign-in of their own. It is small, comes with the platform, and guards only what one runs the platform with: its screens, and the way in for agents that look at it. The staff never hear of it.
+
+The staff's sign-in is a system on the platform like the others, and is only there when the library wants it. A platform that carries one program with users of its own needs only the first.
+
+It costs one more thing to keep up to date. In return, whoever manages the staff has no power at all in the place that guards the platform.
+
 ## People, groups and systems
+
+This is about the staff's sign-in.
 
 - **In the repository:** which groups there are, which group may reach which system, and the accounts of systems. A change is reviewed.
 - **On a screen:** the people, and who is in which group. Whoever takes on new staff does this, without knowing what a cluster is.

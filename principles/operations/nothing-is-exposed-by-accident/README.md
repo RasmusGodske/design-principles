@@ -47,13 +47,14 @@ www.example.org                    from anywhere               nobody          p
 
 ### Who comes in
 
-6. **The check stands in front of the system and does not rely on it.** A stranger is stopped before the first request reaches it. So a fault in a tool is no way in for strangers, and a program that knows nothing of signing in is guarded like the others.
-7. **Every request that is let in at a guarded entrance has the name of a person or a system.** A system has an account of its own, and never borrows a person's. Then one can see afterwards who did what, and something can be taken away from one without disturbing the rest.
-8. **All checks that the platform makes ask one source who somebody is.** Whoever is taken out there stands outside every guarded door at once. What an application does with users of its own, behind a public entrance, is its own business.
+6. **The check stands in front of the system, independent of it.** A stranger is stopped before the first request reaches it. So a fault in a tool is no way in for strangers, and a program that knows nothing of signing in is guarded like the others.
+7. **Every request that is let in at a guarded entrance has the name of a person or a system.** Then one can see afterwards who did what.
+8. **A system that calls another has an account of its own.** It never borrows a person's, and two systems never share one. So it can be taken away from one without disturbing the rest.
+9. **All entrances meant for the same people ask one source who somebody is.** Whoever is taken out there stands outside all of them at once. Those who run the platform and those who use what runs on it are often not the same people, and then two sources, kept apart, are better than one: whoever manages the users cannot give themselves the keys to the platform. What an application does with users of its own, behind a public entrance, is its own business.
 
 ### So that it is done
 
-9. **A guarded entrance takes less work to make than a public one.** The safe choice is the easiest one. Whoever is in a hurry, person or agent, takes the shortest way, and then that one must be the right one.
+10. **A guarded entrance takes less work to make than a public one.** The safe choice is the easiest one. Whoever is in a hurry, person or agent, takes the shortest way, and then that one must be the right one.
 
 ## Offer a few levels, and let systems choose
 
@@ -72,6 +73,7 @@ Whoever sets a system up, an agent too, **asks the owner these questions, and do
 | Who is checked? | a person who signs in · a system with its account · nobody |
 | Is a part of it different from the rest? | mostly no · one path that a screen shows |
 | Is anything public, and why? | no · yes, because … |
+| Do those who run the platform sign in where its users do? | no, somewhere of their own · yes, we are three people |
 
 ## Red flags
 

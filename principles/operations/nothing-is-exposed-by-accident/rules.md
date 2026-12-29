@@ -15,9 +15,10 @@ An entrance is an address at which a system can be reached: a host name, sometim
 - `nothing-is-exposed-by-accident.says-from-where`: Each entrance says from where it can be reached.
 - `nothing-is-exposed-by-accident.says-who-is-checked`: Each entrance says who is checked there.
 - `nothing-is-exposed-by-accident.public-is-approved`: A public entrance is approved by a person, by name.
-- `nothing-is-exposed-by-accident.check-stands-in-front`: The check stands in front of the system and does not rely on it.
+- `nothing-is-exposed-by-accident.check-stands-in-front`: The check stands in front of the system, independent of it.
 - `nothing-is-exposed-by-accident.every-request-has-a-name`: Every request that is let in at a guarded entrance has the name of a person or a system.
-- `nothing-is-exposed-by-accident.one-source-of-names`: All checks that the platform makes ask one source who somebody is.
+- `nothing-is-exposed-by-accident.systems-have-own-accounts`: A system that calls another has an account of its own.
+- `nothing-is-exposed-by-accident.one-source-of-names`: All entrances meant for the same people ask one source who somebody is.
 - `nothing-is-exposed-by-accident.safe-is-easiest`: A guarded entrance takes less work to make than a public one.
 
 ## Retired
