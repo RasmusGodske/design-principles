@@ -6,7 +6,7 @@ description: The question a reviewer asks about the rule nothing-is-exposed-by-a
 
 # nothing-is-exposed-by-accident.check-stands-in-front
 
-The check stands in front of the system and does not rely on it.
+The check stands in front of the system, independent of it.
 
 ## What it checks
 
